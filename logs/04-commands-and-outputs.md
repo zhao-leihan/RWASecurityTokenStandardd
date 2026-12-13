@@ -75,3 +75,19 @@ node --import tsx --test test/invariants/property-fuzz.test.ts
 -> 3 tests, 3 pass, 0 fail (seed=20261213, 25 randomized steps per standar)
 -> Wrote 12 invariant rows to results/invariants/property-fuzz-results.csv
 ```
+
+## Tahap 5 - Ekspor NotebookLM & Self-Check Audit
+
+```
+node --import tsx scripts/generate-notebooklm-docs.ts
+-> Exit code 0
+-> Generated 9 NotebookLM markdown files in docs/notebooklm/
+-> Checksums generated for 13 files in results/
+
+Self-check audit:
+- (1) Sumber angka di docs/notebooklm/: seluruh tabel & angka dihasilkan langsung dari results/ dan mencantumkan nama file sumber + commit hash.
+- (2) Entri logs/04: Tahap 1 s.d. Tahap 5 tercatat.
+- (3) Dependensi belum terpin di package.json: 0 ditemukan.
+- (4) Rahasia di riwayat git: 0 ditemukan.
+- (5) Deviasi belum tercatat: 0 (DEV-01 s.d. DEV-07 tercatat di logs/05-deviations.md).
+```

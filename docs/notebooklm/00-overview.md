@@ -1,0 +1,63 @@
+# 00 - Ringkasan Eksekutif & Checksum Hasil
+
+- **Tanggal eksekusi**: 2026-12-13
+- **Commit referensi data (`t4-security`)**: `c1ec09c`
+- **Tujuan**: Dokumentasi mandiri hasil benchmark tiga standar token sekuritas RWA (**ERC-3643**, **ERC-1400**, **ERC-7943**) dan dua baseline ERC-20 (**Baseline-ERC20A**, **Baseline-ERC20B**) pada skenario obligasi korporasi.
+
+> Catatan netralitas: Dokumen ini menyajikan data faktual tanpa menyatakan satu standar lebih baik dari lainnya, dan bukan merupakan klaim "aman" atau "memenuhi POJK".
+
+## Ringkasan Tahap
+
+| Tahap | Tag | Status | Ringkasan Output |
+|---|---|---|---|
+| Tahap 1 | `t1-setup` | Selesai | Setup Hardhat 3, 4 submodule terpin, kompilasi profil `benchmark` (`solc 0.8.17` & `0.8.29`), `results/bytecode-size.csv` (23 kontrak) |
+| Tahap 2 | `t2-functional` | Selesai | 3 adapter TypeScript, uji kepatuhan fungsional 3/3 PASS, `results/functional/functional-matrix.csv` (36 baris), `docs/scenario.md` |
+| Tahap 3 | `t3-gas` | Selesai | Benchmark gas 10 repetisi/kombinasi, `results/gas/gas-raw.csv` (360 baris), `results/gas/gas-summary.csv` (36 kelompok, 0 non-deterministik), cross-check `--gas-stats-json` |
+| Tahap 4 | `t4-security` | Selesai | Status Slither, 4 Solidity fuzz tests (256 runs/tes) + 12 baris seeded property fuzz, `results/privileged-inventory.csv`, `results/audit-references.md`, `results/compliance/compliance-matrix.csv` |
+| Tahap 5 | `t5-export` | Selesai | Ekspor 9 dokumen mandiri di `docs/notebooklm/` + SHA256 checksum otomatis |
+
+## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `c1ec09c`)
+
+| contract_name | source_name | solc_version | creation_bytecode_bytes | deployed_bytecode_bytes | eip170_limit_bytes | pct_of_limit |
+| --- | --- | --- | --- | --- | --- | --- |
+| BaselineERC20A | project/contracts/benchmark/BaselineERC20A.sol | 0.8.17 | 3127 | 2367 | 24576 | 9.63 |
+| BaselineERC20B | project/contracts/benchmark/BaselineERC20B.sol | 0.8.17 | 3679 | 2807 | 24576 | 11.42 |
+| Token | project/lib/T-REX/contracts/token/Token.sol | 0.8.17 | 14287 | 14245 | 24576 | 57.96 |
+| IdentityRegistry | project/lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol | 0.8.17 | 6942 | 6910 | 24576 | 28.12 |
+| IdentityRegistryStorage | project/lib/T-REX/contracts/registry/implementation/IdentityRegistryStorage.sol | 0.8.17 | 4566 | 4534 | 24576 | 18.45 |
+| ClaimTopicsRegistry | project/lib/T-REX/contracts/registry/implementation/ClaimTopicsRegistry.sol | 0.8.17 | 2019 | 1987 | 24576 | 8.09 |
+| TrustedIssuersRegistry | project/lib/T-REX/contracts/registry/implementation/TrustedIssuersRegistry.sol | 0.8.17 | 5233 | 5201 | 24576 | 21.16 |
+| ModularCompliance | project/lib/T-REX/contracts/compliance/modular/ModularCompliance.sol | 0.8.17 | 5651 | 5619 | 24576 | 22.86 |
+| CountryAllowModule | project/lib/T-REX/contracts/compliance/modular/modules/CountryAllowModule.sol | 0.8.17 | 3520 | 3488 | 24576 | 14.19 |
+| CountryRestrictModule | project/lib/T-REX/contracts/compliance/modular/modules/CountryRestrictModule.sol | 0.8.17 | 4093 | 4061 | 24576 | 16.52 |
+| TokenProxy | project/lib/T-REX/contracts/proxy/TokenProxy.sol | 0.8.17 | 3333 | 1604 | 24576 | 6.53 |
+| IdentityRegistryProxy | project/lib/T-REX/contracts/proxy/IdentityRegistryProxy.sol | 0.8.17 | 2495 | 1604 | 24576 | 6.53 |
+| IdentityRegistryStorageProxy | project/lib/T-REX/contracts/proxy/IdentityRegistryStorageProxy.sol | 0.8.17 | 2300 | 1604 | 24576 | 6.53 |
+| ClaimTopicsRegistryProxy | project/lib/T-REX/contracts/proxy/ClaimTopicsRegistryProxy.sol | 0.8.17 | 2300 | 1604 | 24576 | 6.53 |
+| TrustedIssuersRegistryProxy | project/lib/T-REX/contracts/proxy/TrustedIssuersRegistryProxy.sol | 0.8.17 | 2300 | 1604 | 24576 | 6.53 |
+| ModularComplianceProxy | project/lib/T-REX/contracts/proxy/ModularComplianceProxy.sol | 0.8.17 | 2300 | 1604 | 24576 | 6.53 |
+| TREXImplementationAuthority | project/lib/T-REX/contracts/proxy/authority/TREXImplementationAuthority.sol | 0.8.17 | 9462 | 8995 | 24576 | 36.60 |
+| Identity | project/lib/ONCHAINID/contracts/Identity.sol | 0.8.17 | 10818 | 10053 | 24576 | 40.91 |
+| ClaimIssuer | project/lib/ONCHAINID/contracts/ClaimIssuer.sol | 0.8.17 | 12428 | 11687 | 24576 | 47.55 |
+| ERC1400 | project/lib/UniversalToken/contracts/ERC1400.sol | 0.8.17 | 20810 | 17751 | 24576 | 72.23 |
+| ERC1400TokensValidator | project/lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol | 0.8.17 | 21925 | 21681 | 24576 | 88.22 |
+| ERC1400TokensChecker | project/lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensChecker.sol | 0.8.17 | 3410 | 3177 | 24576 | 12.93 |
+| uRWA20 | project/contracts/vendor/uRWA20/uRWA20.sol | 0.8.29 | 7567 | 6325 | 24576 | 25.74 |
+
+## Checksum SHA256 Seluruh File di `results/`
+
+| File | SHA256 |
+|---|---|
+| `results/audit-references.md` | `025103080ad02533adcb8189a3f341e2b4adbf5dd549a6c7c5a3c1993e7249de` |
+| `results/bytecode-size.csv` | `2f03cbcb8c0ce9452d47529fb1391ba2e16cbf93729f1ea15eff70aa8dad44b0` |
+| `results/compliance/compliance-matrix.csv` | `e441d71013d0205a6f3c055c3736ece24e2fdd90337a4436345c1672a410ddf3` |
+| `results/functional/functional-matrix.csv` | `78f68cb20d285cbd550e2451a04abefb47a89144233df55f4e0b8586e91d3827` |
+| `results/gas/gas-raw.csv` | `819c99c0d8edf416e50d4c676e4bdb82eab9fa4437205c3bd475b10be046f638` |
+| `results/gas/gas-summary.csv` | `a4834afcad33beea8bf8aa5997c082875824e67d48cfea7c9afe725f6021a417` |
+| `results/gas/hardhat-gas-stats.json` | `c6a0bb450ce0567673fbd733a50e1d0ffc883d2e2f87820b6a9b461a6c8d7851` |
+| `results/invariants/property-fuzz-output.txt` | `49ece240217daf8a0b70eb16cfebac626366b5b4ef407bc26ec7ba6870a6258d` |
+| `results/invariants/property-fuzz-results.csv` | `d59212c455c50157a9796b1a5e487d9192d5f8f1490e0353bb78a9e01f4c920e` |
+| `results/invariants/solidity-fuzz-output.txt` | `7f9b0cdce0807fdaab96df5179f3676635f69fc5f33a72b3bd118d213d2dcf99` |
+| `results/privileged-inventory.csv` | `506f9ff693da964587a2fe6da5a881fc0d3fddb76335e0194edb82a615d9cc39` |
+| `results/slither/slither-findings-classification.csv` | `1f52cfb2d02cdf9e14199d69a18090eb57cff00fe5189fc23138083b714585eb` |
+| `results/slither/slither-status.txt` | `077d286469781a28ffaa9eb52d6636dc8e6a0c59681f0b1e135de9f3ed42cfc3` |

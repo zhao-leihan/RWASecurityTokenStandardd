@@ -31,3 +31,12 @@ npx hardhat clean; npx hardhat --build-profile benchmark build
 npm run sizes
 -> Wrote 23 rows to results/bytecode-size.csv
 ```
+
+## Tahap 2 - Uji Fungsional
+
+```
+npm run test:functional
+-> Exit code 0
+-> 3 tests, 3 pass, 0 fail (duration_ms 2461.2613)
+-> Wrote 36 rows to results/functional/functional-matrix.csv
+```

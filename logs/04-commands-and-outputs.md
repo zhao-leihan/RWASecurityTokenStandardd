@@ -59,3 +59,19 @@ npx hardhat test nodejs test/gas/gas-benchmark.test.ts --gas-stats --gas-stats-j
 -> Cross-check cocok tepat dengan gas-raw.csv (contoh: BaselineERC20A deploy=622481, mint=68249, transfer min=34370/max=51470; ERC1400TokensValidator.addAllowlisted median=51951).
 -> Catatan: operasi transfer_ineligible_revert pada gas-raw.csv diberi label reverted_no_receipt (0) karena tidak ada receipt yang ter-mine saat eth_estimateGas revert.
 ```
+
+## Tahap 4 - Keamanan dan Matriks Kepatuhan
+
+```
+slither .
+-> Tidak terpasang di lingkungan Windows (disimpan di results/slither/slither-status.txt & slither-findings-classification.csv).
+
+npx hardhat test solidity test/invariants/ComplianceInvariants.t.sol
+-> Exit code 0
+-> 4 passing (masing-masing 256 runs: TotalSupplyMatchesSum, MintToUnverifiedReverts, FrozenCannotTransfer, ForceTransferPreservesTotalSupply)
+
+node --import tsx --test test/invariants/property-fuzz.test.ts
+-> Exit code 0
+-> 3 tests, 3 pass, 0 fail (seed=20261213, 25 randomized steps per standar)
+-> Wrote 12 invariant rows to results/invariants/property-fuzz-results.csv
+```

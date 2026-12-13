@@ -26,6 +26,7 @@ const profileConfig = {
   overrides: {
     "contracts/vendor/uRWA20/uRWA20.sol": urwaSolc,
     "contracts/vendor/uRWA20/interfaces/IERC7943.sol": urwaSolc,
+    "test/invariants/ComplianceInvariants.t.sol": urwaSolc,
   },
 };
 

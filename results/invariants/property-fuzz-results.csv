@@ -1,0 +1,13 @@
+standard,invariant,runs,seed,status,note
+ERC-3643,totalSupply == sum(balances),25,20261213,PASS,"verified after each randomized step"
+ERC-3643,transfer_to_unverified_never_succeeds,25,20261213,PASS,"unverified balance remained 0 across all steps"
+ERC-3643,only_authorized_role_can_forceTransfer,25,20261213,PASS,"unauthorized wallet reverted on all attempts"
+ERC-3643,frozen_balance_cannot_be_transferred,1,20261213,PASS,"transfer reverted when full balance frozen"
+ERC-1400,totalSupply == sum(balances),25,20261213,PASS,"verified after each randomized step"
+ERC-1400,transfer_to_unverified_never_succeeds,25,20261213,PASS,"unverified balance remained 0 across all steps"
+ERC-1400,only_authorized_role_can_forceTransfer,25,20261213,PASS,"unauthorized wallet reverted on all attempts"
+ERC-1400,frozen_balance_cannot_be_transferred,0,20261213,NA_NATIVE,"ERC-1400 core does not expose native partial/address balance freeze"
+ERC-7943,totalSupply == sum(balances),25,20261213,PASS,"verified after each randomized step"
+ERC-7943,transfer_to_unverified_never_succeeds,25,20261213,PASS,"unverified balance remained 0 across all steps"
+ERC-7943,only_authorized_role_can_forceTransfer,25,20261213,PASS,"unauthorized wallet reverted on all attempts"
+ERC-7943,frozen_balance_cannot_be_transferred,1,20261213,PASS,"transfer reverted when full balance frozen"

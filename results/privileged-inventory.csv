@@ -1,0 +1,16 @@
+standard,contract,role,callable_functions,impact,access_control_mechanism
+ERC-3643,Token,Owner,"addAgent, removeAgent, setName, setSymbol, setOnchainID, setIdentityRegistry, setCompliance","Full governance over registries, compliance binding, and agent appointment",OwnableUpgradeable (onlyOwner)
+ERC-3643,Token,Agent,"mint, burn, forcedTransfer, freezePartialTokens, unfreezePartialTokens, setAddressFrozen, pause, unpause, recoveryAddress","Can mint/burn, freeze balances, force transfer, pause token, recover wallets",AgentRoleUpgradeable (onlyAgent)
+ERC-3643,IdentityRegistry,Owner,"addAgent, removeAgent, setIdentityRegistryStorage, setClaimTopicsRegistry, setTrustedIssuersRegistry","Controls trust roots for KYC verification",OwnableUpgradeable (onlyOwner)
+ERC-3643,IdentityRegistry,Agent,"registerIdentity, deleteIdentity, updateIdentity, updateCountry, batchRegisterIdentity","Controls who can hold/receive tokens",AgentRoleUpgradeable (onlyAgent)
+ERC-3643,TREXImplementationAuthority,Owner,"addAndUseTREXVersion, useTREXVersion, changeImplementationAuthority","Can upgrade logic contracts behind all bound proxies",Ownable (onlyOwner)
+ERC-1400,ERC1400,Owner,"setControllers, setPartitionControllers, setTokenExtension, setDocument, removeDocument, renounceIssuance, renounceControl","Can appoint global/partition controllers, replace validator extensions, manage documents",Ownable (onlyOwner)
+ERC-1400,ERC1400,Minter,"issue, issueByPartition","Can mint tokens into any partition",MinterRole (onlyMinter)
+ERC-1400,ERC1400,Controller,"operatorTransferByPartition, operatorRedeemByPartition","Can force transfer or redeem tokens across holders while isControllable is true",Controller mapping (_isController / _isPartitionController)
+ERC-1400,ERC1400TokensValidator,AllowlistAdmin / BlocklistAdmin / Pauser,"addAllowlisted, removeAllowlisted, addBlocklisted, removeBlocklisted, pause, unpause, registerTokenSetup","Controls investor eligibility lists and pausing via ERC-1820 hook",Per-token role mappings in ERC1400TokensValidator
+ERC-7943,uRWA20,DEFAULT_ADMIN_ROLE,"grantRole, revokeRole","Can grant or revoke all operational roles including mint/freeze/forceTransfer/whitelist",OpenZeppelin AccessControlEnumerable
+ERC-7943,uRWA20,MINTER_ROLE,"mint","Can mint tokens to any whitelisted address",AccessControlEnumerable (onlyRole)
+ERC-7943,uRWA20,BURNER_ROLE,"burn","Can burn tokens from caller's own balance",AccessControlEnumerable (onlyRole)
+ERC-7943,uRWA20,FREEZING_ROLE,"setFrozenTokens","Can freeze or unfreeze arbitrary token amounts per wallet",AccessControlEnumerable (onlyRole)
+ERC-7943,uRWA20,WHITELIST_ROLE,"changeSendWhitelist, changeReceiveWhitelist","Controls send/receive eligibility for all wallets",AccessControlEnumerable (onlyRole)
+ERC-7943,uRWA20,FORCE_TRANSFER_ROLE,"forcedTransfer","Can forcibly move tokens between wallets (auto-reduces excess frozen balance)",AccessControlEnumerable (onlyRole)

@@ -1,0 +1,2 @@
+finding_id,standard,tool,severity,classification,reason
+SLITHER-ENV-001,ALL,Slither,N/A,cannot_determine,"Slither CLI is not installed in this Windows environment (see results/slither/slither-status.txt). No findings are fabricated or silently discarded."

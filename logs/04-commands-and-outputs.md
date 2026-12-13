@@ -40,3 +40,22 @@ npm run test:functional
 -> 3 tests, 3 pass, 0 fail (duration_ms 2461.2613)
 -> Wrote 36 rows to results/functional/functional-matrix.csv
 ```
+
+## Tahap 3 - Pengukuran Gas
+
+```
+npm run test:gas
+-> Exit code 0
+-> 5 tests, 5 pass, 0 fail (duration_ms 4411.3408)
+-> Wrote 360 rows to results/gas/gas-raw.csv
+
+npm run gas:summary
+-> Exit code 0
+-> Wrote 36 summary rows to results/gas/gas-summary.csv
+-> Non-deterministic groups: 0
+
+npx hardhat test nodejs test/gas/gas-benchmark.test.ts --gas-stats --gas-stats-json results/gas/hardhat-gas-stats.json
+-> Exit code 0
+-> Cross-check cocok tepat dengan gas-raw.csv (contoh: BaselineERC20A deploy=622481, mint=68249, transfer min=34370/max=51470; ERC1400TokensValidator.addAllowlisted median=51951).
+-> Catatan: operasi transfer_ineligible_revert pada gas-raw.csv diberi label reverted_no_receipt (0) karena tidak ada receipt yang ter-mine saat eth_estimateGas revert.
+```

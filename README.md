@@ -1,49 +1,149 @@
-# RWA Security Token Standards Benchmark (Obligasi Korporasi)
+# RWA Security Token Standards Benchmark (Corporate Bond Scenario)
 
-**Penulis / Pemilik Repositori:** Rayhan *(silakan lengkapi nama lengkap & NIM bila diperlukan untuk publikasi TA)*  
-**Tanggal Eksekusi Eksperimen:** 2026-12-13  
-**Metodologi:** *Design Science Research Methodology* (DSRM — Peffers et al., 2007)
+**Author / Repository Owner:** Rayhan *(add full name & student ID if needed for thesis publication)*  
+**Execution Date:** 2026-12-13  
+**Methodology:** *Design Science Research Methodology* (DSRM — Peffers et al., 2007)
 
 ---
 
-## Ringkasan Proyek
+## Overview
 
-Repositori ini berisi artefak *testbed* eksperimental komparatif untuk mengevaluasi tiga standar token sekuritas *Real World Assets* (RWA) pada skenario obligasi korporasi, dibandingkan terhadap dua baseline ERC-20 minimal:
+This repository provides a reproducible experimental testbed comparing three Real World Asset (RWA) security token standards under a corporate bond scenario against two minimal ERC-20 baselines:
 
-| Standar | Implementasi yang Dipin | Commit / Tag | Compiler |
+| Standard | Pinned Implementation | Tag / Commit | Compiler |
 |---|---|---|---|
 | **ERC-3643** | `TokenySolutions/T-REX` + `onchain-id/solidity` | `4.1.3` (`0fa344b`) / `2.2.1` (`a483cda`) | `solc 0.8.17` |
 | **ERC-1400** | `ConsenSys/UniversalToken` (+ `ERC1400TokensValidator`) | `54320c6` | `solc 0.8.17` |
-| **ERC-7943** | `uRWA20` (vendored dari `ethereum/ERCs`) | `dbd48a2` | `solc 0.8.29` |
-| **Baseline-ERC20A** | ERC-20 minimal tanpa access control pada `mint` | lokal | `solc 0.8.17` |
-| **Baseline-ERC20B** | ERC-20 minimal dengan `Ownable` pada `mint` | lokal | `solc 0.8.17` |
+| **ERC-7943** | `uRWA20` (vendored from `ethereum/ERCs`) | `dbd48a2` | `solc 0.8.29` |
+| **Baseline-ERC20A** | Minimal ERC-20 without access control on `mint` | local | `solc 0.8.17` |
+| **Baseline-ERC20B** | Minimal ERC-20 with `Ownable` on `mint` | local | `solc 0.8.17` |
 
-> **Penafian:** Hasil eksperimen ini **bukan** klaim bahwa suatu standar "aman" atau "memenuhi POJK", dan tidak memberikan skor atau menyatakan satu standar lebih baik dari lainnya.
+> **Disclaimer:** These results are **not** a claim that any standard is "secure" or "POJK-compliant." No scores or rankings are assigned, and no standard is declared "better" than another.
 
 ---
 
-## Status Tahap & Git Tag
+## Stages & Git Tags (DSRM Alignment)
 
-| Tahap | Tag | Fase DSRM | Isi Utama |
+| Stage | Git Tag | DSRM Phase | Summary |
 |---|---|---|---|
-| **Tahap 1** | `t1-setup` | Design & Development | Setup Hardhat `3.25.0`, pin 4 submodule, vendoring `uRWA20`, kompilasi profil `benchmark`, `results/bytecode-size.csv` (23 kontrak) |
-| **Tahap 2** | `t2-functional` | Demonstration | 3 adapter TypeScript, uji kepatuhan fungsional (0 `FAIL`), `results/functional/functional-matrix.csv` (36 baris), `docs/scenario.md` |
-| **Tahap 3** | `t3-gas` | Evaluation | Benchmark gas 10 repetisi/kombinasi (`results/gas/gas-raw.csv` 360 baris, `gas-summary.csv` 36 kelompok, **0 non-deterministik**), cross-check `--gas-stats-json` |
-| **Tahap 4** | `t4-security` | Evaluation | Slither `0.11.6` (140 temuan terklasifikasi), Solidity fuzz (4 × 256 runs) & seeded property fuzz (12 baris), `privileged-inventory.csv`, `audit-references.md`, `compliance-matrix.csv` |
-| **Tahap 5** | `t5-export` | Communication | 9 dokumen mandiri di `docs/notebooklm/` lengkap dengan checksum SHA256 untuk 21 file di `results/` |
+| **Stage 1** | `t1-setup` | Design & Development | Hardhat `3.25.0`, 4 pinned submodules, vendored `uRWA20`, `benchmark` build profile, `results/bytecode-size.csv` (23 contracts) |
+| **Stage 2** | `t2-functional` | Demonstration | 3 TypeScript adapters, functional compliance tests (0 `FAIL`), `results/functional/functional-matrix.csv` (36 rows), `docs/scenario.md` |
+| **Stage 3** | `t3-gas` | Evaluation | Gas benchmarks (10 reps/combination, 360 raw rows, 36 summary groups, **0 non-deterministic**), cross-checked via `--gas-stats-json` |
+| **Stage 4** | `t4-security` | Evaluation | Slither `0.11.6` (140 classified findings), Solidity fuzz (4 × 256 runs) & seeded property fuzz (12 rows), privileged inventory, audit refs, compliance matrix |
+| **Stage 5** | `t5-export` | Communication | 9 standalone Markdown documents in `docs/notebooklm/` with SHA256 checksums for all 21 files in `results/` |
 
 ---
 
-## Prasyarat
+## Summary of Experimental Results
 
-- **Node.js** `>= 22.13` (teruji pada `v22.22.1`)
-- **npm** `>= 10` (teruji pada `10.9.4`)
-- **Git** `>= 2.40`
-- *(Opsional untuk analisis statis ulang)* **Python `3.12+`**, `slither-analyzer 0.11.6`, dan `solc-select 1.2.0` (`solc 0.8.17` & `0.8.29`)
+### 1. Contract Bytecode Size
+*Source:* `results/bytecode-size.csv` (EIP-170 limit: `24,576` bytes)
+
+| Contract | Standard | `solc` | Creation (B) | Deployed (B) | % of EIP-170 |
+|---|---|---|---:|---:|---:|
+| `BaselineERC20A` | Baseline A | `0.8.17` | 3,127 | 2,367 | 9.63% |
+| `BaselineERC20B` | Baseline B | `0.8.17` | 3,679 | 2,807 | 11.42% |
+| `Token` | ERC-3643 | `0.8.17` | 14,287 | 14,245 | 57.96% |
+| `IdentityRegistry` | ERC-3643 | `0.8.17` | 6,942 | 6,910 | 28.12% |
+| `ModularCompliance` | ERC-3643 | `0.8.17` | 5,651 | 5,619 | 22.86% |
+| `Identity` (ONCHAINID) | ERC-3643 | `0.8.17` | 10,818 | 10,053 | 40.91% |
+| `ClaimIssuer` (ONCHAINID) | ERC-3643 | `0.8.17` | 12,428 | 11,687 | 47.55% |
+| `ERC1400` | ERC-1400 | `0.8.17` | 20,810 | 17,751 | 72.23% |
+| `ERC1400TokensValidator` | ERC-1400 | `0.8.17` | 21,925 | 21,681 | 88.22% |
+| `ERC1400TokensChecker` | ERC-1400 | `0.8.17` | 3,410 | 3,177 | 12.93% |
+| `uRWA20` | ERC-7943 | `0.8.29` | 7,567 | 6,325 | 25.74% |
+
+*(Full 23-contract list available in [`results/bytecode-size.csv`](results/bytecode-size.csv).)*
+
+### 2. Functional Compliance Matrix
+*Source:* `results/functional/functional-matrix.csv` (36 test rows, 0 `FAIL`)
+
+| Operation | ERC-3643 | ERC-1400 | ERC-7943 |
+|---|---|---|---|
+| `deploy` | `PASS` | `PASS` | `PASS` |
+| `onboardInvestor` | `PASS` | `PASS` | `PASS` |
+| `mint` | `PASS` | `PASS` | `PASS` |
+| `transfer_eligible` | `PASS` | `PASS` | `PASS` |
+| `transfer_ineligible_rejected` | `PASS` | `PASS` | `PASS` |
+| `batchTransfer` | `PASS` | `NA_NATIVE` | `NA_NATIVE` |
+| `freeze_blocks_transfer` | `PASS` | `NA_NATIVE` | `PASS` |
+| `unfreeze_allows_transfer` | `PASS` | `NA_NATIVE` | `PASS` |
+| `forceTransfer_unauthorized_rejected` | `PASS` | `PASS` | `PASS` |
+| `forceTransfer_authorized` | `PASS` | `PASS` | `PASS` |
+| `recoverWallet` | `PASS` | `NA_NATIVE` | `NA_NATIVE` |
+| `partitionTransfer` | `NA_NATIVE` | `PASS` | `NA_NATIVE` |
+
+### 3. Median Gas Usage (10 Repetitions per Combination)
+*Source:* `results/gas/gas-summary.csv` (aggregated from `results/gas/gas-raw.csv`; **0 non-deterministic groups**, `stddev = 0.00` across all 36 groups; cross-checked with `results/gas/hardhat-gas-stats.json`)
+
+| Operation | Variant / State | Baseline-ERC20A (`0.8.17`) | Baseline-ERC20B (`0.8.17`) | ERC-3643 (`0.8.17`) | ERC-1400 (`0.8.17`) | ERC-7943 (`0.8.29`) |
+|---|---|---:|---:|---:|---:|---:|
+| `deploy` | full system / cold | 622,481 | 743,291 | 12,652,997 | 9,331,775 | 2,037,080 |
+| `onboardInvestor` | single / cold | — | — | 2,743,962 | 51,951 | 96,161 |
+| `mint` | 1,000 tokens / cold | 68,249 | 70,502 | 170,414 | 297,086 | 73,222 |
+| `transfer_eligible` | cold recipient | 51,470 | 51,426 | 158,468 | 204,249 | 59,320 |
+| `transfer_eligible` | warm recipient | 34,370 | 34,326 | 141,368 | 105,440 | 42,220 |
+| `batchTransfer` | 3 recipients / cold | — | — | 322,991 | — | — |
+| `freeze` | partial 100 / cold | — | — | 50,731 | — | 48,169 |
+| `unfreeze` | partial 100 / warm | — | — | 26,522 | — | 26,185 |
+| `forceTransfer` | authorized / warm | — | — | 138,604 | 114,057 | 44,305 |
+| `recoverWallet` | with ONCHAINID `addKey` | — | — | 357,870 | — | — |
+| `partitionTransfer` | `TRANCHE_B` / cold | — | — | — | 204,249 | — |
+
+> *Note:* `transfer_ineligible_revert` is recorded as `0` with label `reverted_no_receipt` in `gas-raw.csv` because `eth_estimateGas` reverts without a mined transaction receipt.
+
+### 4. Static Analysis — Slither `0.11.6`
+*Source:* `results/slither/slither-summary.md` & `results/slither/slither-findings-classification.csv`
+
+| Standard | Target Contract | `solc` | Total | High | Medium | Low | Informational | Optimization |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| **ERC-3643** | `lib/T-REX/contracts/token/Token.sol` | `0.8.17` | **87** | 0 | 3 | 15 | 69 | 0 |
+| **ERC-1400** | `lib/UniversalToken/contracts/ERC1400.sol` | `0.8.17` | **52** | 0 | 5 | 37 | 8 | 2 |
+| **ERC-7943** | `contracts/vendor/uRWA20/uRWA20.sol` | `0.8.29` | **1** | 0 | 0 | 0 | 1 | 0 |
+
+*(Note: `slither . --compile-force-framework hardhat` fails in `crytic-compile` due to the OZ v5 alias in Hardhat 3; see `results/slither/slither-hardhat3-test.txt`. Slither was executed directly on each standard's main source file with pinned `solc` and `--solc-remaps`.)*
+
+### 5. Property & Invariant Tests
+*Sources:* `results/invariants/solidity-fuzz-output.txt` & `results/invariants/property-fuzz-results.csv`
+
+- **Hardhat 3 Solidity Fuzz (`ComplianceInvariants.t.sol`, `uRWA20`)**: **4/4 passing** (256 runs each = 1,024 executions): `TotalSupplyMatchesSum`, `MintToUnverifiedReverts`, `FrozenCannotTransfer`, `ForceTransferPreservesTotalSupply`.
+- **Cross-Standard Seeded Property Fuzz (`seed = 20261213`, 25 randomized steps per standard)**:
+  - `totalSupply == sum(balances)`: `PASS` across all 3 standards.
+  - `transfer_to_unverified_never_succeeds`: `PASS` across all 3 standards.
+  - `only_authorized_role_can_forceTransfer`: `PASS` across all 3 standards.
+  - `frozen_balance_cannot_be_transferred`: `PASS` (ERC-3643, ERC-7943) / `NA_NATIVE` (ERC-1400).
+
+### 6. Compliance Capabilities Matrix
+*Source:* `results/compliance/compliance-matrix.csv` (no numeric scores)
+
+| Criterion | ERC-3643 | ERC-1400 | ERC-7943 |
+|---|---|---|---|
+| Identity verification | `native` | `requires module` | `native` |
+| Jurisdiction rules | `requires module` | `requires module` | `not supported` |
+| Partitions / tranches | `not supported` | `native` | `not supported` |
+| Document management | `not supported` | `native` | `not supported` |
+| Time-based lock-up | `requires module` | `requires module` | `not supported` |
+| Balance freeze | `native` | `not supported` | `native` |
+| Forced transfer | `native` | `native` | `native` |
+| Wallet recovery | `native` | `not supported` | `not supported` |
+| Rule modularity | `native` | `native` | `not supported` |
+| ERC-20 composability | `native` | `native` | `native` |
 
 ---
 
-## Cara Menjalankan Ulang dari Nol
+## Key Limitations & Deviations
+
+- Two compiler versions (`solc 0.8.17` / `london` and `solc 0.8.29` / `cancun`) are used because `uRWA20.sol` requires `^0.8.29` and OpenZeppelin v5, whereas T-REX `4.1.3` uses `0.8.17` and OpenZeppelin v4.
+- `ConsenSys/UniversalToken` (`54320c6`) is **archived** and carries an explicit header warning (*"This code has not been reviewed"*); controller forced transfer uses `operatorTransferByPartition` rather than the ERC-1644 `controllerTransfer` name.
+- `uRWA20.sol` is a **reference example** contract vendored from `ethereum/ERCs` into `contracts/vendor/uRWA20/`.
+- See full details in [`logs/05-deviations.md`](logs/05-deviations.md) and [`results/audit-references.md`](results/audit-references.md).
+
+---
+
+## Prerequisites & Reproduction
+
+- **Node.js** `>= 22.13` (tested on `v22.22.1`), **npm** `>= 10`, **Git** `>= 2.40`
+- *(Optional for re-running Slither)* **Python `3.12+`**, `slither-analyzer 0.11.6`, `solc-select 1.2.0` (`solc 0.8.17` & `0.8.29`)
 
 ```bash
 git clone --recurse-submodules <repo-url>
@@ -51,25 +151,22 @@ cd <repo-dir>
 npm ci
 npx hardhat --build-profile benchmark build
 npm run sizes
-```
 
-### Pengujian Fungsional & Gas
-
-```bash
+# Functional & gas benchmarks
 npm run test:functional
 npm run test:gas
 npm run gas:summary
 npx hardhat test nodejs test/gas/gas-benchmark.test.ts --gas-stats --gas-stats-json results/gas/hardhat-gas-stats.json
-```
 
-### Pengujian Invarian & Fuzzing
-
-```bash
+# Invariant & fuzz tests
 npx hardhat test solidity test/invariants/ComplianceInvariants.t.sol
 node --import tsx --test test/invariants/property-fuzz.test.ts
+
+# Regenerate NotebookLM export docs + SHA256 checksums
+node --import tsx scripts/generate-notebooklm-docs.ts
 ```
 
-### Analisis Statis Slither (PowerShell)
+### Re-running Slither (PowerShell)
 
 ```powershell
 $SLITHER = "$env:APPDATA\Python\Python312\Scripts\slither.exe"
@@ -86,25 +183,19 @@ $SOLC = "$env:APPDATA\Python\Python312\Scripts\solc.exe"
 node --import tsx scripts/classify-slither.ts
 ```
 
-### Regenerasi Dokumen NotebookLM
-
-```bash
-node --import tsx scripts/generate-notebooklm-docs.ts
-```
-
 ---
 
-## Struktur Folder
+## Repository Structure
 
-- `contracts/benchmark/` — baseline ERC-20 A/B dan `MockERC1820Registry` (khusus simulasi lokal)
-- `contracts/pinned/` — re-export kontrak dari submodule `lib/`
-- `contracts/vendor/uRWA20/` — salinan vendored `uRWA20.sol` & `IERC7943.sol` dengan alias `@openzeppelin-v5/contracts/`
-- `lib/` — 4 git submodule yang dipin ke commit/tag eksak
-- `scripts/` — skrip ekstraksi ukuran bytecode, agregasi gas, klasifikasi Slither, dan ekspor NotebookLM
-- `test/functional/` — adapter TypeScript & uji kepatuhan fungsional
-- `test/gas/` — benchmark gas 10 repetisi
-- `test/invariants/` — Solidity fuzz tests & seeded property-fuzz runner
-- `results/` — seluruh output mentah & ringkasan (CSV, JSON, TXT, MD)
-- `logs/` — decision log (`01`), lisensi (`02`), lingkungan (`03`), command log (`04`), deviasi (`05`)
-- `docs/scenario.md` — pemetaan skenario obligasi korporasi ke fungsi tiap standar
-- `docs/notebooklm/` — **9 file sumber mandiri siap unggah ke NotebookLM** untuk penulisan Bab 5 & 6
+- `contracts/benchmark/` — ERC-20 baselines A/B and local `MockERC1820Registry`
+- `contracts/pinned/` — re-exports of pinned contracts inside `lib/`
+- `contracts/vendor/uRWA20/` — vendored `uRWA20.sol` & `IERC7943.sol` with `@openzeppelin-v5/contracts/` alias
+- `lib/` — 4 pinned git submodules
+- `scripts/` — bytecode extractor, gas aggregator, Slither classifier, NotebookLM exporter
+- `test/functional/` — TypeScript adapters & compliance suite
+- `test/gas/` — 10-repetition gas benchmark suite
+- `test/invariants/` — Solidity fuzz tests & seeded cross-standard property fuzz runner
+- `results/` — raw and summarized CSV, JSON, TXT, and MD outputs
+- `logs/` — decision (`01`), license (`02`), environment (`03`), command (`04`), and deviation (`05`) logs
+- `docs/scenario.md` — corporate bond operation mapping
+- `docs/notebooklm/` — 9 standalone Markdown sources ready for NotebookLM upload

@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laporan Hasil Penelitian — Benchmark Standar Token Sekuritas RWA</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --ok-bg: #dcfce7; --ok-fg: #166534;
+    --warn-bg: #fef3c7; --warn-fg: #92400e;
+    --bad-bg: #fee2e2; --bad-fg: #991b1b;
+    --muted-bg: #f1f5f9; --muted-fg: #334155;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff; padding: 28px 24px 20px;
+  }
+  header .inner { max-width: 1240px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 1.65rem; }
+  header p { margin: 4px 0; color: #cbd5e1; font-size: 0.95rem; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill { background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; }
+  nav {
+    position: sticky; top: 0; z-index: 20; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 0 16px;
+    overflow-x: auto; white-space: nowrap;
+  }
+  nav .inner { max-width: 1240px; margin: 0 auto; display: flex; gap: 4px; }
+  nav button {
+    background: none; border: none; padding: 14px 14px; font-size: 0.9rem;
+    font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent;
+  }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  main { max-width: 1240px; margin: 24px auto; padding: 0 20px 60px; }
+  section { display: none; }
+  section.active { display: block; }
+  .disclaimer {
+    background: #fffbeb; border: 1px solid #fcd34d; color: #78350f;
+    padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 0.92rem;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .kpi .val { font-size: 1.55rem; font-weight: 800; color: #0f172a; }
+  .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .card, .chart-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .card h3, .chart-card h4 { margin: 0 0 12px; }
+  .svg-label { font-size: 12px; fill: #334155; font-weight: 500; }
+  .svg-val { font-size: 12px; fill: #0f172a; font-weight: 700; }
+  .table-wrap { overflow-x: auto; max-height: 540px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  thead th {
+    position: sticky; top: 0; background: #f1f5f9; color: #0f172a;
+    text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  tbody td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tbody tr:hover { background: #f8fafc; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad-fg); }
+  .badge.muted { background: var(--muted-bg); color: var(--muted-fg); }
+  .search-box {
+    width: 100%; max-width: 360px; padding: 8px 12px; margin-bottom: 10px;
+    border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px;
+    overflow-x: auto; font-size: 0.8rem; line-height: 1.45; white-space: pre-wrap;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+  @media print {
+    nav, .search-box { display: none !important; }
+    section { display: block !important; page-break-before: always; }
+    .table-wrap { max-height: none; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>Laporan Hasil Penelitian: Benchmark Standar Token Sekuritas RWA</h1>
+    <p>Skenario Obligasi Korporasi &mdash; ERC-3643 (T-REX 4.1.3) vs ERC-1400 (UniversalToken) vs ERC-7943 (uRWA20) + Baseline ERC-20 A/B</p>
+    <p><strong>Penulis:</strong> Rayhan &bull; <strong>Metodologi:</strong> DSRM (Peffers et al., 2007) &bull; <strong>Tanggal:</strong> 2026-12-13 &bull; <strong>Commit:</strong> <code>1cbc43e</code></p>
+    <div class="pill-row">
+      <span class="pill">t1-setup</span>
+      <span class="pill">t2-functional</span>
+      <span class="pill">t3-gas</span>
+      <span class="pill">t4-security</span>
+      <span class="pill">t5-export</span>
+      <span class="pill">t6a-gas</span>
+      <span class="pill">t6-supplement</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="inner">
+    <button class="active" onclick="showTab('overview', this)">Ringkasan</button>
+    <button onclick="showTab('bytecode', this)">Bytecode</button>
+    <button onclick="showTab('functional', this)">Fungsional</button>
+    <button onclick="showTab('gas', this)">Benchmark Gas</button>
+    <button onclick="showTab('security', this)">Keamanan &amp; Slither</button>
+    <button onclick="showTab('compliance', this)">Matriks Kepatuhan</button>
+    <button onclick="showTab('audit', this)">Deviasi &amp; Checksum</button>
+  </div>
+</nav>
+
+<main>
+  <div class="disclaimer">
+    <strong>Penafian Akademik:</strong> Seluruh data di halaman ini dihasilkan langsung dari berkas <code>results/</code> dan <code>logs/</code> pada repositori penelitian. Hasil ini <strong>bukan</strong> klaim bahwa suatu standar &ldquo;aman&rdquo; atau &ldquo;memenuhi POJK&rdquo;, tidak memberikan skor, dan tidak menyatakan satu standar lebih baik daripada standar lainnya.
+  </div>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="overview" class="active">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="val">26</div><div class="lbl">Kontrak Bytecode Tercatat (23 utama + 3 tambahan)</div></div>
+      <div class="kpi"><div class="val">0 FAIL</div><div class="lbl">Uji Fungsional (36 baris matriks)</div></div>
+      <div class="kpi"><div class="val">1,290</div><div class="lbl">Pengukuran Gas (360 utama + 930 tambahan)</div></div>
+      <div class="kpi"><div class="val">0</div><div class="lbl">Kelompok Gas Non-Deterministik</div></div>
+      <div class="kpi"><div class="val">250</div><div class="lbl">Temuan Slither Scope 2 Terklasifikasi</div></div>
+      <div class="kpi"><div class="val">45</div><div class="lbl">Berkas di <code>results/</code> (SHA256 terverifikasi)</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Pemetaan DSRM (Peffers et al., 2007) &amp; Tahapan Eksperimen</h3>
+      <div class="table-wrap"><table><thead><tr><th>Tahap / Sesi</th><th>Git Tag</th><th>Fase DSRM</th><th>Ringkasan Output</th></tr></thead><tbody><tr><td>Tahap 1</td><td>t1-setup</td><td>Design &amp; Development</td><td>Hardhat 3.25.0, 4 submodule terpin, vendoring uRWA20, profil benchmark, results/bytecode-size.csv (23 kontrak)</td></tr>
+<tr><td>Tahap 2</td><td>t2-functional</td><td>Demonstration</td><td>3 adapter TypeScript, uji kepatuhan fungsional (0 FAIL), results/functional/functional-matrix.csv (36 baris)</td></tr>
+<tr><td>Tahap 3</td><td>t3-gas</td><td>Evaluation</td><td>Benchmark gas 10 repetisi/kombinasi (360 baris, 36 kelompok, 0 non-deterministik), cross-check Hardhat 3</td></tr>
+<tr><td>Tahap 4</td><td>t4-security</td><td>Evaluation</td><td>Slither 0.11.6 Scope 1 (140 temuan), Solidity fuzz uRWA20 (4x256 runs), property fuzz, privileged inventory, compliance matrix</td></tr>
+<tr><td>Tahap 5</td><td>t5-export</td><td>Communication</td><td>Ekspor awal dokumen mandiri di docs/notebooklm/ + SHA256 checksum otomatis</td></tr>
+<tr><td>Sesi 6A</td><td>t6a-gas</td><td>Evaluation (Supplement)</td><td>Variasi parameter N=1/10/100, B=1/10/50/100, K=1/3, M=0/1/3, P=1/3, kontrol toolchain T2, percobaan revert A4 (930 baris)</td></tr>
+<tr><td>Sesi 6B</td><td>t6-supplement</td><td>Evaluation &amp; Communication</td><td>Property fuzz lintas 3 standar 256 runs (seed=20261213), Slither Scope 2 (250 temuan), 11 dokumen NotebookLM + laporan HTML ini</td></tr></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h3>Implementasi yang Dipin</h3>
+      <div class="table-wrap"><table><thead><tr><th>Standar</th><th>Repositori / Sumber</th><th>Tag / Commit</th><th>Compiler &amp;amp; EVM</th><th>Lisensi</th></tr></thead><tbody><tr><td>ERC-3643</td><td>TokenySolutions/T-REX + onchain-id/solidity</td><td>4.1.3 (0fa344b) / 2.2.1 (a483cda)</td><td>solc 0.8.17 (london) / OZ 4.8.3</td><td>GPL-3.0 / ISC</td></tr>
+<tr><td>ERC-1400</td><td>ConsenSys/UniversalToken (archived)</td><td>54320c6</td><td>solc 0.8.17 (london) / OZ 4.8.3</td><td>Apache-2.0</td></tr>
+<tr><td>ERC-7943</td><td>ethereum/ERCs (uRWA20 vendored)</td><td>dbd48a2</td><td>solc 0.8.29 (cancun) / OZ 5.2.0</td><td>MIT</td></tr>
+<tr><td>Baseline-A/B (T1)</td><td>contracts/benchmark/</td><td>lokal</td><td>solc 0.8.17 (london) / OZ 4.8.3</td><td>MIT</td></tr>
+<tr><td>Baseline-A/B (T2)</td><td>contracts/benchmark/toolchain-control/</td><td>lokal</td><td>solc 0.8.29 (cancun) / OZ 5.2.0</td><td>MIT</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BYTECODE -->
+  <section id="bytecode">
+    
+    <div class="chart-card">
+      <h4>Ukuran Deployed Bytecode vs Batas EIP-170 (24,576 B)</h4>
+      <svg viewBox="0 0 760 384" width="100%" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Ukuran Deployed Bytecode vs Batas EIP-170 (24,576 B)">
+        
+        <text x="200" y="50" text-anchor="end" class="svg-label">BaselineERC20A_T2 (0.8.29)</text>
+        <rect x="210" y="36" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="36" width="31.8" height="20" rx="4" fill="#94a3b8" />
+        <text x="640" y="50" class="svg-val">1,862 B (7.6%)</text>
+      
+
+        <text x="200" y="84" text-anchor="end" class="svg-label">BaselineERC20B_T2 (0.8.29)</text>
+        <rect x="210" y="70" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="70" width="37.2" height="20" rx="4" fill="#94a3b8" />
+        <text x="640" y="84" class="svg-val">2,178 B (8.9%)</text>
+      
+
+        <text x="200" y="118" text-anchor="end" class="svg-label">SupplyLimitModule (0.8.17)</text>
+        <rect x="210" y="104" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="104" width="37.6" height="20" rx="4" fill="#64748b" />
+        <text x="640" y="118" class="svg-val">2,202 B (9.0%)</text>
+      
+
+        <text x="200" y="152" text-anchor="end" class="svg-label">BaselineERC20A (0.8.17)</text>
+        <rect x="210" y="138" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="138" width="40.5" height="20" rx="4" fill="#cbd5e1" />
+        <text x="640" y="152" class="svg-val">2,367 B (9.6%)</text>
+      
+
+        <text x="200" y="186" text-anchor="end" class="svg-label">BaselineERC20B (0.8.17)</text>
+        <rect x="210" y="172" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="172" width="48.0" height="20" rx="4" fill="#cbd5e1" />
+        <text x="640" y="186" class="svg-val">2,807 B (11.4%)</text>
+      
+
+        <text x="200" y="220" text-anchor="end" class="svg-label">uRWA20 (ERC-7943)</text>
+        <rect x="210" y="206" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="206" width="108.1" height="20" rx="4" fill="#0ea5e9" />
+        <text x="640" y="220" class="svg-val">6,325 B (25.7%)</text>
+      
+
+        <text x="200" y="254" text-anchor="end" class="svg-label">Identity (ONCHAINID)</text>
+        <rect x="210" y="240" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="240" width="171.8" height="20" rx="4" fill="#6366f1" />
+        <text x="640" y="254" class="svg-val">10,053 B (40.9%)</text>
+      
+
+        <text x="200" y="288" text-anchor="end" class="svg-label">Token (ERC-3643)</text>
+        <rect x="210" y="274" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="274" width="243.4" height="20" rx="4" fill="#4f46e5" />
+        <text x="640" y="288" class="svg-val">14,245 B (58.0%)</text>
+      
+
+        <text x="200" y="322" text-anchor="end" class="svg-label">ERC1400 (UniversalToken)</text>
+        <rect x="210" y="308" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="308" width="303.4" height="20" rx="4" fill="#f59e0b" />
+        <text x="640" y="322" class="svg-val">17,751 B (72.2%)</text>
+      
+
+        <text x="200" y="356" text-anchor="end" class="svg-label">ERC1400TokensValidator</text>
+        <rect x="210" y="342" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="342" width="370.5" height="20" rx="4" fill="#d97706" />
+        <text x="640" y="356" class="svg-val">21,681 B (88.2%)</text>
+      
+      </svg>
+    </div>
+  
+    <div class="card">
+      <h3>Daftar Bytecode Utama (<code>results/bytecode-size.csv</code> &mdash; 23 kontrak)</h3>
+      <input class="search-box" placeholder="Cari nama kontrak..." onkeyup="filterTable(this, 'tbl-bc-main')" />
+      <div class="table-wrap"><table id="tbl-bc-main"><thead><tr><th>contract_name</th><th>source_name</th><th>solc_version</th><th>creation_bytecode_bytes</th><th>deployed_bytecode_bytes</th><th>eip170_limit_bytes</th><th>pct_of_limit</th></tr></thead><tbody><tr><td>BaselineERC20A</td><td>project/contracts/benchmark/BaselineERC20A.sol</td><td>0.8.17</td><td class="num">3127</td><td class="num">2367</td><td class="num">24576</td><td class="num">9.63</td></tr>
+<tr><td>BaselineERC20B</td><td>project/contracts/benchmark/BaselineERC20B.sol</td><td>0.8.17</td><td class="num">3679</td><td class="num">2807</td><td class="num">24576</td><td class="num">11.42</td></tr>
+<tr><td>Token</td><td>project/lib/T-REX/contracts/token/Token.sol</td><td>0.8.17</td><td class="num">14287</td><td class="num">14245</td><td class="num">24576</td><td class="num">57.96</td></tr>
+<tr><td>IdentityRegistry</td><td>project/lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol</td><td>0.8.17</td><td class="num">6942</td><td class="num">6910</td><td class="num">24576</td><td class="num">28.12</td></tr>
+<tr><td>IdentityRegistryStorage</td><td>project/lib/T-REX/contracts/registry/implementation/IdentityRegistryStorage.sol</td><td>0.8.17</td><td class="num">4566</td><td class="num">4534</td><td class="num">24576</td><td class="num">18.45</td></tr>
+<tr><td>ClaimTopicsRegistry</td><td>project/lib/T-REX/contracts/registry/implementation/ClaimTopicsRegistry.sol</td><td>0.8.17</td><td class="num">2019</td><td class="num">1987</td><td class="num">24576</td><td class="num">8.09</td></tr>
+<tr><td>TrustedIssuersRegistry</td><td>project/lib/T-REX/contracts/registry/implementation/TrustedIssuersRegistry.sol</td><td>0.8.17</td><td class="num">5233</td><td class="num">5201</td><td class="num">24576</td><td class="num">21.16</td></tr>
+<tr><td>ModularCompliance</td><td>project/lib/T-REX/contracts/compliance/modular/ModularCompliance.sol</td><td>0.8.17</td><td class="num">5651</td><td class="num">5619</td><td class="num">24576</td><td class="num">22.86</td></tr>
+<tr><td>CountryAllowModule</td><td>project/lib/T-REX/contracts/compliance/modular/modules/CountryAllowModule.sol</td><td>0.8.17</td><td class="num">3520</td><td class="num">3488</td><td class="num">24576</td><td class="num">14.19</td></tr>
+<tr><td>CountryRestrictModule</td><td>project/lib/T-REX/contracts/compliance/modular/modules/CountryRestrictModule.sol</td><td>0.8.17</td><td class="num">4093</td><td class="num">4061</td><td class="num">24576</td><td class="num">16.52</td></tr>
+<tr><td>TokenProxy</td><td>project/lib/T-REX/contracts/proxy/TokenProxy.sol</td><td>0.8.17</td><td class="num">3333</td><td class="num">1604</td><td class="num">24576</td><td class="num">6.53</td></tr>
+<tr><td>IdentityRegistryProxy</td><td>project/lib/T-REX/contracts/proxy/IdentityRegistryProxy.sol</td><td>0.8.17</td><td class="num">2495</td><td class="num">1604</td><td class="num">24576</td><td class="num">6.53</td></tr>
+<tr><td>IdentityRegistryStorageProxy</td><td>project/lib/T-REX/contracts/proxy/IdentityRegistryStorageProxy.sol</td><td>0.8.17</td><td class="num">2300</td><td class="num">1604</td><td class="num">24576</td><td class="num">6.53</td></tr>
+<tr><td>ClaimTopicsRegistryProxy</td><td>project/lib/T-REX/contracts/proxy/ClaimTopicsRegistryProxy.sol</td><td>0.8.17</td><td class="num">2300</td><td class="num">1604</td><td class="num">24576</td><td class="num">6.53</td></tr>
+<tr><td>TrustedIssuersRegistryProxy</td><td>project/lib/T-REX/contracts/proxy/TrustedIssuersRegistryProxy.sol</td><td>0.8.17</td><td class="num">2300</td><td class="num">1604</td><td class="num">24576</td><td class="num">6.53</td></tr>
+<tr><td>ModularComplianceProxy</td><td>project/lib/T-REX/contracts/proxy/ModularComplianceProxy.sol</td><td>0.8.17</td><td class="num">2300</td><td class="num">1604</td><td class="num">24576</td><td class="num">6.53</td></tr>
+<tr><td>TREXImplementationAuthority</td><td>project/lib/T-REX/contracts/proxy/authority/TREXImplementationAuthority.sol</td><td>0.8.17</td><td class="num">9462</td><td class="num">8995</td><td class="num">24576</td><td class="num">36.60</td></tr>
+<tr><td>Identity</td><td>project/lib/ONCHAINID/contracts/Identity.sol</td><td>0.8.17</td><td class="num">10818</td><td class="num">10053</td><td class="num">24576</td><td class="num">40.91</td></tr>
+<tr><td>ClaimIssuer</td><td>project/lib/ONCHAINID/contracts/ClaimIssuer.sol</td><td>0.8.17</td><td class="num">12428</td><td class="num">11687</td><td class="num">24576</td><td class="num">47.55</td></tr>
+<tr><td>ERC1400</td><td>project/lib/UniversalToken/contracts/ERC1400.sol</td><td>0.8.17</td><td class="num">20810</td><td class="num">17751</td><td class="num">24576</td><td class="num">72.23</td></tr>
+<tr><td>ERC1400TokensValidator</td><td>project/lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol</td><td>0.8.17</td><td class="num">21925</td><td class="num">21681</td><td class="num">24576</td><td class="num">88.22</td></tr>
+<tr><td>ERC1400TokensChecker</td><td>project/lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensChecker.sol</td><td>0.8.17</td><td class="num">3410</td><td class="num">3177</td><td class="num">24576</td><td class="num">12.93</td></tr>
+<tr><td>uRWA20</td><td>project/contracts/vendor/uRWA20/uRWA20.sol</td><td>0.8.29</td><td class="num">7567</td><td class="num">6325</td><td class="num">24576</td><td class="num">25.74</td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Daftar Bytecode Tambahan (<code>results/supplement/bytecode-size-supplement.csv</code> &mdash; 3 kontrak)</h3>
+      <div class="table-wrap"><table><thead><tr><th>contract_name</th><th>source_name</th><th>solc_version</th><th>creation_bytecode_bytes</th><th>deployed_bytecode_bytes</th><th>eip170_limit_bytes</th><th>pct_of_limit</th></tr></thead><tbody><tr><td>SupplyLimitModule</td><td>project/lib/T-REX/contracts/compliance/modular/modules/SupplyLimitModule.sol</td><td>0.8.17</td><td class="num">2234</td><td class="num">2202</td><td class="num">24576</td><td class="num">8.96</td></tr>
+<tr><td>BaselineERC20A_T2</td><td>project/contracts/benchmark/toolchain-control/BaselineERC20A_T2.sol</td><td>0.8.29</td><td class="num">2534</td><td class="num">1862</td><td class="num">24576</td><td class="num">7.58</td></tr>
+<tr><td>BaselineERC20B_T2</td><td>project/contracts/benchmark/toolchain-control/BaselineERC20B_T2.sol</td><td>0.8.29</td><td class="num">2987</td><td class="num">2178</td><td class="num">24576</td><td class="num">8.86</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: FUNCTIONAL -->
+  <section id="functional">
+    <div class="card">
+      <h3>Matriks Ringkas Uji Fungsional (Standar &times; Operasi)</h3>
+      <div class="table-wrap"><table><thead><tr><th>Operasi</th><th>ERC-3643</th><th>ERC-1400</th><th>ERC-7943</th></tr></thead><tbody><tr><td>deploy</td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>onboardInvestor</td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>mint</td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>transfer_eligible</td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>transfer_ineligible_rejected</td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>batchTransfer</td><td><span class="badge ok">PASS</span></td><td><span class="badge warn">NA_NATIVE</span></td><td><span class="badge warn">NA_NATIVE</span></td></tr>
+<tr><td>freeze_blocks_transfer</td><td><span class="badge ok">PASS</span></td><td><span class="badge warn">NA_NATIVE</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>unfreeze_allows_transfer</td><td><span class="badge ok">PASS</span></td><td><span class="badge warn">NA_NATIVE</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>forceTransfer_unauthorized_rejected</td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>forceTransfer_authorized</td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td><td><span class="badge ok">PASS</span></td></tr>
+<tr><td>recoverWallet</td><td><span class="badge ok">PASS</span></td><td><span class="badge warn">NA_NATIVE</span></td><td><span class="badge warn">NA_NATIVE</span></td></tr>
+<tr><td>partitionTransfer</td><td><span class="badge warn">NA_NATIVE</span></td><td><span class="badge ok">PASS</span></td><td><span class="badge warn">NA_NATIVE</span></td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Rincian Lengkap 36 Baris (<code>results/functional/functional-matrix.csv</code>)</h3>
+      <div class="table-wrap"><table><thead><tr><th>standard</th><th>operation</th><th>status</th><th>detail</th></tr></thead><tbody><tr><td>ERC-3643</td><td>deploy</td><td><span class="badge ok">PASS</span></td><td>deployed at 0x5fc8d32690cc91d4c39d9d3abcbd16989f875707</td></tr>
+<tr><td>ERC-3643</td><td>onboardInvestor</td><td><span class="badge ok">PASS</span></td><td>3 investors onboarded</td></tr>
+<tr><td>ERC-3643</td><td>mint</td><td><span class="badge ok">PASS</span></td><td>minted 1000 tokens to inv1</td></tr>
+<tr><td>ERC-3643</td><td>transfer_eligible</td><td><span class="badge ok">PASS</span></td><td>inv1 -&gt; inv2 100 tokens succeeded</td></tr>
+<tr><td>ERC-3643</td><td>transfer_ineligible_rejected</td><td><span class="badge ok">PASS</span></td><td>reverted as expected</td></tr>
+<tr><td>ERC-3643</td><td>batchTransfer</td><td><span class="badge ok">PASS</span></td><td>batch transfer to inv2+inv3 succeeded</td></tr>
+<tr><td>ERC-3643</td><td>freeze_blocks_transfer</td><td><span class="badge ok">PASS</span></td><td>transfer blocked while frozen</td></tr>
+<tr><td>ERC-3643</td><td>unfreeze_allows_transfer</td><td><span class="badge ok">PASS</span></td><td>transfer succeeded after unfreeze</td></tr>
+<tr><td>ERC-3643</td><td>forceTransfer_unauthorized_rejected</td><td><span class="badge ok">PASS</span></td><td>unauthorized forceTransfer reverted</td></tr>
+<tr><td>ERC-3643</td><td>forceTransfer_authorized</td><td><span class="badge ok">PASS</span></td><td>authorized forceTransfer succeeded</td></tr>
+<tr><td>ERC-3643</td><td>recoverWallet</td><td><span class="badge ok">PASS</span></td><td>recovered 20000000000000000000 tokens to new wallet</td></tr>
+<tr><td>ERC-3643</td><td>partitionTransfer</td><td><span class="badge warn">NA_NATIVE</span></td><td>not supported natively</td></tr>
+<tr><td>ERC-1400</td><td>deploy</td><td><span class="badge ok">PASS</span></td><td>deployed at 0x5fbdb2315678afecb367f032d93f642f64180aa3</td></tr>
+<tr><td>ERC-1400</td><td>onboardInvestor</td><td><span class="badge ok">PASS</span></td><td>3 investors onboarded</td></tr>
+<tr><td>ERC-1400</td><td>mint</td><td><span class="badge ok">PASS</span></td><td>minted 1000 tokens to inv1</td></tr>
+<tr><td>ERC-1400</td><td>transfer_eligible</td><td><span class="badge ok">PASS</span></td><td>inv1 -&gt; inv2 100 tokens succeeded</td></tr>
+<tr><td>ERC-1400</td><td>transfer_ineligible_rejected</td><td><span class="badge ok">PASS</span></td><td>reverted as expected</td></tr>
+<tr><td>ERC-1400</td><td>batchTransfer</td><td><span class="badge warn">NA_NATIVE</span></td><td>not supported natively</td></tr>
+<tr><td>ERC-1400</td><td>freeze_blocks_transfer</td><td><span class="badge warn">NA_NATIVE</span></td><td>no native balance freeze</td></tr>
+<tr><td>ERC-1400</td><td>unfreeze_allows_transfer</td><td><span class="badge warn">NA_NATIVE</span></td><td>no native balance unfreeze</td></tr>
+<tr><td>ERC-1400</td><td>forceTransfer_unauthorized_rejected</td><td><span class="badge ok">PASS</span></td><td>unauthorized forceTransfer reverted</td></tr>
+<tr><td>ERC-1400</td><td>forceTransfer_authorized</td><td><span class="badge ok">PASS</span></td><td>authorized forceTransfer succeeded</td></tr>
+<tr><td>ERC-1400</td><td>recoverWallet</td><td><span class="badge warn">NA_NATIVE</span></td><td>not supported natively</td></tr>
+<tr><td>ERC-1400</td><td>partitionTransfer</td><td><span class="badge ok">PASS</span></td><td>mint &amp; transfer on TRANCHE_B succeeded</td></tr>
+<tr><td>ERC-7943</td><td>deploy</td><td><span class="badge ok">PASS</span></td><td>deployed at 0x5fbdb2315678afecb367f032d93f642f64180aa3</td></tr>
+<tr><td>ERC-7943</td><td>onboardInvestor</td><td><span class="badge ok">PASS</span></td><td>3 investors onboarded</td></tr>
+<tr><td>ERC-7943</td><td>mint</td><td><span class="badge ok">PASS</span></td><td>minted 1000 tokens to inv1</td></tr>
+<tr><td>ERC-7943</td><td>transfer_eligible</td><td><span class="badge ok">PASS</span></td><td>inv1 -&gt; inv2 100 tokens succeeded</td></tr>
+<tr><td>ERC-7943</td><td>transfer_ineligible_rejected</td><td><span class="badge ok">PASS</span></td><td>reverted as expected</td></tr>
+<tr><td>ERC-7943</td><td>batchTransfer</td><td><span class="badge warn">NA_NATIVE</span></td><td>not supported natively</td></tr>
+<tr><td>ERC-7943</td><td>freeze_blocks_transfer</td><td><span class="badge ok">PASS</span></td><td>transfer blocked while frozen</td></tr>
+<tr><td>ERC-7943</td><td>unfreeze_allows_transfer</td><td><span class="badge ok">PASS</span></td><td>transfer succeeded after unfreeze</td></tr>
+<tr><td>ERC-7943</td><td>forceTransfer_unauthorized_rejected</td><td><span class="badge ok">PASS</span></td><td>unauthorized forceTransfer reverted</td></tr>
+<tr><td>ERC-7943</td><td>forceTransfer_authorized</td><td><span class="badge ok">PASS</span></td><td>authorized forceTransfer succeeded</td></tr>
+<tr><td>ERC-7943</td><td>recoverWallet</td><td><span class="badge warn">NA_NATIVE</span></td><td>not supported natively</td></tr>
+<tr><td>ERC-7943</td><td>partitionTransfer</td><td><span class="badge warn">NA_NATIVE</span></td><td>not supported natively</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: GAS -->
+  <section id="gas">
+    <div class="grid-2">
+      
+    <div class="chart-card">
+      <h4>Median Gas: Deploy Sistem (cold)</h4>
+      <svg viewBox="0 0 760 282" width="100%" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Median Gas: Deploy Sistem (cold)">
+        
+        <text x="200" y="50" text-anchor="end" class="svg-label">Baseline-ERC20A-T2 (0.8.29)</text>
+        <rect x="210" y="36" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="36" width="17.0" height="20" rx="4" fill="#94a3b8" />
+        <text x="640" y="50" class="svg-val">512,977</text>
+      
+
+        <text x="200" y="84" text-anchor="end" class="svg-label">Baseline-ERC20A (0.8.17)</text>
+        <rect x="210" y="70" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="70" width="20.7" height="20" rx="4" fill="#64748b" />
+        <text x="640" y="84" class="svg-val">622,481</text>
+      
+
+        <text x="200" y="118" text-anchor="end" class="svg-label">Baseline-ERC20B-T2 (0.8.29)</text>
+        <rect x="210" y="104" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="104" width="20.2" height="20" rx="4" fill="#94a3b8" />
+        <text x="640" y="118" class="svg-val">607,359</text>
+      
+
+        <text x="200" y="152" text-anchor="end" class="svg-label">Baseline-ERC20B (0.8.17)</text>
+        <rect x="210" y="138" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="138" width="24.7" height="20" rx="4" fill="#64748b" />
+        <text x="640" y="152" class="svg-val">743,291</text>
+      
+
+        <text x="200" y="186" text-anchor="end" class="svg-label">ERC-7943 (uRWA20, 0.8.29)</text>
+        <rect x="210" y="172" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="172" width="67.6" height="20" rx="4" fill="#0ea5e9" />
+        <text x="640" y="186" class="svg-val">2,037,080</text>
+      
+
+        <text x="200" y="220" text-anchor="end" class="svg-label">ERC-1400 (0.8.17)</text>
+        <rect x="210" y="206" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="206" width="309.8" height="20" rx="4" fill="#f59e0b" />
+        <text x="640" y="220" class="svg-val">9,331,775</text>
+      
+
+        <text x="200" y="254" text-anchor="end" class="svg-label">ERC-3643 (T-REX, 0.8.17)</text>
+        <rect x="210" y="240" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="240" width="420.0" height="20" rx="4" fill="#4f46e5" />
+        <text x="640" y="254" class="svg-val">12,652,997</text>
+      
+      </svg>
+    </div>
+  
+      
+    <div class="chart-card">
+      <h4>Median Gas: Onboard 1 Investor (cold)</h4>
+      <svg viewBox="0 0 760 180" width="100%" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Median Gas: Onboard 1 Investor (cold)">
+        
+        <text x="200" y="50" text-anchor="end" class="svg-label">ERC-1400 (Validator allowlist)</text>
+        <rect x="210" y="36" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="36" width="6.6" height="20" rx="4" fill="#f59e0b" />
+        <text x="640" y="50" class="svg-val">51,951</text>
+      
+
+        <text x="200" y="84" text-anchor="end" class="svg-label">ERC-7943 (send+recv whitelist)</text>
+        <rect x="210" y="70" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="70" width="12.1" height="20" rx="4" fill="#0ea5e9" />
+        <text x="640" y="84" class="svg-val">96,161</text>
+      
+
+        <text x="200" y="118" text-anchor="end" class="svg-label">ERC-3643 (K=1 claim topic)</text>
+        <rect x="210" y="104" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="104" width="346.4" height="20" rx="4" fill="#4f46e5" />
+        <text x="640" y="118" class="svg-val">2,743,962</text>
+      
+
+        <text x="200" y="152" text-anchor="end" class="svg-label">ERC-3643 (K=3 claim topics)</text>
+        <rect x="210" y="138" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="138" width="420.0" height="20" rx="4" fill="#312e81" />
+        <text x="640" y="152" class="svg-val">3,327,350</text>
+      
+      </svg>
+    </div>
+  
+    </div>
+    <div class="grid-2">
+      
+    <div class="chart-card">
+      <h4>Median Gas: Transfer Eligible (cold vs warm)</h4>
+      <svg viewBox="0 0 760 384" width="100%" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Median Gas: Transfer Eligible (cold vs warm)">
+        
+        <text x="200" y="50" text-anchor="end" class="svg-label">Baseline-A (warm)</text>
+        <rect x="210" y="36" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="36" width="70.7" height="20" rx="4" fill="#cbd5e1" />
+        <text x="640" y="50" class="svg-val">34,370</text>
+      
+
+        <text x="200" y="84" text-anchor="end" class="svg-label">Baseline-A (cold)</text>
+        <rect x="210" y="70" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="70" width="105.8" height="20" rx="4" fill="#64748b" />
+        <text x="640" y="84" class="svg-val">51,470</text>
+      
+
+        <text x="200" y="118" text-anchor="end" class="svg-label">ERC-7943 (warm, 0.8.29)</text>
+        <rect x="210" y="104" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="104" width="86.8" height="20" rx="4" fill="#7dd3fc" />
+        <text x="640" y="118" class="svg-val">42,220</text>
+      
+
+        <text x="200" y="152" text-anchor="end" class="svg-label">ERC-7943 (cold, 0.8.29)</text>
+        <rect x="210" y="138" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="138" width="122.0" height="20" rx="4" fill="#0ea5e9" />
+        <text x="640" y="152" class="svg-val">59,320</text>
+      
+
+        <text x="200" y="186" text-anchor="end" class="svg-label">ERC-1400 (warm, 0.8.17)</text>
+        <rect x="210" y="172" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="172" width="216.8" height="20" rx="4" fill="#fcd34d" />
+        <text x="640" y="186" class="svg-val">105,440</text>
+      
+
+        <text x="200" y="220" text-anchor="end" class="svg-label">ERC-1400 (cold, 0.8.17)</text>
+        <rect x="210" y="206" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="206" width="420.0" height="20" rx="4" fill="#f59e0b" />
+        <text x="640" y="220" class="svg-val">204,249</text>
+      
+
+        <text x="200" y="254" text-anchor="end" class="svg-label">ERC-3643 (warm, M=0)</text>
+        <rect x="210" y="240" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="240" width="290.7" height="20" rx="4" fill="#a5b4fc" />
+        <text x="640" y="254" class="svg-val">141,368</text>
+      
+
+        <text x="200" y="288" text-anchor="end" class="svg-label">ERC-3643 (cold, M=0)</text>
+        <rect x="210" y="274" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="274" width="325.9" height="20" rx="4" fill="#4f46e5" />
+        <text x="640" y="288" class="svg-val">158,468</text>
+      
+
+        <text x="200" y="322" text-anchor="end" class="svg-label">ERC-3643 (cold, M=1 modul)</text>
+        <rect x="210" y="308" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="308" width="357.8" height="20" rx="4" fill="#4338ca" />
+        <text x="640" y="322" class="svg-val">174,020</text>
+      
+
+        <text x="200" y="356" text-anchor="end" class="svg-label">ERC-3643 (cold, M=3 modul)</text>
+        <rect x="210" y="342" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="342" width="409.4" height="20" rx="4" fill="#312e81" />
+        <text x="640" y="356" class="svg-val">199,105</text>
+      
+      </svg>
+    </div>
+  
+      
+    <div class="chart-card">
+      <h4>Skala batchTransfer — ERC-3643 (Sesi 6A, B=1..100)</h4>
+      <svg viewBox="0 0 760 214" width="100%" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Skala batchTransfer — ERC-3643 (Sesi 6A, B=1..100)">
+        
+        <text x="200" y="50" text-anchor="end" class="svg-label">B = 1 penerima</text>
+        <rect x="210" y="36" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="36" width="8.2" height="20" rx="4" fill="#818cf8" />
+        <text x="640" y="50" class="svg-val">159,645</text>
+      
+
+        <text x="200" y="84" text-anchor="end" class="svg-label">B = 3 penerima (t3-gas)</text>
+        <rect x="210" y="70" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="70" width="16.5" height="20" rx="4" fill="#6366f1" />
+        <text x="640" y="84" class="svg-val">322,991</text>
+      
+
+        <text x="200" y="118" text-anchor="end" class="svg-label">B = 10 penerima</text>
+        <rect x="210" y="104" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="104" width="45.6" height="20" rx="4" fill="#4f46e5" />
+        <text x="640" y="118" class="svg-val">891,961</text>
+      
+
+        <text x="200" y="152" text-anchor="end" class="svg-label">B = 50 penerima</text>
+        <rect x="210" y="138" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="138" width="212.0" height="20" rx="4" fill="#4338ca" />
+        <text x="640" y="152" class="svg-val">4,146,650</text>
+      
+
+        <text x="200" y="186" text-anchor="end" class="svg-label">B = 100 penerima</text>
+        <rect x="210" y="172" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="172" width="420.0" height="20" rx="4" fill="#312e81" />
+        <text x="640" y="186" class="svg-val">8,215,062</text>
+      
+      </svg>
+    </div>
+  
+    </div>
+    
+    <div class="chart-card">
+      <h4>Kontrol Toolchain: Efek Compiler/EVM/OZ pada Deploy Baseline</h4>
+      <svg viewBox="0 0 760 180" width="100%" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Kontrol Toolchain: Efek Compiler/EVM/OZ pada Deploy Baseline">
+        
+        <text x="200" y="50" text-anchor="end" class="svg-label">Baseline-A T1 (0.8.17 / OZ4)</text>
+        <rect x="210" y="36" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="36" width="351.7" height="20" rx="4" fill="#64748b" />
+        <text x="640" y="50" class="svg-val">622,481 gas</text>
+      
+
+        <text x="200" y="84" text-anchor="end" class="svg-label">Baseline-A T2 (0.8.29 / OZ5)</text>
+        <rect x="210" y="70" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="70" width="289.9" height="20" rx="4" fill="#0ea5e9" />
+        <text x="640" y="84" class="svg-val">512,977 gas (-17.6%)</text>
+      
+
+        <text x="200" y="118" text-anchor="end" class="svg-label">Baseline-B T1 (0.8.17 / OZ4)</text>
+        <rect x="210" y="104" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="104" width="420.0" height="20" rx="4" fill="#64748b" />
+        <text x="640" y="118" class="svg-val">743,291 gas</text>
+      
+
+        <text x="200" y="152" text-anchor="end" class="svg-label">Baseline-B T2 (0.8.29 / OZ5)</text>
+        <rect x="210" y="138" width="420" height="20" rx="4" fill="#eef2f7" />
+        <rect x="210" y="138" width="343.2" height="20" rx="4" fill="#0ea5e9" />
+        <text x="640" y="152" class="svg-val">607,359 gas (-18.3%)</text>
+      
+      </svg>
+    </div>
+  
+
+    <div class="card">
+      <h3>Ringkasan Gas Utama (<code>results/gas/gas-summary.csv</code> &mdash; 36 kelompok, 10 repetisi)</h3>
+      <input class="search-box" placeholder="Filter standar / operasi..." onkeyup="filterTable(this, 'tbl-gas-main')" />
+      <div class="table-wrap"><table id="tbl-gas-main"><thead><tr><th>standard</th><th>operation</th><th>state_size</th><th>param_variant</th><th>cold_or_warm</th><th>solc_version</th><th>runs</th><th>median_gas</th><th>min_gas</th><th>max_gas</th><th>stddev_gas</th><th>deterministic</th><th>repo_commit</th></tr></thead><tbody><tr><td>Baseline-ERC20A</td><td>deploy</td><td class="num">0</td><td>single_contract</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">622481</td><td class="num">622481</td><td class="num">622481</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>Baseline-ERC20A</td><td>mint</td><td class="num">0</td><td>1000_tokens</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">68249</td><td class="num">68249</td><td class="num">68249</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>Baseline-ERC20A</td><td>transfer_eligible</td><td class="num">0</td><td>cold_recipient</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">51470</td><td class="num">51470</td><td class="num">51470</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>Baseline-ERC20A</td><td>transfer_eligible</td><td class="num">0</td><td>warm_recipient</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">34370</td><td class="num">34370</td><td class="num">34370</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>Baseline-ERC20B</td><td>deploy</td><td class="num">0</td><td>single_contract</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">743291</td><td class="num">743291</td><td class="num">743291</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>Baseline-ERC20B</td><td>mint</td><td class="num">0</td><td>1000_tokens</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">70502</td><td class="num">70502</td><td class="num">70502</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>Baseline-ERC20B</td><td>transfer_eligible</td><td class="num">0</td><td>cold_recipient</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">51426</td><td class="num">51426</td><td class="num">51426</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>Baseline-ERC20B</td><td>transfer_eligible</td><td class="num">0</td><td>warm_recipient</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">34326</td><td class="num">34326</td><td class="num">34326</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>deploy</td><td class="num">0</td><td>full_system</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">12652997</td><td class="num">12652997</td><td class="num">12652997</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>onboardInvestor</td><td class="num">0</td><td>single_investor</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">2743962</td><td class="num">2743962</td><td class="num">2743962</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>mint</td><td class="num">5</td><td>1000_tokens</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">170414</td><td class="num">170414</td><td class="num">170414</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>transfer_eligible</td><td class="num">5</td><td>cold_recipient</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">158468</td><td class="num">158468</td><td class="num">158468</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>transfer_eligible</td><td class="num">5</td><td>warm_recipient</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">141368</td><td class="num">141368</td><td class="num">141368</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>transfer_ineligible_revert</td><td class="num">5</td><td>reverted_no_receipt</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>batchTransfer</td><td class="num">5</td><td>3_recipients</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">322991</td><td class="num">322991</td><td class="num">322991</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>freeze</td><td class="num">5</td><td>partial_100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">50731</td><td class="num">50731</td><td class="num">50731</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>unfreeze</td><td class="num">5</td><td>partial_100</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">26522</td><td class="num">26522</td><td class="num">26522</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>forceTransfer</td><td class="num">5</td><td>authorized_warm</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">138604</td><td class="num">138604</td><td class="num">138604</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-3643</td><td>recoverWallet</td><td class="num">5</td><td>with_onchainid_addkey</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">357870</td><td class="num">357870</td><td class="num">357870</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-1400</td><td>deploy</td><td class="num">0</td><td>full_system</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">9331775</td><td class="num">9331775</td><td class="num">9331775</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-1400</td><td>onboardInvestor</td><td class="num">0</td><td>single_investor</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">51951</td><td class="num">51951</td><td class="num">51951</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-1400</td><td>mint</td><td class="num">5</td><td>1000_tokens</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">297086</td><td class="num">297086</td><td class="num">297086</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-1400</td><td>transfer_eligible</td><td class="num">5</td><td>cold_recipient</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">204249</td><td class="num">204249</td><td class="num">204249</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-1400</td><td>transfer_eligible</td><td class="num">5</td><td>warm_recipient</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">105440</td><td class="num">105440</td><td class="num">105440</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-1400</td><td>transfer_ineligible_revert</td><td class="num">5</td><td>reverted_no_receipt</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-1400</td><td>forceTransfer</td><td class="num">5</td><td>authorized_warm</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">114057</td><td class="num">114057</td><td class="num">114057</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-1400</td><td>partitionTransfer</td><td class="num">5</td><td>tranche_b_cold</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">204249</td><td class="num">204249</td><td class="num">204249</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>deploy</td><td class="num">0</td><td>full_system</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">2037080</td><td class="num">2037080</td><td class="num">2037080</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>onboardInvestor</td><td class="num">0</td><td>single_investor</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">96161</td><td class="num">96161</td><td class="num">96161</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>mint</td><td class="num">5</td><td>1000_tokens</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">73222</td><td class="num">73222</td><td class="num">73222</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>transfer_eligible</td><td class="num">5</td><td>cold_recipient</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">59320</td><td class="num">59320</td><td class="num">59320</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>transfer_eligible</td><td class="num">5</td><td>warm_recipient</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">42220</td><td class="num">42220</td><td class="num">42220</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>transfer_ineligible_revert</td><td class="num">5</td><td>reverted_no_receipt</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>freeze</td><td class="num">5</td><td>partial_100</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">48169</td><td class="num">48169</td><td class="num">48169</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>unfreeze</td><td class="num">5</td><td>partial_100</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">26185</td><td class="num">26185</td><td class="num">26185</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr>
+<tr><td>ERC-7943</td><td>forceTransfer</td><td class="num">5</td><td>authorized_warm</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">44305</td><td class="num">44305</td><td class="num">44305</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>946b7b8</td></tr></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h3>Ringkasan Gas Pelengkap Sesi 6A (<code>results/supplement/gas-summary-supplement.csv</code> &mdash; 93 kelompok, 930 baris)</h3>
+      <input class="search-box" placeholder="Filter A2a / A2b / A2c / A2d / A2e / toolchain / A4..." onkeyup="filterTable(this, 'tbl-gas-supp')" />
+      <div class="table-wrap"><table id="tbl-gas-supp"><thead><tr><th>supplement_id</th><th>standard</th><th>operation</th><th>state_size</th><th>param_variant</th><th>cold_or_warm</th><th>solc_version</th><th>runs</th><th>median_gas</th><th>min_gas</th><th>max_gas</th><th>stddev_gas</th><th>deterministic</th><th>repo_commit</th><th>note</th></tr></thead><tbody><tr><td>A2a-investors</td><td>ERC-3643</td><td>onboardInvestor</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">2743950</td><td class="num">2743950</td><td class="num">2743950</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>mint</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">170414</td><td class="num">170414</td><td class="num">170414</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">158468</td><td class="num">158468</td><td class="num">158468</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">1</td><td>investors=1</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">141368</td><td class="num">141368</td><td class="num">141368</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>freeze</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">50731</td><td class="num">50731</td><td class="num">50731</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>unfreeze</td><td class="num">1</td><td>investors=1</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">26522</td><td class="num">26522</td><td class="num">26522</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>forceTransfer</td><td class="num">1</td><td>investors=1</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">138604</td><td class="num">138604</td><td class="num">138604</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>onboardInvestor</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">2743746</td><td class="num">2743746</td><td class="num">2743746</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>mint</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">170414</td><td class="num">170414</td><td class="num">170414</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">158468</td><td class="num">158468</td><td class="num">158468</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">10</td><td>investors=10</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">141368</td><td class="num">141368</td><td class="num">141368</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>freeze</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">50731</td><td class="num">50731</td><td class="num">50731</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>unfreeze</td><td class="num">10</td><td>investors=10</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">26522</td><td class="num">26522</td><td class="num">26522</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>forceTransfer</td><td class="num">10</td><td>investors=10</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">138604</td><td class="num">138604</td><td class="num">138604</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>onboardInvestor</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">2743734</td><td class="num">2743734</td><td class="num">2743734</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>mint</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">170414</td><td class="num">170414</td><td class="num">170414</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">158468</td><td class="num">158468</td><td class="num">158468</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">100</td><td>investors=100</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">141368</td><td class="num">141368</td><td class="num">141368</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>freeze</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">50731</td><td class="num">50731</td><td class="num">50731</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>unfreeze</td><td class="num">100</td><td>investors=100</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">26522</td><td class="num">26522</td><td class="num">26522</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-3643</td><td>forceTransfer</td><td class="num">100</td><td>investors=100</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">138604</td><td class="num">138604</td><td class="num">138604</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>onboardInvestor</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">51939</td><td class="num">51939</td><td class="num">51939</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>mint</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">297086</td><td class="num">297086</td><td class="num">297086</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>transfer_eligible</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">204249</td><td class="num">204249</td><td class="num">204249</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>transfer_eligible</td><td class="num">1</td><td>investors=1</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">105440</td><td class="num">105440</td><td class="num">105440</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>forceTransfer</td><td class="num">1</td><td>investors=1</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">114057</td><td class="num">114057</td><td class="num">114057</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>onboardInvestor</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">51735</td><td class="num">51735</td><td class="num">51735</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>mint</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">297086</td><td class="num">297086</td><td class="num">297086</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>transfer_eligible</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">204249</td><td class="num">204249</td><td class="num">204249</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>transfer_eligible</td><td class="num">10</td><td>investors=10</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">105440</td><td class="num">105440</td><td class="num">105440</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>forceTransfer</td><td class="num">10</td><td>investors=10</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">114057</td><td class="num">114057</td><td class="num">114057</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>onboardInvestor</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">51735</td><td class="num">51735</td><td class="num">51735</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>mint</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">297086</td><td class="num">297086</td><td class="num">297086</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>transfer_eligible</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">204249</td><td class="num">204249</td><td class="num">204249</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>transfer_eligible</td><td class="num">100</td><td>investors=100</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">105440</td><td class="num">105440</td><td class="num">105440</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-1400</td><td>forceTransfer</td><td class="num">100</td><td>investors=100</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">114057</td><td class="num">114057</td><td class="num">114057</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>onboardInvestor</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">96137</td><td class="num">96137</td><td class="num">96137</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>mint</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">73222</td><td class="num">73222</td><td class="num">73222</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>transfer_eligible</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">59320</td><td class="num">59320</td><td class="num">59320</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>transfer_eligible</td><td class="num">1</td><td>investors=1</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">42220</td><td class="num">42220</td><td class="num">42220</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>freeze</td><td class="num">1</td><td>investors=1</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">48169</td><td class="num">48169</td><td class="num">48169</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>unfreeze</td><td class="num">1</td><td>investors=1</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">26185</td><td class="num">26185</td><td class="num">26185</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>forceTransfer</td><td class="num">1</td><td>investors=1</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">44305</td><td class="num">44305</td><td class="num">44305</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>onboardInvestor</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">95729</td><td class="num">95729</td><td class="num">95729</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>mint</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">73222</td><td class="num">73222</td><td class="num">73222</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>transfer_eligible</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">59320</td><td class="num">59320</td><td class="num">59320</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>transfer_eligible</td><td class="num">10</td><td>investors=10</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">42220</td><td class="num">42220</td><td class="num">42220</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>freeze</td><td class="num">10</td><td>investors=10</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">48169</td><td class="num">48169</td><td class="num">48169</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>unfreeze</td><td class="num">10</td><td>investors=10</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">26185</td><td class="num">26185</td><td class="num">26185</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>forceTransfer</td><td class="num">10</td><td>investors=10</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">44305</td><td class="num">44305</td><td class="num">44305</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>onboardInvestor</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">95729</td><td class="num">95729</td><td class="num">95729</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>mint</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">73222</td><td class="num">73222</td><td class="num">73222</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>transfer_eligible</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">59320</td><td class="num">59320</td><td class="num">59320</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>transfer_eligible</td><td class="num">100</td><td>investors=100</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">42220</td><td class="num">42220</td><td class="num">42220</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>freeze</td><td class="num">100</td><td>investors=100</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">48169</td><td class="num">48169</td><td class="num">48169</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>unfreeze</td><td class="num">100</td><td>investors=100</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">26185</td><td class="num">26185</td><td class="num">26185</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2a-investors</td><td>ERC-7943</td><td>forceTransfer</td><td class="num">100</td><td>investors=100</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">44305</td><td class="num">44305</td><td class="num">44305</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2b-batch</td><td>ERC-3643</td><td>batchTransfer</td><td class="num">1</td><td>batch=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">159645</td><td class="num">159645</td><td class="num">159645</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2b-batch</td><td>ERC-3643</td><td>batchTransfer</td><td class="num">10</td><td>batch=10</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">891961</td><td class="num">891961</td><td class="num">891961</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2b-batch</td><td>ERC-3643</td><td>batchTransfer</td><td class="num">50</td><td>batch=50</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">4146650</td><td class="num">4146650</td><td class="num">4146650</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2b-batch</td><td>ERC-3643</td><td>batchTransfer</td><td class="num">100</td><td>batch=100</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">8215062</td><td class="num">8215062</td><td class="num">8215062</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2c-topics</td><td>ERC-3643</td><td>onboardInvestor</td><td class="num">0</td><td>claim_topics=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">2743950</td><td class="num">2743950</td><td class="num">2743950</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2c-topics</td><td>ERC-3643</td><td>mint</td><td class="num">2</td><td>claim_topics=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">170414</td><td class="num">170414</td><td class="num">170414</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2c-topics</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">2</td><td>claim_topics=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">158468</td><td class="num">158468</td><td class="num">158468</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2c-topics</td><td>ERC-3643</td><td>onboardInvestor</td><td class="num">0</td><td>claim_topics=3</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">3327350</td><td class="num">3327350</td><td class="num">3327350</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2c-topics</td><td>ERC-3643</td><td>mint</td><td class="num">2</td><td>claim_topics=3</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">265482</td><td class="num">265482</td><td class="num">265482</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2c-topics</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">2</td><td>claim_topics=3</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">253536</td><td class="num">253536</td><td class="num">253536</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>mint</td><td class="num">5</td><td>compliance_modules=0</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">170414</td><td class="num">170414</td><td class="num">170414</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">5</td><td>compliance_modules=0</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">158468</td><td class="num">158468</td><td class="num">158468</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>batchTransfer</td><td class="num">5</td><td>compliance_modules=0</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">322991</td><td class="num">322991</td><td class="num">322991</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>mint</td><td class="num">5</td><td>compliance_modules=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">185884</td><td class="num">185884</td><td class="num">185884</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">5</td><td>compliance_modules=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">174020</td><td class="num">174020</td><td class="num">174020</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>batchTransfer</td><td class="num">5</td><td>compliance_modules=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">352647</td><td class="num">352647</td><td class="num">352647</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>mint</td><td class="num">5</td><td>compliance_modules=3</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">214525</td><td class="num">214525</td><td class="num">214525</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>transfer_eligible</td><td class="num">5</td><td>compliance_modules=3</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">199105</td><td class="num">199105</td><td class="num">199105</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2d-modules</td><td>ERC-3643</td><td>batchTransfer</td><td class="num">5</td><td>compliance_modules=3</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">397902</td><td class="num">397902</td><td class="num">397902</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2e-partitions</td><td>ERC-1400</td><td>issueByPartition</td><td class="num">2</td><td>partitions=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">297086</td><td class="num">297086</td><td class="num">297086</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2e-partitions</td><td>ERC-1400</td><td>transferByPartition</td><td class="num">2</td><td>partitions=1</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">204249</td><td class="num">204249</td><td class="num">204249</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2e-partitions</td><td>ERC-1400</td><td>transferByPartition</td><td class="num">2</td><td>partitions=1</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">105440</td><td class="num">105440</td><td class="num">105440</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2e-partitions</td><td>ERC-1400</td><td>issueByPartition</td><td class="num">2</td><td>partitions=3</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">228686</td><td class="num">228686</td><td class="num">228686</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2e-partitions</td><td>ERC-1400</td><td>transferByPartition</td><td class="num">2</td><td>partitions=3</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">204249</td><td class="num">204249</td><td class="num">204249</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A2e-partitions</td><td>ERC-1400</td><td>transferByPartition</td><td class="num">2</td><td>partitions=3</td><td>warm</td><td>0.8.17</td><td class="num">10</td><td class="num">105440</td><td class="num">105440</td><td class="num">105440</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>toolchain-control</td><td>Baseline-ERC20A-T2</td><td>deploy</td><td class="num">0</td><td>solc_0.8.29_cancun_oz5</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">512977</td><td class="num">512977</td><td class="num">512977</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>toolchain-control</td><td>Baseline-ERC20A-T2</td><td>mint</td><td class="num">0</td><td>solc_0.8.29_cancun_oz5</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">68427</td><td class="num">68427</td><td class="num">68427</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>toolchain-control</td><td>Baseline-ERC20A-T2</td><td>transfer_eligible</td><td class="num">0</td><td>solc_0.8.29_cancun_oz5</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">51613</td><td class="num">51613</td><td class="num">51613</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>toolchain-control</td><td>Baseline-ERC20A-T2</td><td>transfer_eligible</td><td class="num">0</td><td>solc_0.8.29_cancun_oz5</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">34513</td><td class="num">34513</td><td class="num">34513</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>toolchain-control</td><td>Baseline-ERC20B-T2</td><td>deploy</td><td class="num">0</td><td>solc_0.8.29_cancun_oz5</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">607359</td><td class="num">607359</td><td class="num">607359</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>toolchain-control</td><td>Baseline-ERC20B-T2</td><td>mint</td><td class="num">0</td><td>solc_0.8.29_cancun_oz5</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">70702</td><td class="num">70702</td><td class="num">70702</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>toolchain-control</td><td>Baseline-ERC20B-T2</td><td>transfer_eligible</td><td class="num">0</td><td>solc_0.8.29_cancun_oz5</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">51591</td><td class="num">51591</td><td class="num">51591</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>toolchain-control</td><td>Baseline-ERC20B-T2</td><td>transfer_eligible</td><td class="num">0</td><td>solc_0.8.29_cancun_oz5</td><td>warm</td><td>0.8.29</td><td class="num">10</td><td class="num">34491</td><td class="num">34491</td><td class="num">34491</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>&quot;&quot;</td></tr>
+<tr><td>A4-revert-gas</td><td>ERC-3643</td><td>transfer_ineligible_revert</td><td class="num">1</td><td>revert_fixed_gaslimit</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>NO_RECEIPT: An unknown RPC error occurred.</td></tr>
+<tr><td>A4-revert-gas</td><td>ERC-1400</td><td>transfer_ineligible_revert</td><td class="num">1</td><td>revert_fixed_gaslimit</td><td>cold</td><td>0.8.17</td><td class="num">10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>NO_RECEIPT: An unknown RPC error occurred.</td></tr>
+<tr><td>A4-revert-gas</td><td>ERC-7943</td><td>transfer_ineligible_revert</td><td class="num">1</td><td>revert_fixed_gaslimit</td><td>cold</td><td>0.8.29</td><td class="num">10</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.00</td><td><span class="badge ok">YES</span></td><td>ece51b7</td><td>NO_RECEIPT: An unknown RPC error occurred.</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SECURITY -->
+  <section id="security">
+    <div class="card">
+      <h3>Ringkasan Slither 0.11.6 Scope 2 (<code>results/supplement/slither/slither-scope2-summary.md</code>)</h3>
+      <pre># Ringkasan Temuan Slither 0.11.6 — Cakupan 2 (Jalur Kepatuhan Inti)
+
+- **Metode**: fallback langsung pada masing-masing berkas sumber dengan `solc` terpin dan `--solc-remaps`, menyaring path `node_modules` (OpenZeppelin / dependensi pustaka).
+- **Peringatan validitas**: jumlah temuan **tetap bergantung pada ukuran, jumlah berkas, dan kompleksitas kode** yang dianalisis. Angka di bawah ini **tidak boleh dibandingkan langsung** sebagai ukuran bahwa satu standar &quot;lebih aman&quot; daripada standar lainnya.
+
+## Ringkasan per Standar
+
+| Standar | Kumpulan Berkas | Total | High | Medium | Low | Informational | Optimization |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ERC-3643 | `Token.sol`, `IdentityRegistry.sol`, `ModularCompliance.sol`, `CountryAllowModule.sol` | 173 | 0 | 6 | 30 | 137 | 0 |
+| ERC-1400 | `ERC1400.sol`, `ERC1400TokensValidator.sol` | 76 | 0 | 8 | 45 | 21 | 2 |
+| ERC-7943 | `uRWA20.sol` | 1 | 0 | 0 | 0 | 1 | 0 |
+
+## Rincian per Berkas
+
+| Standar | Berkas | solc | Total | High | Medium | Low | Informational | Optimization |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| ERC-3643 | `lib/T-REX/contracts/token/Token.sol` | `0.8.17` | 87 | 0 | 3 | 15 | 69 | 0 |
+| ERC-3643 | `lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol` | `0.8.17` | 34 | 0 | 1 | 8 | 25 | 0 |
+| ERC-3643 | `lib/T-REX/contracts/compliance/modular/ModularCompliance.sol` | `0.8.17` | 33 | 0 | 2 | 7 | 24 | 0 |
+| ERC-3643 | `lib/T-REX/contracts/compliance/modular/modules/CountryAllowModule.sol` | `0.8.17` | 19 | 0 | 0 | 0 | 19 | 0 |
+| ERC-1400 | `lib/UniversalToken/contracts/ERC1400.sol` | `0.8.17` | 52 | 0 | 5 | 37 | 8 | 2 |
+| ERC-1400 | `lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol` | `0.8.17` | 24 | 0 | 3 | 8 | 13 | 0 |
+| ERC-7943 | `contracts/vendor/uRWA20/uRWA20.sol` | `0.8.29` | 1 | 0 | 0 | 0 | 1 | 0 |</pre>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Solidity Fuzz Tests &mdash; Khusus <code>uRWA20</code> (ERC-7943)</h3>
+        <pre>Compiled 1 Solidity file with solc 0.8.29 (evm target: cancun)
+
+Running Solidity tests
+
+  test/invariants/ComplianceInvariants.t.sol:ComplianceInvariantsTest
+    ✔ testFuzz_TotalSupplyMatchesSum(uint96,uint96) (runs: 256)
+    ✔ testFuzz_MintToUnverifiedReverts(uint96) (runs: 256)
+    ✔ testFuzz_FrozenCannotTransfer(uint96,uint96) (runs: 256)
+    ✔ testFuzz_ForceTransferPreservesTotalSupply(uint96,uint96) (runs: 256)
+
+
+  4 passing</pre>
+      </div>
+      <div class="card">
+        <h3>Cross-Standard Seeded Property Fuzz (256 Runs, seed=20261213)</h3>
+        <div class="table-wrap"><table><thead><tr><th>standard</th><th>invariant</th><th>runs</th><th>seed</th><th>status</th><th>note</th></tr></thead><tbody><tr><td>ERC-3643</td><td>totalSupply == sum(balances)</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>verified after each of 256 randomized mint/transfer steps</td></tr>
+<tr><td>ERC-3643</td><td>transfer_to_unverified_never_succeeds</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>256 randomized transfer attempts to unverified reverted; balance=0</td></tr>
+<tr><td>ERC-3643</td><td>only_authorized_role_can_forceTransfer</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>256 randomized unauthorized forceTransfer attempts reverted</td></tr>
+<tr><td>ERC-3643</td><td>frozen_balance_cannot_be_transferred</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>256 randomized transfer attempts while full balance frozen reverted</td></tr>
+<tr><td>ERC-1400</td><td>totalSupply == sum(balances)</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>verified after each of 256 randomized mint/transfer steps</td></tr>
+<tr><td>ERC-1400</td><td>transfer_to_unverified_never_succeeds</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>256 randomized transfer attempts to unverified reverted; balance=0</td></tr>
+<tr><td>ERC-1400</td><td>only_authorized_role_can_forceTransfer</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>256 randomized unauthorized forceTransfer attempts reverted</td></tr>
+<tr><td>ERC-1400</td><td>frozen_balance_cannot_be_transferred</td><td class="num">0</td><td class="num">20261213</td><td><span class="badge warn">NA_NATIVE</span></td><td>ERC-1400 core does not expose native balance freeze</td></tr>
+<tr><td>ERC-7943</td><td>totalSupply == sum(balances)</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>verified after each of 256 randomized mint/transfer steps</td></tr>
+<tr><td>ERC-7943</td><td>transfer_to_unverified_never_succeeds</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>256 randomized transfer attempts to unverified reverted; balance=0</td></tr>
+<tr><td>ERC-7943</td><td>only_authorized_role_can_forceTransfer</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>256 randomized unauthorized forceTransfer attempts reverted</td></tr>
+<tr><td>ERC-7943</td><td>frozen_balance_cannot_be_transferred</td><td class="num">256</td><td class="num">20261213</td><td><span class="badge ok">PASS</span></td><td>256 randomized transfer attempts while full balance frozen reverted</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Klasifikasi Temuan Slither Scope 2 (250 baris, <code>node_modules</code> disaring)</h3>
+      <input class="search-box" placeholder="Filter detector / file / classification..." onkeyup="filterTable(this, 'tbl-slither-s2')" />
+      <div class="table-wrap"><table id="tbl-slither-s2"><thead><tr><th>finding_id</th><th>standard</th><th>file</th><th>detector</th><th>impact</th><th>confidence</th><th>classification</th><th>reason</th></tr></thead><tbody><tr><td>S2-001</td><td>ERC-3643</td><td>Token.sol</td><td>reentrancy-no-eth</td><td>Medium</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-002</td><td>ERC-3643</td><td>Token.sol</td><td>reentrancy-no-eth</td><td>Medium</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-003</td><td>ERC-3643</td><td>Token.sol</td><td>tautology</td><td>Medium</td><td>High</td><td><span class="badge warn">cannot_determine</span></td><td>Detector tautology (Medium); requires manual context review</td></tr>
+<tr><td>S2-004</td><td>ERC-3643</td><td>Token.sol</td><td>missing-zero-check</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>Missing address(0) validation on administrative setter parameter</td></tr>
+<tr><td>S2-005</td><td>ERC-3643</td><td>Token.sol</td><td>missing-zero-check</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>Missing address(0) validation on administrative setter parameter</td></tr>
+<tr><td>S2-006</td><td>ERC-3643</td><td>Token.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-007</td><td>ERC-3643</td><td>Token.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-008</td><td>ERC-3643</td><td>Token.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-009</td><td>ERC-3643</td><td>Token.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-010</td><td>ERC-3643</td><td>Token.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-011</td><td>ERC-3643</td><td>Token.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-012</td><td>ERC-3643</td><td>Token.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-013</td><td>ERC-3643</td><td>Token.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-014</td><td>ERC-3643</td><td>Token.sol</td><td>reentrancy-benign</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-015</td><td>ERC-3643</td><td>Token.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-016</td><td>ERC-3643</td><td>Token.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-017</td><td>ERC-3643</td><td>Token.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-018</td><td>ERC-3643</td><td>Token.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-019</td><td>ERC-3643</td><td>Token.sol</td><td>boolean-equal</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (boolean-equal), not an exploitable vulnerability</td></tr>
+<tr><td>S2-020</td><td>ERC-3643</td><td>Token.sol</td><td>costly-loop</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (costly-loop), not an exploitable vulnerability</td></tr>
+<tr><td>S2-021</td><td>ERC-3643</td><td>Token.sol</td><td>costly-loop</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (costly-loop), not an exploitable vulnerability</td></tr>
+<tr><td>S2-022</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-023</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-024</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-025</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-026</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-027</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-028</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-029</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-030</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-031</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-032</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-033</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-034</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-035</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-036</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-037</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-038</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-039</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-040</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-041</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-042</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-043</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-044</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-045</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-046</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-047</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-048</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-049</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-050</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-051</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-052</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-053</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-054</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-055</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-056</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-057</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-058</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-059</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-060</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-061</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-062</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-063</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-064</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-065</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-066</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-067</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-068</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-069</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-070</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-071</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-072</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-073</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-074</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-075</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-076</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-077</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-078</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-079</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-080</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-081</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-082</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-083</td><td>ERC-3643</td><td>Token.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-084</td><td>ERC-3643</td><td>Token.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-085</td><td>ERC-3643</td><td>Token.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-086</td><td>ERC-3643</td><td>Token.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-087</td><td>ERC-3643</td><td>Token.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-088</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>unused-return</td><td>Medium</td><td>Medium</td><td><span class="badge warn">cannot_determine</span></td><td>Detector unused-return (Medium); requires manual context review</td></tr>
+<tr><td>S2-089</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-090</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-091</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-092</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-093</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-094</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-095</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-096</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-097</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-098</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-099</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-100</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-101</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-102</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-103</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-104</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-105</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-106</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-107</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-108</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-109</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-110</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-111</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-112</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-113</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-114</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-115</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-116</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-117</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-118</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-119</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-120</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-121</td><td>ERC-3643</td><td>IdentityRegistry.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-122</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>reentrancy-no-eth</td><td>Medium</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-123</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>reentrancy-no-eth</td><td>Medium</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-124</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-125</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-126</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-127</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-128</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-129</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-130</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-131</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>assembly</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (assembly), not an exploitable vulnerability</td></tr>
+<tr><td>S2-132</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>assembly</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (assembly), not an exploitable vulnerability</td></tr>
+<tr><td>S2-133</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>costly-loop</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (costly-loop), not an exploitable vulnerability</td></tr>
+<tr><td>S2-134</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-135</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-136</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-137</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-138</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-139</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-140</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-141</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-142</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-143</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-144</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-145</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-146</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-147</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-148</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-149</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-150</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-151</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-152</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-153</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-154</td><td>ERC-3643</td><td>ModularCompliance.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-155</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>boolean-equal</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (boolean-equal), not an exploitable vulnerability</td></tr>
+<tr><td>S2-156</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>boolean-equal</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (boolean-equal), not an exploitable vulnerability</td></tr>
+<tr><td>S2-157</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-158</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-159</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-160</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-161</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-162</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-163</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-164</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-165</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-166</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-167</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-168</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-169</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-170</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-171</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-172</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-173</td><td>ERC-3643</td><td>CountryAllowModule.sol</td><td>unindexed-event-address</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unindexed-event-address), not an exploitable vulnerability</td></tr>
+<tr><td>S2-174</td><td>ERC-1400</td><td>ERC1400.sol</td><td>divide-before-multiply</td><td>Medium</td><td>Medium</td><td><span class="badge warn">cannot_determine</span></td><td>Detector divide-before-multiply (Medium); requires manual context review</td></tr>
+<tr><td>S2-175</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-no-eth</td><td>Medium</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-176</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-no-eth</td><td>Medium</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-177</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-no-eth</td><td>Medium</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-178</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-no-eth</td><td>Medium</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-179</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-180</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-181</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-182</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-183</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-184</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-185</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-186</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-187</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-188</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-189</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-190</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-191</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-192</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-193</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-194</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-195</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-196</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-197</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-198</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-199</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-200</td><td>ERC-1400</td><td>ERC1400.sol</td><td>calls-loop</td><td>Low</td><td>Medium</td><td><span class="badge bad">true_positive</span></td><td>External call inside loop; potential gas/DoS scaling risk</td></tr>
+<tr><td>S2-201</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-benign</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-202</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-benign</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-203</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-benign</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-204</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-benign</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-205</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-benign</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-206</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-207</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-208</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-209</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-210</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-211</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-212</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-213</td><td>ERC-1400</td><td>ERC1400.sol</td><td>reentrancy-events</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>No ETH transfer; calls target owner-configured registries/extensions</td></tr>
+<tr><td>S2-214</td><td>ERC-1400</td><td>ERC1400.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-215</td><td>ERC-1400</td><td>ERC1400.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-216</td><td>ERC-1400</td><td>ERC1400.sol</td><td>assembly</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (assembly), not an exploitable vulnerability</td></tr>
+<tr><td>S2-217</td><td>ERC-1400</td><td>ERC1400.sol</td><td>assembly</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (assembly), not an exploitable vulnerability</td></tr>
+<tr><td>S2-218</td><td>ERC-1400</td><td>ERC1400.sol</td><td>dead-code</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (dead-code), not an exploitable vulnerability</td></tr>
+<tr><td>S2-219</td><td>ERC-1400</td><td>ERC1400.sol</td><td>dead-code</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (dead-code), not an exploitable vulnerability</td></tr>
+<tr><td>S2-220</td><td>ERC-1400</td><td>ERC1400.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-221</td><td>ERC-1400</td><td>ERC1400.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-222</td><td>ERC-1400</td><td>ERC1400.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-223</td><td>ERC-1400</td><td>ERC1400.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-224</td><td>ERC-1400</td><td>ERC1400.sol</td><td>cache-array-length</td><td>Optimization</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (cache-array-length), not an exploitable vulnerability</td></tr>
+<tr><td>S2-225</td><td>ERC-1400</td><td>ERC1400.sol</td><td>immutable-states</td><td>Optimization</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (immutable-states), not an exploitable vulnerability</td></tr>
+<tr><td>S2-226</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>divide-before-multiply</td><td>Medium</td><td>Medium</td><td><span class="badge warn">cannot_determine</span></td><td>Detector divide-before-multiply (Medium); requires manual context review</td></tr>
+<tr><td>S2-227</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>uninitialized-local</td><td>Medium</td><td>Medium</td><td><span class="badge warn">cannot_determine</span></td><td>Detector uninitialized-local (Medium); requires manual context review</td></tr>
+<tr><td>S2-228</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>unused-return</td><td>Medium</td><td>Medium</td><td><span class="badge warn">cannot_determine</span></td><td>Detector unused-return (Medium); requires manual context review</td></tr>
+<tr><td>S2-229</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-230</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-231</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-232</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-233</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-234</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-235</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-236</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>timestamp</td><td>Low</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>block.timestamp used for metadata/document checks, not randomness</td></tr>
+<tr><td>S2-237</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>assembly</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (assembly), not an exploitable vulnerability</td></tr>
+<tr><td>S2-238</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>assembly</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (assembly), not an exploitable vulnerability</td></tr>
+<tr><td>S2-239</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>assembly</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (assembly), not an exploitable vulnerability</td></tr>
+<tr><td>S2-240</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>dead-code</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (dead-code), not an exploitable vulnerability</td></tr>
+<tr><td>S2-241</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>dead-code</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (dead-code), not an exploitable vulnerability</td></tr>
+<tr><td>S2-242</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>dead-code</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (dead-code), not an exploitable vulnerability</td></tr>
+<tr><td>S2-243</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-244</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-245</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-246</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr>
+<tr><td>S2-247</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>too-many-digits</td><td>Informational</td><td>Medium</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (too-many-digits), not an exploitable vulnerability</td></tr>
+<tr><td>S2-248</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>unimplemented-functions</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unimplemented-functions), not an exploitable vulnerability</td></tr>
+<tr><td>S2-249</td><td>ERC-1400</td><td>ERC1400TokensValidator.sol</td><td>unused-state</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (unused-state), not an exploitable vulnerability</td></tr>
+<tr><td>S2-250</td><td>ERC-7943</td><td>uRWA20.sol</td><td>naming-convention</td><td>Informational</td><td>High</td><td><span class="badge muted">false_positive</span></td><td>Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability</td></tr></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h3>Inventaris Kekuasaan (<code>results/privileged-inventory.csv</code>)</h3>
+      <div class="table-wrap"><table><thead><tr><th>standard</th><th>contract</th><th>role</th><th>callable_functions</th><th>impact</th><th>access_control_mechanism</th></tr></thead><tbody><tr><td>ERC-3643</td><td>Token</td><td>Owner</td><td>addAgent, removeAgent, setName, setSymbol, setOnchainID, setIdentityRegistry, setCompliance</td><td>Full governance over registries, compliance binding, and agent appointment</td><td>OwnableUpgradeable (onlyOwner)</td></tr>
+<tr><td>ERC-3643</td><td>Token</td><td>Agent</td><td>mint, burn, forcedTransfer, freezePartialTokens, unfreezePartialTokens, setAddressFrozen, pause, unpause, recoveryAddress</td><td>Can mint/burn, freeze balances, force transfer, pause token, recover wallets</td><td>AgentRoleUpgradeable (onlyAgent)</td></tr>
+<tr><td>ERC-3643</td><td>IdentityRegistry</td><td>Owner</td><td>addAgent, removeAgent, setIdentityRegistryStorage, setClaimTopicsRegistry, setTrustedIssuersRegistry</td><td>Controls trust roots for KYC verification</td><td>OwnableUpgradeable (onlyOwner)</td></tr>
+<tr><td>ERC-3643</td><td>IdentityRegistry</td><td>Agent</td><td>registerIdentity, deleteIdentity, updateIdentity, updateCountry, batchRegisterIdentity</td><td>Controls who can hold/receive tokens</td><td>AgentRoleUpgradeable (onlyAgent)</td></tr>
+<tr><td>ERC-3643</td><td>TREXImplementationAuthority</td><td>Owner</td><td>addAndUseTREXVersion, useTREXVersion, changeImplementationAuthority</td><td>Can upgrade logic contracts behind all bound proxies</td><td>Ownable (onlyOwner)</td></tr>
+<tr><td>ERC-1400</td><td>ERC1400</td><td>Owner</td><td>setControllers, setPartitionControllers, setTokenExtension, setDocument, removeDocument, renounceIssuance, renounceControl</td><td>Can appoint global/partition controllers, replace validator extensions, manage documents</td><td>Ownable (onlyOwner)</td></tr>
+<tr><td>ERC-1400</td><td>ERC1400</td><td>Minter</td><td>issue, issueByPartition</td><td>Can mint tokens into any partition</td><td>MinterRole (onlyMinter)</td></tr>
+<tr><td>ERC-1400</td><td>ERC1400</td><td>Controller</td><td>operatorTransferByPartition, operatorRedeemByPartition</td><td>Can force transfer or redeem tokens across holders while isControllable is true</td><td>Controller mapping (_isController / _isPartitionController)</td></tr>
+<tr><td>ERC-1400</td><td>ERC1400TokensValidator</td><td>AllowlistAdmin / BlocklistAdmin / Pauser</td><td>addAllowlisted, removeAllowlisted, addBlocklisted, removeBlocklisted, pause, unpause, registerTokenSetup</td><td>Controls investor eligibility lists and pausing via ERC-1820 hook</td><td>Per-token role mappings in ERC1400TokensValidator</td></tr>
+<tr><td>ERC-7943</td><td>uRWA20</td><td>DEFAULT_ADMIN_ROLE</td><td>grantRole, revokeRole</td><td>Can grant or revoke all operational roles including mint/freeze/forceTransfer/whitelist</td><td>OpenZeppelin AccessControlEnumerable</td></tr>
+<tr><td>ERC-7943</td><td>uRWA20</td><td>MINTER_ROLE</td><td>mint</td><td>Can mint tokens to any whitelisted address</td><td>AccessControlEnumerable (onlyRole)</td></tr>
+<tr><td>ERC-7943</td><td>uRWA20</td><td>BURNER_ROLE</td><td>burn</td><td>Can burn tokens from caller's own balance</td><td>AccessControlEnumerable (onlyRole)</td></tr>
+<tr><td>ERC-7943</td><td>uRWA20</td><td>FREEZING_ROLE</td><td>setFrozenTokens</td><td>Can freeze or unfreeze arbitrary token amounts per wallet</td><td>AccessControlEnumerable (onlyRole)</td></tr>
+<tr><td>ERC-7943</td><td>uRWA20</td><td>WHITELIST_ROLE</td><td>changeSendWhitelist, changeReceiveWhitelist</td><td>Controls send/receive eligibility for all wallets</td><td>AccessControlEnumerable (onlyRole)</td></tr>
+<tr><td>ERC-7943</td><td>uRWA20</td><td>FORCE_TRANSFER_ROLE</td><td>forcedTransfer</td><td>Can forcibly move tokens between wallets (auto-reduces excess frozen balance)</td><td>AccessControlEnumerable (onlyRole)</td></tr></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h3>Rujukan Audit Publik (<code>results/audit-references.md</code>)</h3>
+      <pre># Rujukan Audit Publik
+
+&gt; **Penafian penting**: Daftar ini hanya memuat rujukan yang benar-benar diperiksa melalui pencarian web pada tanggal 2026-12-13. Hasil eksperimen dan daftar ini **bukan** klaim bahwa suatu standar &quot;aman&quot; atau &quot;memenuhi POJK&quot;.
+
+## 1. ERC-3643 (T-REX `4.1.3` / seri `4.x`)
+- **Sumber**: [TokenySolutions/T-REX GitHub Repository](https://github.com/TokenySolutions/T-REX)
+- **Temuan publik yang terverifikasi**: Changelog resmi T-REX mencatat bahwa versi `4.0.0` diaudit oleh **Hacken**. Versi `4.1.3` yang digunakan dalam eksperimen ini adalah rilis patch/minor di atas seri `4.0.x` (commit `0fa344b761cf861bb9e8e1c8e472ba72815316c2`).
+- **Catatan cakupan**: Perubahan pasca-`4.0.0` hingga `4.1.3` perlu diperiksa terpisah jika dipakai di lingkungan produksi.
+
+## 2. ERC-1400 (`ConsenSys/UniversalToken` @ `54320c6`)
+- **Sumber**: [Consensys/UniversalToken GitHub Repository](https://github.com/Consensys/UniversalToken)
+- **Status pemeliharaan**: Repositori resmi `Consensys/UniversalToken` telah **diarsipkan (read-only)** oleh ConsenSys.
+- **Peringatan eksplisit dalam kode**: Baris 2–5 `lib/UniversalToken/contracts/ERC1400.sol` dan `ERC1400TokensValidator.sol` tertulis: *&quot;This code has not been reviewed. Do not use or deploy this code before reviewing it personally first.&quot;*
+- **Catatan audit**: Tidak ada laporan audit tunggal khusus untuk commit `54320c6` yang diacu secara resmi di repo tersebut; audit terkait yang ditemukan bersifat pada platform/implementasi turunan terpisah (mis. evaluasi ERC-1400-adjacent oleh ConsenSys Diligence).
+
+## 3. ERC-7943 (`uRWA20` @ `ethereum/ERCs` `dbd48a2`)
+- **Sumber**: Submodule `lib/ethereum-ERC` (`assets/erc-7943/contracts/uRWA20.sol`)
+- **Status audit**: `uRWA20.sol` merupakan **implementasi contoh (reference example)** di dalam repositori proposal ERC (`ethereum/ERCs`), **bukan** kode produksi teraudit.
+- **Catatan**: Tidak ada laporan audit pihak ketiga independen yang diklaim untuk `uRWA20.sol` pada commit `dbd48a2`.</pre>
+    </div>
+  </section>
+
+  <!-- TAB 6: COMPLIANCE -->
+  <section id="compliance">
+    <div class="card">
+      <h3>Matriks Kemampuan Kepatuhan (<code>results/compliance/compliance-matrix.csv</code> &mdash; Tanpa Skor)</h3>
+      <div class="table-wrap"><table><thead><tr><th>kriteria</th><th>ERC-3643</th><th>ERC-1400</th><th>ERC-7943</th><th>bukti_dan_catatan</th></tr></thead><tbody><tr><td>verifikasi_identitas</td><td><span class="badge ok">native</span></td><td><span class="badge warn">butuh modul tambahan</span></td><td><span class="badge ok">native</span></td><td>ERC-3643: IdentityRegistry + ONCHAINID (test transfer_eligible PASS); ERC-1400: via ERC1400TokensValidator allowlist (ERC1820 hook); ERC-7943: send/receive whitelist native di uRWA20</td></tr>
+<tr><td>aturan_per_yurisdiksi</td><td><span class="badge warn">butuh modul tambahan</span></td><td><span class="badge warn">butuh modul tambahan</span></td><td><span class="badge bad">tidak didukung</span></td><td>ERC-3643: country code di IdentityRegistry + CountryAllowModule/CountryRestrictModule; ERC-1400: logika kustom di ERC1400TokensValidator/certificate; ERC-7943: hanya whitelist biner send/receive tanpa field negara</td></tr>
+<tr><td>partisi</td><td><span class="badge bad">tidak didukung</span></td><td><span class="badge ok">native</span></td><td><span class="badge bad">tidak didukung</span></td><td>ERC-1400: ERC-1410 balanceOfByPartition/transferByPartition (test partitionTransfer PASS); ERC-3643 &amp; ERC-7943: NA_NATIVE</td></tr>
+<tr><td>manajemen_dokumen</td><td><span class="badge bad">tidak didukung</span></td><td><span class="badge ok">native</span></td><td><span class="badge bad">tidak didukung</span></td><td>ERC-1400: ERC-1643 getDocument/setDocument/removeDocument/getAllDocuments; ERC-3643 &amp; ERC-7943: tidak ada di kontrak inti</td></tr>
+<tr><td>lock_up</td><td><span class="badge warn">butuh modul tambahan</span></td><td><span class="badge warn">butuh modul tambahan</span></td><td><span class="badge bad">tidak didukung</span></td><td>ERC-3643: via modul ModularCompliance (mis. TimeTransfersLimitsModule); ERC-1400: via partisi terkunci atau holds extension; ERC-7943: tidak ada lock-up berbasis waktu native (hanya freeze manual)</td></tr>
+<tr><td>freeze</td><td><span class="badge ok">native</span></td><td><span class="badge bad">tidak didukung</span></td><td><span class="badge ok">native</span></td><td>ERC-3643: freezePartialTokens/setAddressFrozen (test freeze_blocks_transfer PASS); ERC-7943: setFrozenTokens (test freeze_blocks_transfer PASS); ERC-1400: NA_NATIVE di kontrak inti</td></tr>
+<tr><td>forced_transfer</td><td><span class="badge ok">native</span></td><td><span class="badge ok">native</span></td><td><span class="badge ok">native</span></td><td>ERC-3643: forcedTransfer; ERC-1400: operatorTransferByPartition oleh controller saat isControllable=true (catatan: nama fungsi bukan controllerTransfer); ERC-7943: forcedTransfer (semua PASS)</td></tr>
+<tr><td>recovery</td><td><span class="badge ok">native</span></td><td><span class="badge bad">tidak didukung</span></td><td><span class="badge bad">tidak didukung</span></td><td>ERC-3643: recoveryAddress + ONCHAINID key (test recoverWallet PASS); ERC-1400 &amp; ERC-7943: NA_NATIVE</td></tr>
+<tr><td>modularitas_aturan</td><td><span class="badge ok">native</span></td><td><span class="badge ok">native</span></td><td><span class="badge bad">tidak didukung</span></td><td>ERC-3643: arsitektur ModularCompliance + IModule; ERC-1400: ekstensi ERC-1820 (validator/checker); ERC-7943: logika tetap di _update uRWA20</td></tr>
+<tr><td>komposabilitas_dengan_token_dasar</td><td><span class="badge ok">native</span></td><td><span class="badge ok">native</span></td><td><span class="badge ok">native</span></td><td>Ketiga standar mengimplementasikan antarmuka ERC-20 dasar (totalSupply, balanceOf, transfer, dll.)</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 7: AUDIT -->
+  <section id="audit">
+    <div class="card">
+      <h3>Log Deviasi &amp; Keterbatasan (<code>logs/05-deviations.md</code>, DEV-01 s.d. DEV-14)</h3>
+      <pre># 05 - Deviations and Limitations Log
+
+| ID | Tanggal | Deviasi / Keterbatasan | Dampak &amp; Mitigasi |
+|---|---|---|---|
+| DEV-01 | 2026-12-13 | File `AGENTS.md` tidak ada di root workspace; hanya `PROMPT (6).md` yang tersedia. | Semua langkah dieksekusi mengikuti `PROMPT (6).md` secara ketat dengan prinsip konservatif (tidak mengubah kode pihak ketiga di `lib/`, tidak mengklaim &quot;aman&quot; atau &quot;memenuhi POJK&quot;, tidak menyimpulkan standar &quot;lebih baik&quot;). |
+| DEV-02 | 2026-12-13 | Dua versi compiler `solc` digunakan dalam satu build profile (`0.8.17` untuk T-REX/ONCHAINID/ERC-1400/Baseline dan `0.8.29` khusus untuk `uRWA20`). | Diperlukan karena `uRWA20.sol` memakai `pragma solidity ^0.8.29;` dan OpenZeppelin v5, sedangkan T-REX 4.1.3 memakai `0.8.17` dan OpenZeppelin v4. Semua perbandingan gas wajib mencantumkan kolom `solc_version`. |
+| DEV-03 | 2026-12-13 | `uRWA20.sol` (ERC-7943) merupakan implementasi contoh yang di-vendor ke `contracts/vendor/uRWA20/` dengan penyesuaian prefix import ke alias `@openzeppelin-v5/contracts/`. | Kode asli di `lib/ethereum-ERC` tidak diubah. Logika kontrak `uRWA20.sol` identik byte-per-byte selain prefix path import OpenZeppelin. |
+| DEV-04 | 2026-12-13 | `ConsenSys/UniversalToken` commit `54320c6` sudah tidak aktif dirawat dan tidak memiliki fungsi `controllerTransfer`/`controllerRedeem` terpisah dengan nama ERC-1644 asli; forced transfer oleh controller dilakukan melalui `operatorTransferByPartition`. | Dicatat eksplisit pada matriks pemetaan operasi di `docs/scenario.md` dan `docs/notebooklm/08-deviations-and-limitations.md`. |
+| DEV-05 | 2026-12-13 | ERC-1400 tidak memiliki satu implementasi referensi tunggal resmi yang diadopsi secara universal. | Penelitian ini menggunakan `ConsenSys/UniversalToken` @ `54320c6` sebagai representasi ERC-1400. |
+| DEV-06 | 2026-12-13 | Slither dan Echidna belum terpasang di lingkungan Windows saat Tahap 1. | Status dicatat di `logs/03-environment.md` dan akan dievaluasi kembali pada Tahap 4. |
+| DEV-07 | 2026-12-13 | Eksekusi dijalankan terus-menerus Tahap 1 s.d. Tahap 5 dalam satu sesi sesuai instruksi eksplisit pemilik repo. | Setiap tahap tetap di-commit dan diberi git tag terpisah (`t1-setup`, `t2-functional`, `t3-gas`, `t4-security`, `t5-export`). |
+| DEV-08 | 2026-12-13 | **[DITUTUP DI SESI 6A (`t6a-gas`)]** Pada `t3-gas` awal, variasi parameter skala (`1/10/100` investor, batch `1/10/50/100`, claim topic, modul compliance, partisi) belum dijalankan (hanya `state_size` `0`/`5` dan `batchTransfer` `3` penerima). Seluruh variasi tersebut **sudah dijalankan di Sesi 6A** pada `results/supplement/gas-raw-supplement.csv` (930 baris, 0 non-deterministik). | Data `t3-gas` asli tetap tidak diubah; rujukan variasi skala wajib mengambil dari `results/supplement/gas-summary-supplement.csv`. |
+| DEV-09 | 2026-12-13 | Cakupan analisis statis Slither tidak simetris: karena `slither . --compile-force-framework hardhat` gagal di `crytic-compile`, digunakan fallback per berkas. Pada Scope 1 (1 file/standar): `Token.sol` (`87`), `ERC1400.sol` (`52`), `uRWA20.sol` (`1`). Pada **Scope 2 (Sesi 6B)**: ERC-3643 `4` berkas (`Token`, `IdentityRegistry`, `ModularCompliance`, `CountryAllowModule` = `173`; kontrak ONCHAINID `Identity.sol`/`ClaimIssuer.sol` tetap dikecualikan oleh `--filter-paths &quot;node_modules\|lib/ONCHAINID&quot;`), ERC-1400 `2` berkas (`ERC1400`, `ERC1400TokensValidator` = `76`), ERC-7943 `1` berkas (`uRWA20` = `1`). | Angka temuan Slither **tidak boleh dibandingkan langsung** antar-standar sebagai ukuran keamanan karena jumlah berkas, baris kode, dan dependensi berbeda. |
+| DEV-10 | 2026-12-13 | Baris `transfer_ineligible_revert` pada `results/gas/gas-raw.csv` tercatat `gas_used = 0` dengan label `reverted_no_receipt` karena `eth_estimateGas` melempar *revert* sehingga tidak ada transaksi yang di-*mine* dan tidak ada receipt. | Nilai `0` **bukan** hasil pengukuran biaya gas revert, melainkan penanda ketiadaan receipt. |
+| DEV-11 | 2026-12-13 | Target tes fuzz Solidity `test/invariants/ComplianceInvariants.t.sol` (`solc 0.8.29`, 4 × 256 runs) **hanya menguji `uRWA20` (ERC-7943)**. Pengujian invarian lintas tiga standar (`ERC-3643`, `ERC-1400`, `ERC-7943`) dijalankan oleh skrip TypeScript terpisah `test/invariants/property-fuzz.test.ts` (seed `20261213`, 25 langkah acak per standar). | Dicatat eksplisit pada `docs/notebooklm/06-security-results.md` agar tidak tertukar sebagai fuzzing Solidity lintas standar. |
+| DEV-12 | 2026-12-13 | Tiga *commit hash* berbeda muncul pada metadata ekspor: data gas utama (`results/gas/gas-raw.csv`) = `946b7b8`, data tambahan (`results/supplement/gas-raw-supplement.csv`) = `ece51b7`, dan dokumen ekspor Sesi 6B = `692f912` (serta `00-overview.md` lama = `fa74b02`). Verifikasi 3-arah tersimpan di `results/supplement/commit-diff.txt`: `946b7b8` vs `fa74b02` = **0 perubahan**, `946b7b8` vs `ece51b7` = **0 perubahan**, dan `ece51b7` vs `692f912` **hanya menambah** berkas Sesi 6A/6B (`BaselineERC20A_T2`, `BaselineERC20B_T2`, impor `SupplyLimitModule`, override `hardhat.config.ts`, `gas-supplement.test.ts`, `property-fuzz-256.test.ts`). | Tidak ada modifikasi pada kontrak maupun benchmark `t3-gas` lama; perbedaan hash murni karena urutan commit dokumentasi dan penambahan modul pelengkap. |
+| DEV-13 | 2026-12-13 | Pengukuran `A4` (`transfer_ineligible_revert` dengan `gasLimit = 500_000`) ditolak oleh Hardhat 3 EDR baik via `walletClient.sendTransaction` maupun `eth_sendTransaction` sebelum receipt ter-mine (`NO_RECEIPT: An unknown RPC error occurred.`). | Nilai `0` pada `results/supplement/gas-raw-supplement.csv` bukan biaya gas revert, melainkan keterbatasan node simulasi lokal; dicatat jujur tanpa modifikasi hasil. |
+| DEV-14 | 2026-12-13 | `test/invariants/ComplianceInvariants.t.sol` tidak diperluas ke ERC-3643 dan ERC-1400 di Solidity karena konflik versi compiler (`0.8.17` vs `0.8.29`) dan ketergantungan pada multi-kontrak/ERC-1820. Sebagai gantinya, property fuzz TypeScript lintas tiga standar diperluas menjadi **256 run per invarian** (`seed = 20261213`) di `results/supplement/property-fuzz-256.csv`. | Cakupan lintas standar tetap tercapai pada runner TypeScript dengan seed deterministik. |</pre>
+    </div>
+    <div class="card">
+      <h3>Verifikasi 3-Arah Commit Hash (<code>results/supplement/commit-diff.txt</code>)</h3>
+      <pre>=== 946b7b8 vs fa74b02 ===
+(0 changes)
+
+=== 946b7b8 vs ece51b7 ===
+(0 changes)
+
+=== ece51b7 vs 692f912 (added Sesi 6A/6B files only; no modification to existing t3-gas benchmarks) ===
+ .../toolchain-control/BaselineERC20A_T2.sol        |  18 +
+ .../toolchain-control/BaselineERC20B_T2.sol        |  20 +
+ contracts/pinned/TREXImports.sol                   |   1 +
+ hardhat.config.ts                                  |   2 +
+ test/gas/gas-supplement.test.ts                    | 590 +++++++++++++++++++++
+ test/invariants/property-fuzz-256.test.ts          | 195 +++++++
+ 6 files changed, 826 insertions(+)</pre>
+    </div>
+    <div class="card">
+      <h3>Checksum SHA256 Seluruh 45 Berkas di <code>results/</code></h3>
+      <input class="search-box" placeholder="Cari nama file..." onkeyup="filterTable(this, 'tbl-sha')" />
+      <div class="table-wrap"><table id="tbl-sha"><thead><tr><th>File</th><th>SHA256</th></tr></thead><tbody><tr><td>results/audit-references.md</td><td>025103080ad02533adcb8189a3f341e2b4adbf5dd549a6c7c5a3c1993e7249de</td></tr>
+<tr><td>results/bytecode-size.csv</td><td>2f03cbcb8c0ce9452d47529fb1391ba2e16cbf93729f1ea15eff70aa8dad44b0</td></tr>
+<tr><td>results/compliance/compliance-matrix.csv</td><td>e441d71013d0205a6f3c055c3736ece24e2fdd90337a4436345c1672a410ddf3</td></tr>
+<tr><td>results/functional/functional-matrix.csv</td><td>78f68cb20d285cbd550e2451a04abefb47a89144233df55f4e0b8586e91d3827</td></tr>
+<tr><td>results/gas/gas-raw.csv</td><td>12cc911a5e143cda61f328bbff0e4be971e2498dc067345bc9767bc886492098</td></tr>
+<tr><td>results/gas/gas-summary.csv</td><td>8e57dd02e9c4bb0ef36055e86165cb1e76dfa07a3346cb4464c30715e60d93d8</td></tr>
+<tr><td>results/gas/hardhat-gas-stats.json</td><td>c6a0bb450ce0567673fbd733a50e1d0ffc883d2e2f87820b6a9b461a6c8d7851</td></tr>
+<tr><td>results/invariants/property-fuzz-output.txt</td><td>1756f6b52aa95ed84aa21f38c9ac62b640edba1c5d71883d82df8d1c50c52996</td></tr>
+<tr><td>results/invariants/property-fuzz-results.csv</td><td>d59212c455c50157a9796b1a5e487d9192d5f8f1490e0353bb78a9e01f4c920e</td></tr>
+<tr><td>results/invariants/solidity-fuzz-output.txt</td><td>9f378ea07bba5d3ad629cdab854a94b877eaa9b80521c745cc040796e65dd920</td></tr>
+<tr><td>results/privileged-inventory.csv</td><td>506f9ff693da964587a2fe6da5a881fc0d3fddb76335e0194edb82a615d9cc39</td></tr>
+<tr><td>results/slither/erc1400.json</td><td>daaa3309d06ccc8d7262c357540dc041f7f90af4b61be31138619efda923c5b6</td></tr>
+<tr><td>results/slither/erc1400.txt</td><td>13ecafa60f8f1b583340a2d64e49455ef3922254a1219548733f78f5722506fc</td></tr>
+<tr><td>results/slither/erc3643.json</td><td>135bf8eb77c9d0c11d972c1c8bd6e2cfb8d7e1a55cb9172de6c216c9f857f85f</td></tr>
+<tr><td>results/slither/erc3643.txt</td><td>48c576eff49dfa2f9d081313693d2cfde0bbd6283e86454643a5b5c23911743b</td></tr>
+<tr><td>results/slither/erc7943.json</td><td>46c71475c6736c217cbccd824fc39c59e8decc10f60fac3e619b259c6a7faff4</td></tr>
+<tr><td>results/slither/erc7943.txt</td><td>ab4a45338364ab575e9ae7acfba8cb58007ce2f873176bf1700d0d822617e507</td></tr>
+<tr><td>results/slither/slither-findings-classification.csv</td><td>0d1103597e87b2592c47ce57f02c1153fb3d33519791a87fbd8ac3f946608835</td></tr>
+<tr><td>results/slither/slither-hardhat3-test.txt</td><td>98899f93f6b56975abb56c96f1516691f084b2eb29a28f80dfe4d66202215b66</td></tr>
+<tr><td>results/slither/slither-status.txt</td><td>65f790e17efd8dc9a96152d4850304d75f2bd1a5dd85978e069935eb2f87f36e</td></tr>
+<tr><td>results/slither/slither-summary.md</td><td>2d4d1f5ea8f03c2e43498637a68e30d529c0606ae07fe059ca6fb7b97a12227b</td></tr>
+<tr><td>results/supplement/bytecode-size-supplement.csv</td><td>e901d52a3b1e1bb2574d138966d87fab16dd1f8ff29382b9fe37fc19e981261a</td></tr>
+<tr><td>results/supplement/checksums-before.txt</td><td>3a0a3300fb90b6d7b23151fc02d58c5abc2e6de9912811ce142f4b61657e7a97</td></tr>
+<tr><td>results/supplement/commit-diff.txt</td><td>46fa191a8561b29b47e667bb20f3fb8239cb191295527669240bbe6cdcda2108</td></tr>
+<tr><td>results/supplement/gas-raw-supplement.csv</td><td>fa7884dca6ec21de47c90587ed948f01c909a2aef119b4c4bb4ca6e04752c3a5</td></tr>
+<tr><td>results/supplement/gas-summary-supplement.csv</td><td>2d5856c1aea0c65be0395b1608ac105c1d165250eb2133ad3bd48259ba66c3cf</td></tr>
+<tr><td>results/supplement/hardhat-gas-stats-supplement.json</td><td>75dece59fd312c0c348741a1036d3f8c9f3fbdd4371dda416b8c234a3c017204</td></tr>
+<tr><td>results/supplement/property-fuzz-256-output.txt</td><td>a8d53a6fb4d9c62688a9bf270ae17cca1b180f5c514e62968a38437a760964ad</td></tr>
+<tr><td>results/supplement/property-fuzz-256.csv</td><td>5f402d865c49b44a5a3474fb5100afa66a87f535d53ef71463efb9430a9d0988</td></tr>
+<tr><td>results/supplement/slither/erc1400-ERC1400.json</td><td>8e756e6a934168ddc4ffd90d70b70a816631c0104365c70b348375210263af1d</td></tr>
+<tr><td>results/supplement/slither/erc1400-ERC1400.txt</td><td>669e6425ae9dcac4e90feb63ca4e8b221c9c47262dcfc8248984532e771438a2</td></tr>
+<tr><td>results/supplement/slither/erc1400-ERC1400TokensValidator.json</td><td>e52cd1098d1288cce91e3250579a099a696a9f4e0e62b9db49ac054b73890323</td></tr>
+<tr><td>results/supplement/slither/erc1400-ERC1400TokensValidator.txt</td><td>a1d70560297b3fa216f574b96a5451894e7d7a33bb4c462bd9754a25a62b554d</td></tr>
+<tr><td>results/supplement/slither/erc3643-CountryAllowModule.json</td><td>8e44ffe96554decb7c9290cda14f7336b70518b86c48de36c725d857c0d330b9</td></tr>
+<tr><td>results/supplement/slither/erc3643-CountryAllowModule.txt</td><td>3557198d6227b6d6f676c042c27f777a9aca1257d88f097a2f83f73e79e47ae0</td></tr>
+<tr><td>results/supplement/slither/erc3643-IdentityRegistry.json</td><td>62e12e5b617010bcd392075e4cda8c05aaecf4ce92e027de9695da2b9ef44311</td></tr>
+<tr><td>results/supplement/slither/erc3643-IdentityRegistry.txt</td><td>e4800ab39cf1f69b0be71dab6f65ca93af09475294bb0f48b45e2e3b4a00d3ee</td></tr>
+<tr><td>results/supplement/slither/erc3643-ModularCompliance.json</td><td>7e1e3e0a483380f46f0a62ec808c8966741e97a025fe07fdbe409ad00c7bee3b</td></tr>
+<tr><td>results/supplement/slither/erc3643-ModularCompliance.txt</td><td>1e617bf34fc7899ffa4444caa101fc3a8e7d9fea1cdad6ec9fa2e7de6a08d0f4</td></tr>
+<tr><td>results/supplement/slither/erc3643-Token.json</td><td>135bf8eb77c9d0c11d972c1c8bd6e2cfb8d7e1a55cb9172de6c216c9f857f85f</td></tr>
+<tr><td>results/supplement/slither/erc3643-Token.txt</td><td>119d928e9277b70979cb93a1fb7ff26c84561a2881659390dedf68f1aa31e438</td></tr>
+<tr><td>results/supplement/slither/erc7943-uRWA20.json</td><td>46c71475c6736c217cbccd824fc39c59e8decc10f60fac3e619b259c6a7faff4</td></tr>
+<tr><td>results/supplement/slither/erc7943-uRWA20.txt</td><td>9ccd4c0dec1af1d6c1554571b1a3e9c24d16c364456db96d76e1b2bfc4d3fde4</td></tr>
+<tr><td>results/supplement/slither/slither-scope2-classification.csv</td><td>bad7188439a4b7e97e740cf619d82f971e17f9ae140c57236f86797ceb318672</td></tr>
+<tr><td>results/supplement/slither/slither-scope2-summary.md</td><td>71d9e5c03af56cbbba7be868b138fed375664c8dc16f111e19fd1680b1606f34</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function filterTable(input, tableId) {
+    const q = input.value.toLowerCase();
+    const trs = document.querySelectorAll('#' + tableId + ' tbody tr');
+    trs.forEach(tr => {
+      tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

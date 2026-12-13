@@ -1,6 +1,6 @@
 # RWA Security Token Standards Benchmark (Corporate Bond Scenario)
 
-**Author / Repository Owner:** Rayhan *(add full name & student ID if needed for thesis publication)*  
+**Author / Repository Owner:** Rayhan Aziel Abbrar (NIM 41254010011)*  
 **Execution Date:** 2026-12-13  
 **Methodology:** *Design Science Research Methodology* (DSRM — Peffers et al., 2007)
 

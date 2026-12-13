@@ -1,0 +1,13 @@
+standard,invariant,runs,seed,status,note
+ERC-3643,totalSupply == sum(balances),256,20261213,PASS,"verified after each of 256 randomized mint/transfer steps"
+ERC-3643,transfer_to_unverified_never_succeeds,256,20261213,PASS,"256 randomized transfer attempts to unverified reverted; balance=0"
+ERC-3643,only_authorized_role_can_forceTransfer,256,20261213,PASS,"256 randomized unauthorized forceTransfer attempts reverted"
+ERC-3643,frozen_balance_cannot_be_transferred,256,20261213,PASS,"256 randomized transfer attempts while full balance frozen reverted"
+ERC-1400,totalSupply == sum(balances),256,20261213,PASS,"verified after each of 256 randomized mint/transfer steps"
+ERC-1400,transfer_to_unverified_never_succeeds,256,20261213,PASS,"256 randomized transfer attempts to unverified reverted; balance=0"
+ERC-1400,only_authorized_role_can_forceTransfer,256,20261213,PASS,"256 randomized unauthorized forceTransfer attempts reverted"
+ERC-1400,frozen_balance_cannot_be_transferred,0,20261213,NA_NATIVE,"ERC-1400 core does not expose native balance freeze"
+ERC-7943,totalSupply == sum(balances),256,20261213,PASS,"verified after each of 256 randomized mint/transfer steps"
+ERC-7943,transfer_to_unverified_never_succeeds,256,20261213,PASS,"256 randomized transfer attempts to unverified reverted; balance=0"
+ERC-7943,only_authorized_role_can_forceTransfer,256,20261213,PASS,"256 randomized unauthorized forceTransfer attempts reverted"
+ERC-7943,frozen_balance_cannot_be_transferred,256,20261213,PASS,"256 randomized transfer attempts while full balance frozen reverted"

@@ -1,0 +1,521 @@
+{
+  "contracts": {
+    "contracts/benchmark/toolchain-control/BaselineERC20A_T2.sol:BaselineERC20A_T2": {
+      "sourceName": "contracts/benchmark/toolchain-control/BaselineERC20A_T2.sol",
+      "contractName": "BaselineERC20A_T2",
+      "proxyChain": [],
+      "deployment": {
+        "min": 512977,
+        "max": 512977,
+        "avg": 512977,
+        "median": 512977,
+        "count": 10,
+        "runtimeSize": 1862
+      },
+      "functions": {
+        "mint": {
+          "min": 68427,
+          "max": 68427,
+          "avg": 68427,
+          "median": 68427,
+          "count": 10
+        },
+        "transfer": {
+          "min": 34513,
+          "max": 51613,
+          "avg": 43063,
+          "median": 43063,
+          "count": 20
+        }
+      }
+    },
+    "contracts/benchmark/toolchain-control/BaselineERC20B_T2.sol:BaselineERC20B_T2": {
+      "sourceName": "contracts/benchmark/toolchain-control/BaselineERC20B_T2.sol",
+      "contractName": "BaselineERC20B_T2",
+      "proxyChain": [],
+      "deployment": {
+        "min": 607359,
+        "max": 607359,
+        "avg": 607359,
+        "median": 607359,
+        "count": 10,
+        "runtimeSize": 2178
+      },
+      "functions": {
+        "mint": {
+          "min": 70702,
+          "max": 70702,
+          "avg": 70702,
+          "median": 70702,
+          "count": 10
+        },
+        "transfer": {
+          "min": 34491,
+          "max": 51591,
+          "avg": 43041,
+          "median": 43041,
+          "count": 20
+        }
+      }
+    },
+    "contracts/vendor/uRWA20/uRWA20.sol:uRWA20": {
+      "sourceName": "contracts/vendor/uRWA20/uRWA20.sol",
+      "contractName": "uRWA20",
+      "proxyChain": [],
+      "deployment": {
+        "min": 2037080,
+        "max": 2037080,
+        "avg": 2037080,
+        "median": 2037080,
+        "count": 40,
+        "runtimeSize": 6325
+      },
+      "functions": {
+        "changeReceiveWhitelist": {
+          "min": 47881,
+          "max": 48097,
+          "avg": 47894,
+          "median": 47881,
+          "count": 1150
+        },
+        "changeSendWhitelist": {
+          "min": 47848,
+          "max": 48064,
+          "avg": 47861,
+          "median": 47848,
+          "count": 1150
+        },
+        "forcedTransfer": {
+          "min": 44305,
+          "max": 44305,
+          "avg": 44305,
+          "median": 44305,
+          "count": 30
+        },
+        "mint": {
+          "min": 73222,
+          "max": 73222,
+          "avg": 73222,
+          "median": 73222,
+          "count": 40
+        },
+        "setFrozenTokens": {
+          "min": 26185,
+          "max": 48169,
+          "avg": 37177,
+          "median": 37177,
+          "count": 60
+        },
+        "transfer": {
+          "min": 42220,
+          "max": 59320,
+          "avg": 50770,
+          "median": 50770,
+          "count": 60
+        }
+      }
+    },
+    "lib/ONCHAINID/contracts/ClaimIssuer.sol:ClaimIssuer": {
+      "sourceName": "lib/ONCHAINID/contracts/ClaimIssuer.sol",
+      "contractName": "ClaimIssuer",
+      "proxyChain": [],
+      "deployment": {
+        "min": 2746407,
+        "max": 2746407,
+        "avg": 2746407,
+        "median": 2746407,
+        "count": 130,
+        "runtimeSize": 11687
+      },
+      "functions": {
+        "addKey": {
+          "min": 106085,
+          "max": 106085,
+          "avg": 106085,
+          "median": 106085,
+          "count": 130
+        }
+      }
+    },
+    "lib/ONCHAINID/contracts/Identity.sol:Identity": {
+      "sourceName": "lib/ONCHAINID/contracts/Identity.sol",
+      "contractName": "Identity",
+      "proxyChain": [],
+      "deployment": {
+        "min": 2393921,
+        "max": 2393921,
+        "avg": 2393921,
+        "median": 2393921,
+        "count": 2990,
+        "runtimeSize": 10053
+      },
+      "functions": {
+        "addClaim": {
+          "min": 291682,
+          "max": 291718,
+          "avg": 291715,
+          "median": 291718,
+          "count": 3030
+        }
+      }
+    },
+    "lib/T-REX/contracts/compliance/modular/ModularCompliance.sol:ModularCompliance": {
+      "sourceName": "lib/T-REX/contracts/compliance/modular/ModularCompliance.sol",
+      "contractName": "ModularCompliance",
+      "proxyChain": [],
+      "deployment": {
+        "min": 1266889,
+        "max": 1266889,
+        "avg": 1266889,
+        "median": 1266889,
+        "count": 130,
+        "runtimeSize": 5619
+      },
+      "functions": {
+        "addModule": {
+          "min": 102312,
+          "max": 119491,
+          "avg": 110910,
+          "median": 110919,
+          "count": 40
+        },
+        "bindToken": {
+          "min": 27328,
+          "max": 27328,
+          "avg": 27328,
+          "median": 27328,
+          "count": 130
+        },
+        "callModuleFunction": {
+          "min": 57287,
+          "max": 57671,
+          "avg": 57543,
+          "median": 57671,
+          "count": 30
+        },
+        "init": {
+          "min": 69254,
+          "max": 69254,
+          "avg": 69254,
+          "median": 69254,
+          "count": 130
+        }
+      }
+    },
+    "lib/T-REX/contracts/compliance/modular/modules/CountryAllowModule.sol:CountryAllowModule": {
+      "sourceName": "lib/T-REX/contracts/compliance/modular/modules/CountryAllowModule.sol",
+      "contractName": "CountryAllowModule",
+      "proxyChain": [],
+      "deployment": {
+        "min": 806692,
+        "max": 806692,
+        "avg": 806692,
+        "median": 806692,
+        "count": 20,
+        "runtimeSize": 3488
+      },
+      "functions": null
+    },
+    "lib/T-REX/contracts/compliance/modular/modules/CountryRestrictModule.sol:CountryRestrictModule": {
+      "sourceName": "lib/T-REX/contracts/compliance/modular/modules/CountryRestrictModule.sol",
+      "contractName": "CountryRestrictModule",
+      "proxyChain": [],
+      "deployment": {
+        "min": 930192,
+        "max": 930192,
+        "avg": 930192,
+        "median": 930192,
+        "count": 10,
+        "runtimeSize": 4061
+      },
+      "functions": null
+    },
+    "lib/T-REX/contracts/compliance/modular/modules/SupplyLimitModule.sol:SupplyLimitModule": {
+      "sourceName": "lib/T-REX/contracts/compliance/modular/modules/SupplyLimitModule.sol",
+      "contractName": "SupplyLimitModule",
+      "proxyChain": [],
+      "deployment": {
+        "min": 528762,
+        "max": 528762,
+        "avg": 528762,
+        "median": 528762,
+        "count": 10,
+        "runtimeSize": 2202
+      },
+      "functions": null
+    },
+    "lib/T-REX/contracts/registry/implementation/ClaimTopicsRegistry.sol:ClaimTopicsRegistry": {
+      "sourceName": "lib/T-REX/contracts/registry/implementation/ClaimTopicsRegistry.sol",
+      "contractName": "ClaimTopicsRegistry",
+      "proxyChain": [],
+      "deployment": {
+        "min": 482260,
+        "max": 482260,
+        "avg": 482260,
+        "median": 482260,
+        "count": 130,
+        "runtimeSize": 1987
+      },
+      "functions": {
+        "addClaimTopic": {
+          "min": 54450,
+          "max": 69136,
+          "avg": 67339,
+          "median": 69136,
+          "count": 150
+        },
+        "init": {
+          "min": 69253,
+          "max": 69253,
+          "avg": 69253,
+          "median": 69253,
+          "count": 130
+        }
+      }
+    },
+    "lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol:IdentityRegistry": {
+      "sourceName": "lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol",
+      "contractName": "IdentityRegistry",
+      "proxyChain": [],
+      "deployment": {
+        "min": 1545748,
+        "max": 1545748,
+        "avg": 1545748,
+        "median": 1545748,
+        "count": 130,
+        "runtimeSize": 6910
+      },
+      "functions": {
+        "addAgent": {
+          "min": 47652,
+          "max": 47652,
+          "avg": 47652,
+          "median": 47652,
+          "count": 260
+        },
+        "init": {
+          "min": 140746,
+          "max": 140746,
+          "avg": 140746,
+          "median": 140746,
+          "count": 130
+        },
+        "registerIdentity": {
+          "min": 58095,
+          "max": 58323,
+          "avg": 58134,
+          "median": 58119,
+          "count": 2990
+        }
+      }
+    },
+    "lib/T-REX/contracts/registry/implementation/IdentityRegistryStorage.sol:IdentityRegistryStorage": {
+      "sourceName": "lib/T-REX/contracts/registry/implementation/IdentityRegistryStorage.sol",
+      "contractName": "IdentityRegistryStorage",
+      "proxyChain": [],
+      "deployment": {
+        "min": 1033016,
+        "max": 1033016,
+        "avg": 1033016,
+        "median": 1033016,
+        "count": 130,
+        "runtimeSize": 4534
+      },
+      "functions": {
+        "bindIdentityRegistry": {
+          "min": 93301,
+          "max": 93301,
+          "avg": 93301,
+          "median": 93301,
+          "count": 130
+        },
+        "init": {
+          "min": 69253,
+          "max": 69253,
+          "avg": 69253,
+          "median": 69253,
+          "count": 130
+        }
+      }
+    },
+    "lib/T-REX/contracts/registry/implementation/TrustedIssuersRegistry.sol:TrustedIssuersRegistry": {
+      "sourceName": "lib/T-REX/contracts/registry/implementation/TrustedIssuersRegistry.sol",
+      "contractName": "TrustedIssuersRegistry",
+      "proxyChain": [],
+      "deployment": {
+        "min": 1176488,
+        "max": 1176488,
+        "avg": 1176488,
+        "median": 1176488,
+        "count": 130,
+        "runtimeSize": 5201
+      },
+      "functions": {
+        "addTrustedIssuer": {
+          "min": 160643,
+          "max": 294955,
+          "avg": 170975,
+          "median": 160643,
+          "count": 130
+        },
+        "init": {
+          "min": 69275,
+          "max": 69275,
+          "avg": 69275,
+          "median": 69275,
+          "count": 130
+        }
+      }
+    },
+    "lib/T-REX/contracts/token/Token.sol:Token": {
+      "sourceName": "lib/T-REX/contracts/token/Token.sol",
+      "contractName": "Token",
+      "proxyChain": [],
+      "deployment": {
+        "min": 3133123,
+        "max": 3133123,
+        "avg": 3133123,
+        "median": 3133123,
+        "count": 130,
+        "runtimeSize": 14245
+      },
+      "functions": {
+        "addAgent": {
+          "min": 47725,
+          "max": 47725,
+          "avg": 47725,
+          "median": 47725,
+          "count": 130
+        },
+        "batchTransfer": {
+          "min": 159645,
+          "max": 8215062,
+          "avg": 2069551,
+          "median": 397902,
+          "count": 70
+        },
+        "forcedTransfer": {
+          "min": 138604,
+          "max": 138604,
+          "avg": 138604,
+          "median": 138604,
+          "count": 30
+        },
+        "freezePartialTokens": {
+          "min": 50731,
+          "max": 50731,
+          "avg": 50731,
+          "median": 50731,
+          "count": 30
+        },
+        "init": {
+          "min": 221942,
+          "max": 221942,
+          "avg": 221942,
+          "median": 221942,
+          "count": 130
+        },
+        "mint": {
+          "min": 170414,
+          "max": 265482,
+          "avg": 182310,
+          "median": 170414,
+          "count": 130
+        },
+        "transfer": {
+          "min": 141368,
+          "max": 253536,
+          "avg": 167555,
+          "median": 158468,
+          "count": 110
+        },
+        "unfreezePartialTokens": {
+          "min": 26522,
+          "max": 26522,
+          "avg": 26522,
+          "median": 26522,
+          "count": 30
+        },
+        "unpause": {
+          "min": 29821,
+          "max": 29821,
+          "avg": 29821,
+          "median": 29821,
+          "count": 130
+        }
+      }
+    },
+    "lib/UniversalToken/contracts/ERC1400.sol:ERC1400": {
+      "sourceName": "lib/UniversalToken/contracts/ERC1400.sol",
+      "contractName": "ERC1400",
+      "proxyChain": [],
+      "deployment": {
+        "min": 4336076,
+        "max": 4336076,
+        "avg": 4336076,
+        "median": 4336076,
+        "count": 60,
+        "runtimeSize": 17751
+      },
+      "functions": {
+        "issueByPartition": {
+          "min": 228686,
+          "max": 297086,
+          "avg": 279986,
+          "median": 297086,
+          "count": 80
+        },
+        "operatorTransferByPartition": {
+          "min": 114057,
+          "max": 114057,
+          "avg": 114057,
+          "median": 114057,
+          "count": 30
+        },
+        "setTokenExtension": {
+          "min": 104015,
+          "max": 104015,
+          "avg": 104015,
+          "median": 104015,
+          "count": 60
+        },
+        "transferByPartition": {
+          "min": 105440,
+          "max": 204249,
+          "avg": 154845,
+          "median": 154845,
+          "count": 100
+        }
+      }
+    },
+    "lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol:ERC1400TokensValidator": {
+      "sourceName": "lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol",
+      "contractName": "ERC1400TokensValidator",
+      "proxyChain": [],
+      "deployment": {
+        "min": 4763489,
+        "max": 4763489,
+        "avg": 4763489,
+        "median": 4763489,
+        "count": 60,
+        "runtimeSize": 21681
+      },
+      "functions": {
+        "addAllowlisted": {
+          "min": 51735,
+          "max": 51951,
+          "avg": 51754,
+          "median": 51735,
+          "count": 1190
+        },
+        "registerTokenSetup": {
+          "min": 128195,
+          "max": 128195,
+          "avg": 128195,
+          "median": 128195,
+          "count": 60
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+﻿Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe --version' running
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe @openzeppelin/=node_modules/@openzeppelin/ @onchain-id/=node_modules/@onchain-id/ lib/T-REX/contracts/compliance/modular/ModularCompliance.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\Rayhan\Videos\TA\lib\T-REX\contracts\compliance\modular' running
+slither.exe : 
+At line:13 char:1
++ & $SLITHER lib/T-REX/contracts/compliance/modular/ModularCompliance.s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: reentrancy-no-eth
+Reentrancy in ModularCompliance.addModule(address) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#113-126):
+	External calls:
+	- module.bindCompliance(address(this)) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#122)
+	State variables written after the call(s):
+	- _moduleBound[_module] = true (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#124)
+	MCStorage._moduleBound (lib/T-REX/contracts/compliance/modular/MCStorage.sol#74) can be used in cross function 
+reentrancies:
+	- ModularCompliance.addModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#113-126)
+	- ModularCompliance.callModuleFunction(bytes,address) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#189-219)
+	- ModularCompliance.isModuleBound(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#224-226)
+	- ModularCompliance.removeModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145)
+	- _modules.push(_module) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#123)
+	MCStorage._modules (lib/T-REX/contracts/compliance/modular/MCStorage.sol#71) can be used in cross function 
+reentrancies:
+	- ModularCompliance.addModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#113-126)
+	- ModularCompliance.canTransfer(address,address,uint256) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#245-253)
+	- ModularCompliance.created(address,uint256) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#165-172)
+	- ModularCompliance.destroyed(address,uint256) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#177-184)
+	- ModularCompliance.getModules() (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#231-233)
+	- ModularCompliance.removeModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145)
+	- ModularCompliance.transferred(address,address,uint256) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#150-160)
+Reentrancy in ModularCompliance.removeModule(address) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145):
+	External calls:
+	- IModule(_module).unbindCompliance(address(this)) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#137)
+	State variables written after the call(s):
+	- _moduleBound[_module] = false (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#140)
+	MCStorage._moduleBound (lib/T-REX/contracts/compliance/modular/MCStorage.sol#74) can be used in cross function 
+reentrancies:
+	- ModularCompliance.addModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#113-126)
+	- ModularCompliance.callModuleFunction(bytes,address) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#189-219)
+	- ModularCompliance.isModuleBound(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#224-226)
+	- ModularCompliance.removeModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145)
+	- _modules[i] = _modules[length - 1] (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#138)
+	MCStorage._modules (lib/T-REX/contracts/compliance/modular/MCStorage.sol#71) can be used in cross function 
+reentrancies:
+	- ModularCompliance.addModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#113-126)
+	- ModularCompliance.canTransfer(address,address,uint256) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#245-253)
+	- ModularCompliance.created(address,uint256) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#165-172)
+	- ModularCompliance.destroyed(address,uint256) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#177-184)
+	- ModularCompliance.getModules() (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#231-233)
+	- ModularCompliance.removeModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145)
+	- ModularCompliance.transferred(address,address,uint256) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#150-160)
+	- _modules.pop() (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#139)
+	MCStorage._modules (lib/T-REX/contracts/compliance/modular/MCStorage.sol#71) can be used in cross function 
+reentrancies:
+	- ModularCompliance.addModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#113-126)
+	- ModularCompliance.canTransfer(address,address,uint256) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#245-253)
+	- ModularCompliance.created(address,uint256) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#165-172)
+	- ModularCompliance.destroyed(address,uint256) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#177-184)
+	- ModularCompliance.getModules() (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#231-233)
+	- ModularCompliance.removeModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145)
+	- ModularCompliance.transferred(address,address,uint256) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#150-160)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+
+Detector: calls-loop
+ModularCompliance.removeModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145) has 
+external calls inside a loop: IModule(_module).unbindCompliance(address(this)) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#137)
+ModularCompliance.transferred(address,address,uint256) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#150-160) has external calls inside a loop: 
+IModule(_modules[i]).moduleTransferAction(_from,_to,_value) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#158)
+ModularCompliance.created(address,uint256) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#165-172) has 
+external calls inside a loop: IModule(_modules[i]).moduleMintAction(_to,_value) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#170)
+ModularCompliance.destroyed(address,uint256) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#177-184) 
+has external calls inside a loop: IModule(_modules[i]).moduleBurnAction(_from,_value) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#182)
+ModularCompliance.canTransfer(address,address,uint256) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#245-253) has external calls inside a loop: ! 
+IModule(_modules[i]).moduleCheck(_from,_to,_value,address(this)) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#248)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: reentrancy-events
+Reentrancy in ModularCompliance.addModule(address) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#113-126):
+	External calls:
+	- module.bindCompliance(address(this)) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#122)
+	Event emitted after the call(s):
+	- ModuleAdded(_module) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#125)
+Reentrancy in ModularCompliance.removeModule(address) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145):
+	External calls:
+	- IModule(_module).unbindCompliance(address(this)) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#137)
+	Event emitted after the call(s):
+	- ModuleRemoved(_module) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#141)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: assembly
+ModularCompliance.callModuleFunction(bytes,address) 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#189-219) uses assembly
+	- INLINE ASM (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#198-215)
+ModularCompliance._selector(bytes) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#259-272) uses assembly
+	- INLINE ASM (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#268-270)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: costly-loop
+ModularCompliance.removeModule(address) (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131-145) has 
+costly operations inside a loop:
+	- _modules.pop() (lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#139)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#costly-operations-inside-a-loop
+
+Detector: naming-convention
+Variable MCStorage.__gap (lib/T-REX/contracts/compliance/modular/MCStorage.sol#80) is not in mixedCase
+Parameter ModularCompliance.bindToken(address)._token 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#91) is not in mixedCase
+Parameter ModularCompliance.unbindToken(address)._token 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#102) is not in mixedCase
+Parameter ModularCompliance.addModule(address)._module 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#113) is not in mixedCase
+Parameter ModularCompliance.removeModule(address)._module 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#131) is not in mixedCase
+Parameter ModularCompliance.transferred(address,address,uint256)._from 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#150) is not in mixedCase
+Parameter ModularCompliance.transferred(address,address,uint256)._to 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#150) is not in mixedCase
+Parameter ModularCompliance.transferred(address,address,uint256)._value 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#150) is not in mixedCase
+Parameter ModularCompliance.created(address,uint256)._to 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#165) is not in mixedCase
+Parameter ModularCompliance.created(address,uint256)._value 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#165) is not in mixedCase
+Parameter ModularCompliance.destroyed(address,uint256)._from 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#177) is not in mixedCase
+Parameter ModularCompliance.destroyed(address,uint256)._value 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#177) is not in mixedCase
+Parameter ModularCompliance.callModuleFunction(bytes,address)._module 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#189) is not in mixedCase
+Parameter ModularCompliance.isModuleBound(address)._module 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#224) is not in mixedCase
+Parameter ModularCompliance.canTransfer(address,address,uint256)._from 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#245) is not in mixedCase
+Parameter ModularCompliance.canTransfer(address,address,uint256)._to 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#245) is not in mixedCase
+Parameter ModularCompliance.canTransfer(address,address,uint256)._value 
+(lib/T-REX/contracts/compliance/modular/ModularCompliance.sol#245) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+
+Detector: unindexed-event-address
+Event IModularCompliance.TokenBound(address) (lib/T-REX/contracts/compliance/modular/IModularCompliance.sol#82) has 
+address parameters but no indexed parameters
+Event IModularCompliance.TokenUnbound(address) (lib/T-REX/contracts/compliance/modular/IModularCompliance.sol#89) has 
+address parameters but no indexed parameters
+Event IToken.Paused(address) (lib/T-REX/contracts/token/IToken.sol#142) has address parameters but no indexed 
+parameters
+Event IToken.Unpaused(address) (lib/T-REX/contracts/token/IToken.sol#149) has address parameters but no indexed 
+parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+lib/T-REX/contracts/compliance/modular/ModularCompliance.sol analyzed (18 contracts with 102 detectors), 33 result(s) 
+found

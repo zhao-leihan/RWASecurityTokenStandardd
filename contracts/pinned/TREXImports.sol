@@ -10,6 +10,7 @@ import "../../lib/T-REX/contracts/registry/implementation/TrustedIssuersRegistry
 import "../../lib/T-REX/contracts/compliance/modular/ModularCompliance.sol";
 import "../../lib/T-REX/contracts/compliance/modular/modules/CountryAllowModule.sol";
 import "../../lib/T-REX/contracts/compliance/modular/modules/CountryRestrictModule.sol";
+import "../../lib/T-REX/contracts/compliance/modular/modules/SupplyLimitModule.sol";
 import "../../lib/T-REX/contracts/proxy/TokenProxy.sol";
 import "../../lib/T-REX/contracts/proxy/IdentityRegistryProxy.sol";
 import "../../lib/T-REX/contracts/proxy/IdentityRegistryStorageProxy.sol";

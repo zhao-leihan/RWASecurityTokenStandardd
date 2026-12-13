@@ -1,0 +1,120 @@
+﻿Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe --version' running
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe @openzeppelin/=node_modules/@openzeppelin/ @onchain-id/=node_modules/@onchain-id/ lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\Rayhan\Videos\TA\lib\T-REX\contracts\registry\implementation' running
+slither.exe : 
+At line:12 char:1
++ & $SLITHER lib/T-REX/contracts/registry/implementation/IdentityRegist ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: unused-return
+IdentityRegistry.isVerified(address) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#173-223) 
+ignores return value by (foundClaimTopic,scheme,issuer,sig,data,None) = identity(_userAddress).getClaim(claimIds[j]) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#198)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: calls-loop
+IdentityRegistry.registerIdentity(address,IIdentity,uint16) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#266-273) has external calls inside a loop: 
+_tokenIdentityStorage.addIdentityToStorage(_userAddress,_identity,_country) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#271)
+	Calls stack containing the loop:
+		IdentityRegistry.batchRegisterIdentity(address[],IIdentity[],uint16[])
+IdentityRegistry.isVerified(address) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#173-223) has 
+external calls inside a loop: trustedIssuers = 
+_tokenIssuersRegistry.getTrustedIssuersForClaimTopic(requiredClaimTopics[claimTopic]) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#187-188)
+IdentityRegistry.isVerified(address) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#173-223) has 
+external calls inside a loop: (foundClaimTopic,scheme,issuer,sig,data,None) = 
+identity(_userAddress).getClaim(claimIds[j]) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#198)
+IdentityRegistry.isVerified(address) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#173-223) has 
+external calls inside a loop: _validity = 
+IClaimIssuer(issuer).isClaimValid(identity(_userAddress),requiredClaimTopics[claimTopic],sig,data) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#201-216)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: reentrancy-events
+Reentrancy in IdentityRegistry.deleteIdentity(address) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#139-143):
+	External calls:
+	- _tokenIdentityStorage.removeIdentityFromStorage(_userAddress) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#141)
+	Event emitted after the call(s):
+	- IdentityRemoved(_userAddress,oldIdentity) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#142)
+Reentrancy in IdentityRegistry.registerIdentity(address,IIdentity,uint16) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#266-273):
+	External calls:
+	- _tokenIdentityStorage.addIdentityToStorage(_userAddress,_identity,_country) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#271)
+	Event emitted after the call(s):
+	- IdentityRegistered(_userAddress,_identity) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#272)
+Reentrancy in IdentityRegistry.updateCountry(address,uint16) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#131-134):
+	External calls:
+	- _tokenIdentityStorage.modifyStoredInvestorCountry(_userAddress,_country) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#132)
+	Event emitted after the call(s):
+	- CountryUpdated(_userAddress,_country) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#133)
+Reentrancy in IdentityRegistry.updateIdentity(address,IIdentity) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#122-126):
+	External calls:
+	- _tokenIdentityStorage.modifyStoredIdentity(_userAddress,_identity) 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#124)
+	Event emitted after the call(s):
+	- IdentityUpdated(oldIdentity,_identity) (lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#125)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: naming-convention
+Parameter IdentityRegistry.init(address,address,address)._trustedIssuersRegistry 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#88) is not in mixedCase
+Parameter IdentityRegistry.init(address,address,address)._claimTopicsRegistry 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#89) is not in mixedCase
+Parameter IdentityRegistry.init(address,address,address)._identityStorage 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#90) is not in mixedCase
+Parameter IdentityRegistry.batchRegisterIdentity(address[],IIdentity[],uint16[])._userAddresses 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#110) is not in mixedCase
+Parameter IdentityRegistry.batchRegisterIdentity(address[],IIdentity[],uint16[])._identities 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#111) is not in mixedCase
+Parameter IdentityRegistry.batchRegisterIdentity(address[],IIdentity[],uint16[])._countries 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#112) is not in mixedCase
+Parameter IdentityRegistry.updateIdentity(address,IIdentity)._userAddress 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#122) is not in mixedCase
+Parameter IdentityRegistry.updateIdentity(address,IIdentity)._identity 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#122) is not in mixedCase
+Parameter IdentityRegistry.updateCountry(address,uint16)._userAddress 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#131) is not in mixedCase
+Parameter IdentityRegistry.updateCountry(address,uint16)._country 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#131) is not in mixedCase
+Parameter IdentityRegistry.deleteIdentity(address)._userAddress 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#139) is not in mixedCase
+Parameter IdentityRegistry.setIdentityRegistryStorage(address)._identityRegistryStorage 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#148) is not in mixedCase
+Parameter IdentityRegistry.setClaimTopicsRegistry(address)._claimTopicsRegistry 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#156) is not in mixedCase
+Parameter IdentityRegistry.setTrustedIssuersRegistry(address)._trustedIssuersRegistry 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#164) is not in mixedCase
+Parameter IdentityRegistry.isVerified(address)._userAddress 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#173) is not in mixedCase
+Parameter IdentityRegistry.investorCountry(address)._userAddress 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#228) is not in mixedCase
+Parameter IdentityRegistry.contains(address)._userAddress 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#256) is not in mixedCase
+Parameter IdentityRegistry.registerIdentity(address,IIdentity,uint16)._userAddress 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#267) is not in mixedCase
+Parameter IdentityRegistry.registerIdentity(address,IIdentity,uint16)._identity 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#268) is not in mixedCase
+Parameter IdentityRegistry.registerIdentity(address,IIdentity,uint16)._country 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#269) is not in mixedCase
+Parameter IdentityRegistry.identity(address)._userAddress 
+(lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol#278) is not in mixedCase
+Variable IRStorage.__gap (lib/T-REX/contracts/registry/storage/IRStorage.sol#84) is not in mixedCase
+Parameter AgentRoleUpgradeable.addAgent(address)._agent (lib/T-REX/contracts/roles/AgentRoleUpgradeable.sol#83) is not 
+in mixedCase
+Parameter AgentRoleUpgradeable.removeAgent(address)._agent (lib/T-REX/contracts/roles/AgentRoleUpgradeable.sol#89) is 
+not in mixedCase
+Parameter AgentRoleUpgradeable.isAgent(address)._agent (lib/T-REX/contracts/roles/AgentRoleUpgradeable.sol#95) is not 
+in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol analyzed (16 contracts with 102 detectors), 34 
+result(s) found

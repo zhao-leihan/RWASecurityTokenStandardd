@@ -2,7 +2,7 @@
 
 > Penafian: Hasil ini **bukan** klaim bahwa salah satu standar "aman" atau "memenuhi POJK".
 
-Sumber: `results/slither/`, `results/invariants/`, `results/privileged-inventory.csv`, `results/audit-references.md` (commit `557725c`).
+Sumber: `results/slither/`, `results/invariants/`, `results/privileged-inventory.csv`, `results/audit-references.md` (commit `ece51b7`).
 
 ## A. Hasil Analisis Statis Slither (`results/slither/slither-summary.md`)
 
@@ -183,7 +183,7 @@ Running Solidity tests
   4 passing
 ```
 
-### 2. Cross-Standard Seeded Property Fuzz — Lintas 3 Standar (`results/invariants/property-fuzz-results.csv`)
+### 2. Cross-Standard Seeded Property Fuzz — Lintas 3 Standar (`results/invariants/property-fuzz-results.csv`, 25 steps)
 | standard | invariant | runs | seed | status | note |
 | --- | --- | --- | --- | --- | --- |
 | ERC-3643 | totalSupply == sum(balances) | 25 | 20261213 | PASS | verified after each randomized step |
@@ -198,6 +198,49 @@ Running Solidity tests
 | ERC-7943 | transfer_to_unverified_never_succeeds | 25 | 20261213 | PASS | unverified balance remained 0 across all steps |
 | ERC-7943 | only_authorized_role_can_forceTransfer | 25 | 20261213 | PASS | unauthorized wallet reverted on all attempts |
 | ERC-7943 | frozen_balance_cannot_be_transferred | 1 | 20261213 | PASS | transfer reverted when full balance frozen |
+
+### 3. Perluasan Cross-Standard Seeded Property Fuzz — 256 Runs per Invarian (`results/supplement/property-fuzz-256.csv`, Sesi 6B)
+| standard | invariant | runs | seed | status | note |
+| --- | --- | --- | --- | --- | --- |
+| ERC-3643 | totalSupply == sum(balances) | 256 | 20261213 | PASS | verified after each of 256 randomized mint/transfer steps |
+| ERC-3643 | transfer_to_unverified_never_succeeds | 256 | 20261213 | PASS | 256 randomized transfer attempts to unverified reverted; balance=0 |
+| ERC-3643 | only_authorized_role_can_forceTransfer | 256 | 20261213 | PASS | 256 randomized unauthorized forceTransfer attempts reverted |
+| ERC-3643 | frozen_balance_cannot_be_transferred | 256 | 20261213 | PASS | 256 randomized transfer attempts while full balance frozen reverted |
+| ERC-1400 | totalSupply == sum(balances) | 256 | 20261213 | PASS | verified after each of 256 randomized mint/transfer steps |
+| ERC-1400 | transfer_to_unverified_never_succeeds | 256 | 20261213 | PASS | 256 randomized transfer attempts to unverified reverted; balance=0 |
+| ERC-1400 | only_authorized_role_can_forceTransfer | 256 | 20261213 | PASS | 256 randomized unauthorized forceTransfer attempts reverted |
+| ERC-1400 | frozen_balance_cannot_be_transferred | 0 | 20261213 | NA_NATIVE | ERC-1400 core does not expose native balance freeze |
+| ERC-7943 | totalSupply == sum(balances) | 256 | 20261213 | PASS | verified after each of 256 randomized mint/transfer steps |
+| ERC-7943 | transfer_to_unverified_never_succeeds | 256 | 20261213 | PASS | 256 randomized transfer attempts to unverified reverted; balance=0 |
+| ERC-7943 | only_authorized_role_can_forceTransfer | 256 | 20261213 | PASS | 256 randomized unauthorized forceTransfer attempts reverted |
+| ERC-7943 | frozen_balance_cannot_be_transferred | 256 | 20261213 | PASS | 256 randomized transfer attempts while full balance frozen reverted |
+
+## B2. Slither Cakupan 2 — Jalur Kepatuhan Inti (`results/supplement/slither/slither-scope2-summary.md`, Sesi 6B)
+
+# Ringkasan Temuan Slither 0.11.6 — Cakupan 2 (Jalur Kepatuhan Inti)
+
+- **Metode**: fallback langsung pada masing-masing berkas sumber dengan `solc` terpin dan `--solc-remaps`, menyaring path `node_modules` (OpenZeppelin / dependensi pustaka).
+- **Peringatan validitas**: jumlah temuan **tetap bergantung pada ukuran, jumlah berkas, dan kompleksitas kode** yang dianalisis. Angka di bawah ini **tidak boleh dibandingkan langsung** sebagai ukuran bahwa satu standar "lebih aman" daripada standar lainnya.
+
+## Ringkasan per Standar
+
+| Standar | Kumpulan Berkas | Total | High | Medium | Low | Informational | Optimization |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ERC-3643 | `Token.sol`, `IdentityRegistry.sol`, `ModularCompliance.sol`, `CountryAllowModule.sol` | 173 | 0 | 6 | 30 | 137 | 0 |
+| ERC-1400 | `ERC1400.sol`, `ERC1400TokensValidator.sol` | 76 | 0 | 8 | 45 | 21 | 2 |
+| ERC-7943 | `uRWA20.sol` | 1 | 0 | 0 | 0 | 1 | 0 |
+
+## Rincian per Berkas
+
+| Standar | Berkas | solc | Total | High | Medium | Low | Informational | Optimization |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| ERC-3643 | `lib/T-REX/contracts/token/Token.sol` | `0.8.17` | 87 | 0 | 3 | 15 | 69 | 0 |
+| ERC-3643 | `lib/T-REX/contracts/registry/implementation/IdentityRegistry.sol` | `0.8.17` | 34 | 0 | 1 | 8 | 25 | 0 |
+| ERC-3643 | `lib/T-REX/contracts/compliance/modular/ModularCompliance.sol` | `0.8.17` | 33 | 0 | 2 | 7 | 24 | 0 |
+| ERC-3643 | `lib/T-REX/contracts/compliance/modular/modules/CountryAllowModule.sol` | `0.8.17` | 19 | 0 | 0 | 0 | 19 | 0 |
+| ERC-1400 | `lib/UniversalToken/contracts/ERC1400.sol` | `0.8.17` | 52 | 0 | 5 | 37 | 8 | 2 |
+| ERC-1400 | `lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol` | `0.8.17` | 24 | 0 | 3 | 8 | 13 | 0 |
+| ERC-7943 | `contracts/vendor/uRWA20/uRWA20.sol` | `0.8.29` | 1 | 0 | 0 | 0 | 1 | 0 |
 
 ## C. Inventaris Kekuasaan (`results/privileged-inventory.csv`)
 

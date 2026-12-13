@@ -108,3 +108,33 @@ node --import tsx scripts/classify-slither.ts
 node --import tsx scripts/generate-notebooklm-docs.ts
 -> Refreshed 9 NotebookLM docs (21 SHA256 checksums in results/)
 ```
+
+## Sesi 6A - Pelengkap Data Gas (`t6a-gas`)
+
+```
+npx hardhat test nodejs test/gas/gas-supplement.test.ts --gas-stats-json results/supplement/hardhat-gas-stats-supplement.json
+-> Exit code 0
+-> 12 passing (43410ms)
+-> Wrote 930 rows to results/supplement/gas-raw-supplement.csv
+
+node --import tsx scripts/aggregate-gas-supplement.ts
+-> Wrote 93 summary rows to results/supplement/gas-summary-supplement.csv
+-> Non-deterministic groups: 0
+
+SHA256 verification against results/supplement/checksums-before.txt
+-> Changed existing result files: 0
+```
+
+## Sesi 6B - Pelengkap Keamanan & Ekspor Ulang (`t6-supplement`)
+
+```
+node --import tsx --test test/invariants/property-fuzz-256.test.ts
+-> Exit code 0
+-> 12 rows written to results/supplement/property-fuzz-256.csv (256 runs per invariant, seed=20261213; ERC-1400 freeze = NA_NATIVE)
+
+Slither 0.11.6 Scope 2 (7 core compliance files, node_modules filtered)
+-> ERC-3643 (Token, IdentityRegistry, ModularCompliance, CountryAllowModule): 173 findings
+-> ERC-1400 (ERC1400, ERC1400TokensValidator): 76 findings
+-> ERC-7943 (uRWA20): 1 finding
+-> Wrote 250 classified findings to results/supplement/slither/slither-scope2-classification.csv
+```

@@ -1,0 +1,318 @@
+﻿Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe --version' running
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe @openzeppelin/=node_modules/@openzeppelin/ @onchain-id/=node_modules/@onchain-id/ lib/T-REX/contracts/token/Token.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\Rayhan\Videos\TA\lib\T-REX\contracts\token' running
+Compilation warnings/errors on lib/T-REX/contracts/token/Token.sol:
+Warning: Contract code size is 26700 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+
+  --> lib/T-REX/contracts/token/Token.sol:71:1:
+
+   |
+
+71 | contract Token is IToken, AgentRoleUpgradeable, TokenStorage {
+
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+
+
+slither.exe : 
+At line:11 char:1
++ & $SLITHER lib/T-REX/contracts/token/Token.sol --solc $SOLC --solc-re ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: reentrancy-no-eth
+Reentrancy in Token.recoveryAddress(address,address,address) (lib/T-REX/contracts/token/Token.sol#297-322):
+	External calls:
+	- _tokenIdentityRegistry.registerIdentity(_newWallet,_onchainID,_tokenIdentityRegistry.investorCountry(_lostWallet)) 
+(lib/T-REX/contracts/token/Token.sol#308-309)
+	- forcedTransfer(_lostWallet,_newWallet,investorTokens) (lib/T-REX/contracts/token/Token.sol#310)
+		- _tokenCompliance.transferred(_from,_to,_amount) (lib/T-REX/contracts/token/Token.sol#445)
+	State variables written after the call(s):
+	- forcedTransfer(_lostWallet,_newWallet,investorTokens) (lib/T-REX/contracts/token/Token.sol#310)
+		- _balances[_from] = _balances[_from] - _amount (lib/T-REX/contracts/token/Token.sol#544)
+		- _balances[_to] = _balances[_to] + _amount (lib/T-REX/contracts/token/Token.sol#545)
+	TokenStorage._balances (lib/T-REX/contracts/token/TokenStorage.sol#70) can be used in cross function reentrancies:
+	- Token._burn(address,uint256) (lib/T-REX/contracts/token/Token.sol#565-573)
+	- Token._mint(address,uint256) (lib/T-REX/contracts/token/Token.sol#552-560)
+	- Token._transfer(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#534-547)
+	- Token.balanceOf(address) (lib/T-REX/contracts/token/Token.sol#527-529)
+	- forcedTransfer(_lostWallet,_newWallet,investorTokens) (lib/T-REX/contracts/token/Token.sol#310)
+		- _frozenTokens[_from] = _frozenTokens[_from] - (tokensToUnfreeze) (lib/T-REX/contracts/token/Token.sol#440)
+	TokenStorage._frozenTokens (lib/T-REX/contracts/token/TokenStorage.sol#83) can be used in cross function reentrancies:
+	- Token.burn(address,uint256) (lib/T-REX/contracts/token/Token.sol#464-474)
+	- Token.forcedTransfer(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#431-449)
+	- Token.freezePartialTokens(address,uint256) (lib/T-REX/contracts/token/Token.sol#488-493)
+	- Token.getFrozenTokens(address) (lib/T-REX/contracts/token/Token.sol#369-371)
+	- Token.recoveryAddress(address,address,address) (lib/T-REX/contracts/token/Token.sol#297-322)
+	- Token.transfer(address,uint256) (lib/T-REX/contracts/token/Token.sol#417-426)
+	- Token.transferFrom(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#220-234)
+	- Token.unfreezePartialTokens(address,uint256) (lib/T-REX/contracts/token/Token.sol#498-502)
+	- freezePartialTokens(_newWallet,frozenTokens) (lib/T-REX/contracts/token/Token.sol#312)
+		- _frozenTokens[_userAddress] = _frozenTokens[_userAddress] + (_amount) (lib/T-REX/contracts/token/Token.sol#491)
+	TokenStorage._frozenTokens (lib/T-REX/contracts/token/TokenStorage.sol#83) can be used in cross function reentrancies:
+	- Token.burn(address,uint256) (lib/T-REX/contracts/token/Token.sol#464-474)
+	- Token.forcedTransfer(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#431-449)
+	- Token.freezePartialTokens(address,uint256) (lib/T-REX/contracts/token/Token.sol#488-493)
+	- Token.getFrozenTokens(address) (lib/T-REX/contracts/token/Token.sol#369-371)
+	- Token.recoveryAddress(address,address,address) (lib/T-REX/contracts/token/Token.sol#297-322)
+	- Token.transfer(address,uint256) (lib/T-REX/contracts/token/Token.sol#417-426)
+	- Token.transferFrom(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#220-234)
+	- Token.unfreezePartialTokens(address,uint256) (lib/T-REX/contracts/token/Token.sol#498-502)
+Reentrancy in Token.setCompliance(address) (lib/T-REX/contracts/token/Token.sol#515-522):
+	External calls:
+	- _tokenCompliance.unbindToken(address(this)) (lib/T-REX/contracts/token/Token.sol#517)
+	State variables written after the call(s):
+	- _tokenCompliance = IModularCompliance(_compliance) (lib/T-REX/contracts/token/Token.sol#519)
+	TokenStorage._tokenCompliance (lib/T-REX/contracts/token/TokenStorage.sol#91) can be used in cross function 
+reentrancies:
+	- Token.burn(address,uint256) (lib/T-REX/contracts/token/Token.sol#464-474)
+	- Token.compliance() (lib/T-REX/contracts/token/Token.sol#348-350)
+	- Token.forcedTransfer(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#431-449)
+	- Token.mint(address,uint256) (lib/T-REX/contracts/token/Token.sol#454-459)
+	- Token.setCompliance(address) (lib/T-REX/contracts/token/Token.sol#515-522)
+	- Token.transfer(address,uint256) (lib/T-REX/contracts/token/Token.sol#417-426)
+	- Token.transferFrom(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#220-234)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+
+Detector: tautology
+Token.init(address,address,string,string,uint8,address) (lib/T-REX/contracts/token/Token.sol#100-132) contains a 
+tautology or contradiction:
+	- require(bool,string)(0 <= _decimals && _decimals <= 18,decimals between 0 and 18) 
+(lib/T-REX/contracts/token/Token.sol#122)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#tautology-or-contradiction
+
+Detector: missing-zero-check
+Token.init(address,address,string,string,uint8,address)._onchainID (lib/T-REX/contracts/token/Token.sol#107) lacks a 
+zero-check on :
+		- _tokenOnchainID = _onchainID (lib/T-REX/contracts/token/Token.sol#127)
+Token.setOnchainID(address)._onchainID (lib/T-REX/contracts/token/Token.sol#180) lacks a zero-check on :
+		- _tokenOnchainID = _onchainID (lib/T-REX/contracts/token/Token.sol#181)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: calls-loop
+Token.transfer(address,uint256) (lib/T-REX/contracts/token/Token.sol#417-426) has external calls inside a loop: 
+_tokenIdentityRegistry.isVerified(_to) && _tokenCompliance.canTransfer(msg.sender,_to,_amount) 
+(lib/T-REX/contracts/token/Token.sol#420)
+	Calls stack containing the loop:
+		Token.batchTransfer(address[],uint256[])
+Token.transfer(address,uint256) (lib/T-REX/contracts/token/Token.sol#417-426) has external calls inside a loop: 
+_tokenCompliance.transferred(msg.sender,_to,_amount) (lib/T-REX/contracts/token/Token.sol#422)
+	Calls stack containing the loop:
+		Token.batchTransfer(address[],uint256[])
+Token.forcedTransfer(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#431-449) has external calls inside 
+a loop: _tokenIdentityRegistry.isVerified(_to) (lib/T-REX/contracts/token/Token.sol#443)
+	Calls stack containing the loop:
+		Token.batchForcedTransfer(address[],address[],uint256[])
+Token.forcedTransfer(address,address,uint256) (lib/T-REX/contracts/token/Token.sol#431-449) has external calls inside 
+a loop: _tokenCompliance.transferred(_from,_to,_amount) (lib/T-REX/contracts/token/Token.sol#445)
+	Calls stack containing the loop:
+		Token.batchForcedTransfer(address[],address[],uint256[])
+Token.mint(address,uint256) (lib/T-REX/contracts/token/Token.sol#454-459) has external calls inside a loop: 
+require(bool,string)(_tokenIdentityRegistry.isVerified(_to),Identity is not verified.) 
+(lib/T-REX/contracts/token/Token.sol#455)
+	Calls stack containing the loop:
+		Token.batchMint(address[],uint256[])
+Token.mint(address,uint256) (lib/T-REX/contracts/token/Token.sol#454-459) has external calls inside a loop: 
+require(bool,string)(_tokenCompliance.canTransfer(address(0),_to,_amount),Compliance not followed) 
+(lib/T-REX/contracts/token/Token.sol#456)
+	Calls stack containing the loop:
+		Token.batchMint(address[],uint256[])
+Token.mint(address,uint256) (lib/T-REX/contracts/token/Token.sol#454-459) has external calls inside a loop: 
+_tokenCompliance.created(_to,_amount) (lib/T-REX/contracts/token/Token.sol#458)
+	Calls stack containing the loop:
+		Token.batchMint(address[],uint256[])
+Token.burn(address,uint256) (lib/T-REX/contracts/token/Token.sol#464-474) has external calls inside a loop: 
+_tokenCompliance.destroyed(_userAddress,_amount) (lib/T-REX/contracts/token/Token.sol#473)
+	Calls stack containing the loop:
+		Token.batchBurn(address[],uint256[])
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: reentrancy-benign
+Reentrancy in Token.recoveryAddress(address,address,address) (lib/T-REX/contracts/token/Token.sol#297-322):
+	External calls:
+	- _tokenIdentityRegistry.registerIdentity(_newWallet,_onchainID,_tokenIdentityRegistry.investorCountry(_lostWallet)) 
+(lib/T-REX/contracts/token/Token.sol#308-309)
+	- forcedTransfer(_lostWallet,_newWallet,investorTokens) (lib/T-REX/contracts/token/Token.sol#310)
+		- _tokenCompliance.transferred(_from,_to,_amount) (lib/T-REX/contracts/token/Token.sol#445)
+	State variables written after the call(s):
+	- setAddressFrozen(_newWallet,true) (lib/T-REX/contracts/token/Token.sol#315)
+		- _frozen[_userAddress] = _freeze (lib/T-REX/contracts/token/Token.sol#480)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+
+Detector: reentrancy-events
+Reentrancy in Token.init(address,address,string,string,uint8,address) (lib/T-REX/contracts/token/Token.sol#100-132):
+	External calls:
+	- setCompliance(_compliance) (lib/T-REX/contracts/token/Token.sol#130)
+		- _tokenCompliance.unbindToken(address(this)) (lib/T-REX/contracts/token/Token.sol#517)
+		- _tokenCompliance.bindToken(address(this)) (lib/T-REX/contracts/token/Token.sol#520)
+	Event emitted after the call(s):
+	- UpdatedTokenInformation(_tokenName,_tokenSymbol,_tokenDecimals,_TOKEN_VERSION,_tokenOnchainID) 
+(lib/T-REX/contracts/token/Token.sol#131)
+Reentrancy in Token.recoveryAddress(address,address,address) (lib/T-REX/contracts/token/Token.sol#297-322):
+	External calls:
+	- _tokenIdentityRegistry.registerIdentity(_newWallet,_onchainID,_tokenIdentityRegistry.investorCountry(_lostWallet)) 
+(lib/T-REX/contracts/token/Token.sol#308-309)
+	- forcedTransfer(_lostWallet,_newWallet,investorTokens) (lib/T-REX/contracts/token/Token.sol#310)
+		- _tokenCompliance.transferred(_from,_to,_amount) (lib/T-REX/contracts/token/Token.sol#445)
+	Event emitted after the call(s):
+	- AddressFrozen(_userAddress,_freeze,msg.sender) (lib/T-REX/contracts/token/Token.sol#482)
+		- setAddressFrozen(_newWallet,true) (lib/T-REX/contracts/token/Token.sol#315)
+	- TokensFrozen(_userAddress,_amount) (lib/T-REX/contracts/token/Token.sol#492)
+		- freezePartialTokens(_newWallet,frozenTokens) (lib/T-REX/contracts/token/Token.sol#312)
+	- TokensUnfrozen(_from,tokensToUnfreeze) (lib/T-REX/contracts/token/Token.sol#441)
+		- forcedTransfer(_lostWallet,_newWallet,investorTokens) (lib/T-REX/contracts/token/Token.sol#310)
+	- Transfer(_from,_to,_amount) (lib/T-REX/contracts/token/Token.sol#546)
+		- forcedTransfer(_lostWallet,_newWallet,investorTokens) (lib/T-REX/contracts/token/Token.sol#310)
+Reentrancy in Token.recoveryAddress(address,address,address) (lib/T-REX/contracts/token/Token.sol#297-322):
+	External calls:
+	- _tokenIdentityRegistry.registerIdentity(_newWallet,_onchainID,_tokenIdentityRegistry.investorCountry(_lostWallet)) 
+(lib/T-REX/contracts/token/Token.sol#308-309)
+	- forcedTransfer(_lostWallet,_newWallet,investorTokens) (lib/T-REX/contracts/token/Token.sol#310)
+		- _tokenCompliance.transferred(_from,_to,_amount) (lib/T-REX/contracts/token/Token.sol#445)
+	- _tokenIdentityRegistry.deleteIdentity(_lostWallet) (lib/T-REX/contracts/token/Token.sol#317)
+	Event emitted after the call(s):
+	- RecoverySuccess(_lostWallet,_newWallet,_investorOnchainID) (lib/T-REX/contracts/token/Token.sol#318)
+Reentrancy in Token.setCompliance(address) (lib/T-REX/contracts/token/Token.sol#515-522):
+	External calls:
+	- _tokenCompliance.unbindToken(address(this)) (lib/T-REX/contracts/token/Token.sol#517)
+	- _tokenCompliance.bindToken(address(this)) (lib/T-REX/contracts/token/Token.sol#520)
+	Event emitted after the call(s):
+	- ComplianceAdded(_compliance) (lib/T-REX/contracts/token/Token.sol#521)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: boolean-equal
+Token.recoveryAddress(address,address,address) (lib/T-REX/contracts/token/Token.sol#297-322) compares to a boolean 
+constant:
+	-_frozen[_lostWallet] == true (lib/T-REX/contracts/token/Token.sol#314)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#boolean-equality
+
+Detector: costly-loop
+Token._mint(address,uint256) (lib/T-REX/contracts/token/Token.sol#552-560) has costly operations inside a loop:
+	- _totalSupply = _totalSupply + _amount (lib/T-REX/contracts/token/Token.sol#557)
+	Calls stack containing the loop:
+		Token.batchMint(address[],uint256[])
+		Token.mint(address,uint256)
+Token._burn(address,uint256) (lib/T-REX/contracts/token/Token.sol#565-573) has costly operations inside a loop:
+	- _totalSupply = _totalSupply - _amount (lib/T-REX/contracts/token/Token.sol#571)
+	Calls stack containing the loop:
+		Token.batchBurn(address[],uint256[])
+		Token.burn(address,uint256)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#costly-operations-inside-a-loop
+
+Detector: naming-convention
+Parameter AgentRoleUpgradeable.addAgent(address)._agent (lib/T-REX/contracts/roles/AgentRoleUpgradeable.sol#83) is not 
+in mixedCase
+Parameter AgentRoleUpgradeable.removeAgent(address)._agent (lib/T-REX/contracts/roles/AgentRoleUpgradeable.sol#89) is 
+not in mixedCase
+Parameter AgentRoleUpgradeable.isAgent(address)._agent (lib/T-REX/contracts/roles/AgentRoleUpgradeable.sol#95) is not 
+in mixedCase
+Parameter Token.init(address,address,string,string,uint8,address)._identityRegistry 
+(lib/T-REX/contracts/token/Token.sol#101) is not in mixedCase
+Parameter Token.init(address,address,string,string,uint8,address)._compliance 
+(lib/T-REX/contracts/token/Token.sol#102) is not in mixedCase
+Parameter Token.init(address,address,string,string,uint8,address)._name (lib/T-REX/contracts/token/Token.sol#103) is 
+not in mixedCase
+Parameter Token.init(address,address,string,string,uint8,address)._symbol (lib/T-REX/contracts/token/Token.sol#104) is 
+not in mixedCase
+Parameter Token.init(address,address,string,string,uint8,address)._decimals (lib/T-REX/contracts/token/Token.sol#105) 
+is not in mixedCase
+Parameter Token.init(address,address,string,string,uint8,address)._onchainID (lib/T-REX/contracts/token/Token.sol#107) 
+is not in mixedCase
+Parameter Token.approve(address,uint256)._spender (lib/T-REX/contracts/token/Token.sol#137) is not in mixedCase
+Parameter Token.approve(address,uint256)._amount (lib/T-REX/contracts/token/Token.sol#137) is not in mixedCase
+Parameter Token.increaseAllowance(address,uint256)._spender (lib/T-REX/contracts/token/Token.sol#145) is not in 
+mixedCase
+Parameter Token.increaseAllowance(address,uint256)._addedValue (lib/T-REX/contracts/token/Token.sol#145) is not in 
+mixedCase
+Parameter Token.decreaseAllowance(address,uint256)._spender (lib/T-REX/contracts/token/Token.sol#153) is not in 
+mixedCase
+Parameter Token.decreaseAllowance(address,uint256)._subtractedValue (lib/T-REX/contracts/token/Token.sol#153) is not 
+in mixedCase
+Parameter Token.setName(string)._name (lib/T-REX/contracts/token/Token.sol#161) is not in mixedCase
+Parameter Token.setSymbol(string)._symbol (lib/T-REX/contracts/token/Token.sol#170) is not in mixedCase
+Parameter Token.setOnchainID(address)._onchainID (lib/T-REX/contracts/token/Token.sol#180) is not in mixedCase
+Parameter Token.batchTransfer(address[],uint256[])._toList (lib/T-REX/contracts/token/Token.sol#204) is not in 
+mixedCase
+Parameter Token.batchTransfer(address[],uint256[])._amounts (lib/T-REX/contracts/token/Token.sol#204) is not in 
+mixedCase
+Parameter Token.transferFrom(address,address,uint256)._from (lib/T-REX/contracts/token/Token.sol#221) is not in 
+mixedCase
+Parameter Token.transferFrom(address,address,uint256)._to (lib/T-REX/contracts/token/Token.sol#222) is not in mixedCase
+Parameter Token.transferFrom(address,address,uint256)._amount (lib/T-REX/contracts/token/Token.sol#223) is not in 
+mixedCase
+Parameter Token.batchForcedTransfer(address[],address[],uint256[])._fromList (lib/T-REX/contracts/token/Token.sol#240) 
+is not in mixedCase
+Parameter Token.batchForcedTransfer(address[],address[],uint256[])._toList (lib/T-REX/contracts/token/Token.sol#241) 
+is not in mixedCase
+Parameter Token.batchForcedTransfer(address[],address[],uint256[])._amounts (lib/T-REX/contracts/token/Token.sol#242) 
+is not in mixedCase
+Parameter Token.batchMint(address[],uint256[])._toList (lib/T-REX/contracts/token/Token.sol#252) is not in mixedCase
+Parameter Token.batchMint(address[],uint256[])._amounts (lib/T-REX/contracts/token/Token.sol#252) is not in mixedCase
+Parameter Token.batchBurn(address[],uint256[])._userAddresses (lib/T-REX/contracts/token/Token.sol#261) is not in 
+mixedCase
+Parameter Token.batchBurn(address[],uint256[])._amounts (lib/T-REX/contracts/token/Token.sol#261) is not in mixedCase
+Parameter Token.batchSetAddressFrozen(address[],bool[])._userAddresses (lib/T-REX/contracts/token/Token.sol#270) is 
+not in mixedCase
+Parameter Token.batchSetAddressFrozen(address[],bool[])._freeze (lib/T-REX/contracts/token/Token.sol#270) is not in 
+mixedCase
+Parameter Token.batchFreezePartialTokens(address[],uint256[])._userAddresses (lib/T-REX/contracts/token/Token.sol#279) 
+is not in mixedCase
+Parameter Token.batchFreezePartialTokens(address[],uint256[])._amounts (lib/T-REX/contracts/token/Token.sol#279) is 
+not in mixedCase
+Parameter Token.batchUnfreezePartialTokens(address[],uint256[])._userAddresses 
+(lib/T-REX/contracts/token/Token.sol#288) is not in mixedCase
+Parameter Token.batchUnfreezePartialTokens(address[],uint256[])._amounts (lib/T-REX/contracts/token/Token.sol#288) is 
+not in mixedCase
+Parameter Token.recoveryAddress(address,address,address)._lostWallet (lib/T-REX/contracts/token/Token.sol#298) is not 
+in mixedCase
+Parameter Token.recoveryAddress(address,address,address)._newWallet (lib/T-REX/contracts/token/Token.sol#299) is not 
+in mixedCase
+Parameter Token.recoveryAddress(address,address,address)._investorOnchainID (lib/T-REX/contracts/token/Token.sol#300) 
+is not in mixedCase
+Parameter Token.allowance(address,address)._owner (lib/T-REX/contracts/token/Token.sol#334) is not in mixedCase
+Parameter Token.allowance(address,address)._spender (lib/T-REX/contracts/token/Token.sol#334) is not in mixedCase
+Parameter Token.isFrozen(address)._userAddress (lib/T-REX/contracts/token/Token.sol#362) is not in mixedCase
+Parameter Token.getFrozenTokens(address)._userAddress (lib/T-REX/contracts/token/Token.sol#369) is not in mixedCase
+Parameter Token.transfer(address,uint256)._to (lib/T-REX/contracts/token/Token.sol#417) is not in mixedCase
+Parameter Token.transfer(address,uint256)._amount (lib/T-REX/contracts/token/Token.sol#417) is not in mixedCase
+Parameter Token.forcedTransfer(address,address,uint256)._from (lib/T-REX/contracts/token/Token.sol#432) is not in 
+mixedCase
+Parameter Token.forcedTransfer(address,address,uint256)._to (lib/T-REX/contracts/token/Token.sol#433) is not in 
+mixedCase
+Parameter Token.forcedTransfer(address,address,uint256)._amount (lib/T-REX/contracts/token/Token.sol#434) is not in 
+mixedCase
+Parameter Token.mint(address,uint256)._to (lib/T-REX/contracts/token/Token.sol#454) is not in mixedCase
+Parameter Token.mint(address,uint256)._amount (lib/T-REX/contracts/token/Token.sol#454) is not in mixedCase
+Parameter Token.burn(address,uint256)._userAddress (lib/T-REX/contracts/token/Token.sol#464) is not in mixedCase
+Parameter Token.burn(address,uint256)._amount (lib/T-REX/contracts/token/Token.sol#464) is not in mixedCase
+Parameter Token.setAddressFrozen(address,bool)._userAddress (lib/T-REX/contracts/token/Token.sol#479) is not in 
+mixedCase
+Parameter Token.setAddressFrozen(address,bool)._freeze (lib/T-REX/contracts/token/Token.sol#479) is not in mixedCase
+Parameter Token.freezePartialTokens(address,uint256)._userAddress (lib/T-REX/contracts/token/Token.sol#488) is not in 
+mixedCase
+Parameter Token.freezePartialTokens(address,uint256)._amount (lib/T-REX/contracts/token/Token.sol#488) is not in 
+mixedCase
+Parameter Token.unfreezePartialTokens(address,uint256)._userAddress (lib/T-REX/contracts/token/Token.sol#498) is not 
+in mixedCase
+Parameter Token.unfreezePartialTokens(address,uint256)._amount (lib/T-REX/contracts/token/Token.sol#498) is not in 
+mixedCase
+Parameter Token.setIdentityRegistry(address)._identityRegistry (lib/T-REX/contracts/token/Token.sol#507) is not in 
+mixedCase
+Parameter Token.setCompliance(address)._compliance (lib/T-REX/contracts/token/Token.sol#515) is not in mixedCase
+Parameter Token.balanceOf(address)._userAddress (lib/T-REX/contracts/token/Token.sol#527) is not in mixedCase
+Variable TokenStorage.__gap (lib/T-REX/contracts/token/TokenStorage.sol#97) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+
+Detector: unindexed-event-address
+Event IModularCompliance.TokenBound(address) (lib/T-REX/contracts/compliance/modular/IModularCompliance.sol#82) has 
+address parameters but no indexed parameters
+Event IModularCompliance.TokenUnbound(address) (lib/T-REX/contracts/compliance/modular/IModularCompliance.sol#89) has 
+address parameters but no indexed parameters
+Event IToken.Paused(address) (lib/T-REX/contracts/token/IToken.sol#142) has address parameters but no indexed 
+parameters
+Event IToken.Unpaused(address) (lib/T-REX/contracts/token/IToken.sol#149) has address parameters but no indexed 
+parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+lib/T-REX/contracts/token/Token.sol analyzed (19 contracts with 102 detectors), 87 result(s) found

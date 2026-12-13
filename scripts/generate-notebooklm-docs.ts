@@ -84,6 +84,12 @@ function main() {
   const auditRefs = readFileSync(join(RESULTS_DIR, "audit-references.md"), "utf8");
   const complianceCsv = readFileSync(join(RESULTS_DIR, "compliance", "compliance-matrix.csv"), "utf8");
   const gasRawLines = readFileSync(join(RESULTS_DIR, "gas", "gas-raw.csv"), "utf8").trim().split(/\r?\n/);
+  const measDefs = readFileSync(join(ROOT, "docs", "measurement-definitions.md"), "utf8");
+  const suppGasSummary = readFileSync(join(RESULTS_DIR, "supplement", "gas-summary-supplement.csv"), "utf8");
+  const suppFuzz256 = readFileSync(join(RESULTS_DIR, "supplement", "property-fuzz-256.csv"), "utf8");
+  const suppSlitherSummary = readFileSync(join(RESULTS_DIR, "supplement", "slither", "slither-scope2-summary.md"), "utf8");
+  const suppSlitherCsv = readFileSync(join(RESULTS_DIR, "supplement", "slither", "slither-scope2-classification.csv"), "utf8");
+  const suppGasRawLines = readFileSync(join(RESULTS_DIR, "supplement", "gas-raw-supplement.csv"), "utf8").trim().split(/\r?\n/);
 
   // 00-overview.md
   writeFileSync(
@@ -183,7 +189,7 @@ ${csvToMarkdownTable(funcCsv)}
 
 Sumber: \`results/gas/gas-summary.csv\` (agregasi dari \`results/gas/gas-raw.csv\`, 360 baris, 10 pengulangan/kombinasi; cross-check \`results/gas/hardhat-gas-stats.json\`; commit \`${headCommit}\`).
 
-## Tabel Ringkasan Gas
+## Tabel Ringkasan Gas Utama (\`t3-gas\`)
 
 ${csvToMarkdownTable(gasSummaryCsv)}
 
@@ -193,6 +199,14 @@ ${csvToMarkdownTable(gasSummaryCsv)}
 - Cross-check \`npx hardhat test nodejs test/gas/gas-benchmark.test.ts --gas-stats --gas-stats-json results/gas/hardhat-gas-stats.json\` menghasilkan angka yang cocok tepat dengan \`gas-raw.csv\`.
 - Operasi \`transfer_ineligible_revert\` dicatat sebagai \`0\` dengan label \`reverted_no_receipt\` karena \`eth_estimateGas\` revert dan tidak menghasilkan receipt yang ter-mine.
 - Perhatikan kolom \`solc_version\`: \`ERC-7943\` dikompilasi dengan \`0.8.29\` (\`evm=cancun\`), sedangkan standar lain dan baseline dengan \`0.8.17\` (\`evm=london\`).
+
+---
+
+## Data Gas Pelengkap Sesi 6A (\`results/supplement/gas-summary-supplement.csv\`, agregat dari ${suppGasRawLines.length - 1} baris \`gas-raw-supplement.csv\`, commit \`${headCommit}\`)
+
+Mencakup variasi jumlah investor (\`N=1,10,100\`), ukuran batch (\`B=1,10,50,100\`), jumlah claim topic (\`K=1,3\`), jumlah modul compliance (\`M=0,1,3\`), jumlah partisi (\`P=1,3\`), kontrol toolchain (\`Baseline-ERC20A-T2\` & \`B-T2\` pada \`solc 0.8.29 / cancun / OZ 5.2.0\`), dan percobaan pengukuran gas revert eksplisit (\`A4\`).
+
+${csvToMarkdownTable(suppGasSummary)}
 `,
     "utf8"
   );
@@ -222,8 +236,15 @@ ${csvToMarkdownTable(slitherClassCsv)}
 ${solFuzz.trim()}
 \`\`\`
 
-### 2. Cross-Standard Seeded Property Fuzz — Lintas 3 Standar (\`results/invariants/property-fuzz-results.csv\`)
+### 2. Cross-Standard Seeded Property Fuzz — Lintas 3 Standar (\`results/invariants/property-fuzz-results.csv\`, 25 steps)
 ${csvToMarkdownTable(invCsv)}
+
+### 3. Perluasan Cross-Standard Seeded Property Fuzz — 256 Runs per Invarian (\`results/supplement/property-fuzz-256.csv\`, Sesi 6B)
+${csvToMarkdownTable(suppFuzz256)}
+
+## B2. Slither Cakupan 2 — Jalur Kepatuhan Inti (\`results/supplement/slither/slither-scope2-summary.md\`, Sesi 6B)
+
+${suppSlitherSummary.trim()}
 
 ## C. Inventaris Kekuasaan (\`results/privileged-inventory.csv\`)
 
@@ -312,12 +333,42 @@ ${csvToMarkdownTable(privCsv)}
 ## 7. \`results/compliance/compliance-matrix.csv\` (10 baris)
 
 ${csvToMarkdownTable(complianceCsv)}
+
+---
+
+## 8. \`results/supplement/gas-summary-supplement.csv\` (93 baris, agregat dari ${suppGasRawLines.length - 1} baris \`gas-raw-supplement.csv\`)
+
+${csvToMarkdownTable(suppGasSummary)}
+
+---
+
+## 9. \`results/supplement/property-fuzz-256.csv\` (12 baris)
+
+${csvToMarkdownTable(suppFuzz256)}
+
+---
+
+## 10. \`results/supplement/slither/slither-scope2-classification.csv\` (250 baris)
+
+${csvToMarkdownTable(suppSlitherCsv)}
+`,
+    "utf8"
+  );
+
+  // 10-measurement-definitions.md
+  writeFileSync(
+    join(OUT_DIR, "10-measurement-definitions.md"),
+    `# 10 - Definisi Pengukuran, Kontrol Toolchain & Klarifikasi Ruang Lingkup
+
+Sumber: \`docs/measurement-definitions.md\` (commit \`${headCommit}\`).
+
+${measDefs}
 `,
     "utf8"
   );
 
   void slitherStatus;
-  console.log(`Generated 10 NotebookLM markdown files in ${OUT_DIR}`);
+  console.log(`Generated 11 NotebookLM markdown files in ${OUT_DIR}`);
   console.log(`Checksums generated for ${resultFiles.length} files in results/`);
 }
 

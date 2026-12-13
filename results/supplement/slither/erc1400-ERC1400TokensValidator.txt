@@ -1,0 +1,158 @@
+﻿Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe --version' running
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe @openzeppelin/=node_modules/@openzeppelin/ lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\Rayhan\Videos\TA\lib\UniversalToken\contracts\extensions\tokenExtensions' running
+Compilation warnings/errors on lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol:
+Warning: Contract code size is 41662 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+
+  --> lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol:34:1:
+
+   |
+
+34 | contract ERC1400TokensValidator is  ... r, IHoldableERC1400TokenExtension {
+
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+
+
+slither.exe : 
+At line:17 char:1
++ & $SLITHER lib/UniversalToken/contracts/extensions/tokenExtensions/ER ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: divide-before-multiply
+ERC1400TokensValidator._isMultiple(uint256,uint256) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1283-1285) performs a 
+multiplication on the result of a division:
+	- (value.div(granularity).mul(granularity) == value) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1284)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+
+Detector: uninitialized-local
+ERC1400TokensValidator._executeHold(address,bytes32,address,uint256,bytes32,bool).canExecuteHold 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#920) is a local variable never 
+initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: unused-return
+ERC1400TokensValidator._executeHold(address,bytes32,address,uint256,bytes32,bool) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#909-959) ignores return value by IE
+RC1400(token).operatorTransferByPartition(executableHold.partition,executableHold.sender,executableHold.recipient,value
+,,) (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#952)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: timestamp
+ERC1400TokensValidator.tokensToValidate(bytes,bytes32,address,address,address,uint256,bytes,bytes) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#286-335) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- _holdsActivated[msg.sender] && holdId !=  
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#323)
+ERC1400TokensValidator._createHold(address,bytes32,address,address,address,bytes32,uint256,uint256,bytes32,bytes) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#711-775) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- require(bool,string)(newHold.value == 0,This holdId already exists) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#728)
+ERC1400TokensValidator._releaseHold(address,bytes32) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#787-828) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- require(bool,string)(releasableHold.status == HoldStatusCode.Ordered || releasableHold.status == 
+HoldStatusCode.ExecutedAndKeptOpen,A hold can only be released in status Ordered or ExecutedAndKeptOpen) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#790-793)
+	- require(bool,string)(_isExpired(releasableHold.expiration) || (msg.sender == releasableHold.notary) || (msg.sender 
+== releasableHold.recipient),A not expired hold can only be released by the notary or the payee) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#794-799)
+ERC1400TokensValidator._renewHold(address,bytes32,uint256,bytes) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#849-876) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- require(bool,string)(renewableHold.status == HoldStatusCode.Ordered || renewableHold.status == 
+HoldStatusCode.ExecutedAndKeptOpen,A hold can only be renewed in status Ordered or ExecutedAndKeptOpen) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#852-856)
+	- require(bool,string)(! _isExpired(renewableHold.expiration),An expired hold can not be renewed) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#857)
+	- require(bool,string)(_canHoldOrCanPreHold(token,msg.sender,renewableHold.sender,certificate),A hold can only be 
+renewed with adapted authorizations) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#859-862)
+ERC1400TokensValidator._checkExpiration(uint256) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1067-1069) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- require(bool,string)(expiration > block.timestamp || expiration == 0,Expiration date must be greater than block 
+timestamp or zero) (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1068)
+ERC1400TokensValidator._isExpired(uint256) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1074-1076) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- expiration != 0 && (block.timestamp >= expiration) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1075)
+ERC1400TokensValidator._checkNonceBasedCertificate(address,address,bytes,bytes) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1301-1375) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- e < block.timestamp (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1328)
+ERC1400TokensValidator._checkSaltBasedCertificate(address,address,bytes,bytes) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1391-1468) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- e < block.timestamp (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1420)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+ERC1400TokensValidator._checkNonceBasedCertificate(address,address,bytes,bytes) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1301-1375) uses assembly
+	- INLINE ASM (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1320-1325)
+	- INLINE ASM (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1362-1367)
+ERC1400TokensValidator._checkSaltBasedCertificate(address,address,bytes,bytes) 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1391-1468) uses assembly
+	- INLINE ASM (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1411-1417)
+	- INLINE ASM (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#1455-1460)
+DomainAware._chainID() (lib/UniversalToken/contracts/tools/DomainAware.sol#67-74) uses assembly
+	- INLINE ASM (lib/UniversalToken/contracts/tools/DomainAware.sol#69-71)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: dead-code
+ERC1820Client.delegateManagement(address) (lib/UniversalToken/contracts/tools/ERC1820Client.sol#21-23) is never used 
+and should be removed
+ERC1820Client.interfaceAddr(address,string) (lib/UniversalToken/contracts/tools/ERC1820Client.sol#16-19) is never used 
+and should be removed
+ERC1820Client.setInterfaceImplementation(string,address) (lib/UniversalToken/contracts/tools/ERC1820Client.sol#11-14) 
+is never used and should be removed
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dead-code
+
+Detector: naming-convention
+Parameter ERC1820Client.setInterfaceImplementation(string,address)._interfaceLabel 
+(lib/UniversalToken/contracts/tools/ERC1820Client.sol#11) is not in mixedCase
+Parameter ERC1820Client.setInterfaceImplementation(string,address)._implementation 
+(lib/UniversalToken/contracts/tools/ERC1820Client.sol#11) is not in mixedCase
+Parameter ERC1820Client.interfaceAddr(address,string)._interfaceLabel 
+(lib/UniversalToken/contracts/tools/ERC1820Client.sol#16) is not in mixedCase
+Parameter ERC1820Client.delegateManagement(address)._newManager 
+(lib/UniversalToken/contracts/tools/ERC1820Client.sol#21) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+
+Detector: too-many-digits
+ERC1400TokensValidator.slitherConstructorConstantVariables() 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#34-1470) uses literals with too 
+many digits:
+	- ZERO_ID = 0x00000000000000000000000000000000 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#42)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#too-many-digits
+
+Detector: unimplemented-functions
+DomainAware (lib/UniversalToken/contracts/tools/DomainAware.sol#8-76) does not implement functions:
+	- DomainAware.domainName() (lib/UniversalToken/contracts/tools/DomainAware.sol#19)
+	- DomainAware.domainVersion() (lib/UniversalToken/contracts/tools/DomainAware.sol#21)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unimplemented-functions
+
+Detector: unused-state
+ERC1400TokensValidator.ZERO_ID (lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#42) 
+is never used in ERC1400TokensValidator 
+(lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol#34-1470)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-state-variable
+lib/UniversalToken/contracts/extensions/tokenExtensions/ERC1400TokensValidator.sol analyzed (22 contracts with 102 
+detectors), 24 result(s) found

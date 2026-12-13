@@ -1,0 +1,14 @@
+﻿Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe --version' running
+'C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\solc.exe @openzeppelin-v5/=node_modules/@openzeppelin-v5/ contracts/vendor/uRWA20/uRWA20.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\Rayhan\Videos\TA\contracts\vendor\uRWA20' running
+slither.exe : 
+At line:20 char:1
++ & $SLITHER contracts/vendor/uRWA20/uRWA20.sol --solc $SOLC --solc-rem ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: naming-convention
+Contract uRWA20 (contracts/vendor/uRWA20/uRWA20.sol#15-201) is not in CapWords
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+contracts/vendor/uRWA20/uRWA20.sol analyzed (18 contracts with 102 detectors), 1 result(s) found

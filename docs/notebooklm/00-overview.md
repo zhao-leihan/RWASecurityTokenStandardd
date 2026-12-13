@@ -1,7 +1,7 @@
 # 00 - Ringkasan Eksekutif & Checksum Hasil
 
 - **Tanggal eksekusi**: 2026-12-13
-- **Commit referensi data (`t4-security`)**: `557725c`
+- **Commit referensi data (`t4-security`)**: `ece51b7`
 - **Tujuan**: Dokumentasi mandiri hasil benchmark tiga standar token sekuritas RWA (**ERC-3643**, **ERC-1400**, **ERC-7943**) dan dua baseline ERC-20 (**Baseline-ERC20A**, **Baseline-ERC20B**) pada skenario obligasi korporasi.
 
 > Catatan netralitas: Dokumen ini menyajikan data faktual tanpa menyatakan satu standar lebih baik dari lainnya, dan bukan merupakan klaim "aman" atau "memenuhi POJK".
@@ -16,7 +16,7 @@
 | Tahap 4 | `t4-security` | Selesai | Status Slither, 4 Solidity fuzz tests (256 runs/tes) + 12 baris seeded property fuzz, `results/privileged-inventory.csv`, `results/audit-references.md`, `results/compliance/compliance-matrix.csv` |
 | Tahap 5 | `t5-export` | Selesai | Ekspor 9 dokumen mandiri di `docs/notebooklm/` + SHA256 checksum otomatis |
 
-## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `557725c`)
+## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `ece51b7`)
 
 | contract_name | source_name | solc_version | creation_bytecode_bytes | deployed_bytecode_bytes | eip170_limit_bytes | pct_of_limit |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -69,3 +69,25 @@
 | `results/slither/slither-hardhat3-test.txt` | `98899f93f6b56975abb56c96f1516691f084b2eb29a28f80dfe4d66202215b66` |
 | `results/slither/slither-status.txt` | `65f790e17efd8dc9a96152d4850304d75f2bd1a5dd85978e069935eb2f87f36e` |
 | `results/slither/slither-summary.md` | `2d4d1f5ea8f03c2e43498637a68e30d529c0606ae07fe059ca6fb7b97a12227b` |
+| `results/supplement/checksums-before.txt` | `3a0a3300fb90b6d7b23151fc02d58c5abc2e6de9912811ce142f4b61657e7a97` |
+| `results/supplement/gas-raw-supplement.csv` | `fa7884dca6ec21de47c90587ed948f01c909a2aef119b4c4bb4ca6e04752c3a5` |
+| `results/supplement/gas-summary-supplement.csv` | `2d5856c1aea0c65be0395b1608ac105c1d165250eb2133ad3bd48259ba66c3cf` |
+| `results/supplement/hardhat-gas-stats-supplement.json` | `75dece59fd312c0c348741a1036d3f8c9f3fbdd4371dda416b8c234a3c017204` |
+| `results/supplement/property-fuzz-256-output.txt` | `a8d53a6fb4d9c62688a9bf270ae17cca1b180f5c514e62968a38437a760964ad` |
+| `results/supplement/property-fuzz-256.csv` | `5f402d865c49b44a5a3474fb5100afa66a87f535d53ef71463efb9430a9d0988` |
+| `results/supplement/slither/erc1400-ERC1400.json` | `8e756e6a934168ddc4ffd90d70b70a816631c0104365c70b348375210263af1d` |
+| `results/supplement/slither/erc1400-ERC1400.txt` | `669e6425ae9dcac4e90feb63ca4e8b221c9c47262dcfc8248984532e771438a2` |
+| `results/supplement/slither/erc1400-ERC1400TokensValidator.json` | `e52cd1098d1288cce91e3250579a099a696a9f4e0e62b9db49ac054b73890323` |
+| `results/supplement/slither/erc1400-ERC1400TokensValidator.txt` | `a1d70560297b3fa216f574b96a5451894e7d7a33bb4c462bd9754a25a62b554d` |
+| `results/supplement/slither/erc3643-CountryAllowModule.json` | `8e44ffe96554decb7c9290cda14f7336b70518b86c48de36c725d857c0d330b9` |
+| `results/supplement/slither/erc3643-CountryAllowModule.txt` | `3557198d6227b6d6f676c042c27f777a9aca1257d88f097a2f83f73e79e47ae0` |
+| `results/supplement/slither/erc3643-IdentityRegistry.json` | `62e12e5b617010bcd392075e4cda8c05aaecf4ce92e027de9695da2b9ef44311` |
+| `results/supplement/slither/erc3643-IdentityRegistry.txt` | `e4800ab39cf1f69b0be71dab6f65ca93af09475294bb0f48b45e2e3b4a00d3ee` |
+| `results/supplement/slither/erc3643-ModularCompliance.json` | `7e1e3e0a483380f46f0a62ec808c8966741e97a025fe07fdbe409ad00c7bee3b` |
+| `results/supplement/slither/erc3643-ModularCompliance.txt` | `1e617bf34fc7899ffa4444caa101fc3a8e7d9fea1cdad6ec9fa2e7de6a08d0f4` |
+| `results/supplement/slither/erc3643-Token.json` | `135bf8eb77c9d0c11d972c1c8bd6e2cfb8d7e1a55cb9172de6c216c9f857f85f` |
+| `results/supplement/slither/erc3643-Token.txt` | `119d928e9277b70979cb93a1fb7ff26c84561a2881659390dedf68f1aa31e438` |
+| `results/supplement/slither/erc7943-uRWA20.json` | `46c71475c6736c217cbccd824fc39c59e8decc10f60fac3e619b259c6a7faff4` |
+| `results/supplement/slither/erc7943-uRWA20.txt` | `9ccd4c0dec1af1d6c1554571b1a3e9c24d16c364456db96d76e1b2bfc4d3fde4` |
+| `results/supplement/slither/slither-scope2-classification.csv` | `bad7188439a4b7e97e740cf619d82f971e17f9ae140c57236f86797ceb318672` |
+| `results/supplement/slither/slither-scope2-summary.md` | `71d9e5c03af56cbbba7be868b138fed375664c8dc16f111e19fd1680b1606f34` |

@@ -91,3 +91,20 @@ Self-check audit:
 - (4) Rahasia di riwayat git: 0 ditemukan.
 - (5) Deviasi belum tercatat: 0 (DEV-01 s.d. DEV-07 tercatat di logs/05-deviations.md).
 ```
+
+## Pembaruan Tahap 4 - Slither 0.11.6
+
+```
+slither . --compile-force-framework hardhat
+-> Gagal pada crytic-compile (Unknown file: @openzeppelin\contracts\access\extensions\AccessControlEnumerable.sol). Log: results/slither/slither-hardhat3-test.txt
+
+slither lib/T-REX/contracts/token/Token.sol (solc 0.8.17) -> 87 temuan (0 High, 3 Medium, 15 Low, 69 Informational, 0 Optimization)
+slither lib/UniversalToken/contracts/ERC1400.sol (solc 0.8.17) -> 52 temuan (0 High, 5 Medium, 37 Low, 8 Informational, 2 Optimization)
+slither contracts/vendor/uRWA20/uRWA20.sol (solc 0.8.29) -> 1 temuan (0 High, 0 Medium, 0 Low, 1 Informational, 0 Optimization)
+
+node --import tsx scripts/classify-slither.ts
+-> Wrote 140 classified findings to results/slither/slither-findings-classification.csv
+
+node --import tsx scripts/generate-notebooklm-docs.ts
+-> Refreshed 9 NotebookLM docs (21 SHA256 checksums in results/)
+```

@@ -1,0 +1,12 @@
+[submodule "lib/T-REX"]
+	path = lib/T-REX
+	url = https://github.com/TokenySolutions/T-REX.git
+[submodule "lib/ONCHAINID"]
+	path = lib/ONCHAINID
+	url = https://github.com/onchain-id/solidity.git
+[submodule "lib/UniversalToken"]
+	path = lib/UniversalToken
+	url = https://github.com/Consensys/UniversalToken.git
+[submodule "lib/ethereum-ERC"]
+	path = lib/ethereum-ERC
+	url = https://github.com/ethereum/ERCs.git

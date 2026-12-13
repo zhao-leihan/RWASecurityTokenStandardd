@@ -1,0 +1,27 @@
+{
+  "name": "rwa-security-token-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "hardhat --build-profile benchmark build",
+    "test:functional": "node --import tsx --test test/functional/*.test.ts",
+    "test:gas": "node --import tsx --test test/gas/*.test.ts",
+    "sizes": "node --import tsx scripts/extract-bytecode-sizes.ts",
+    "gas:summary": "node --import tsx scripts/aggregate-gas.ts"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "5.0.7",
+    "@types/node": "22.15.3",
+    "hardhat": "3.25.0",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "viem": "2.47.6"
+  },
+  "dependencies": {
+    "@onchain-id/solidity": "2.2.1",
+    "@openzeppelin-v5/contracts": "npm:@openzeppelin/contracts@5.2.0",
+    "@openzeppelin/contracts": "4.8.3",
+    "@openzeppelin/contracts-upgradeable": "4.8.3"
+  }
+}

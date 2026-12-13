@@ -1,1 +1,14 @@
-﻿(no diff: 0 changes in contracts, test, lib, hardhat.config.ts, package.json, package-lock.json between 946b7b8 and fa74b02)
+﻿=== 946b7b8 vs fa74b02 ===
+(0 changes)
+
+=== 946b7b8 vs ece51b7 ===
+(0 changes)
+
+=== ece51b7 vs 692f912 (added Sesi 6A/6B files only; no modification to existing t3-gas benchmarks) ===
+ .../toolchain-control/BaselineERC20A_T2.sol        |  18 +
+ .../toolchain-control/BaselineERC20B_T2.sol        |  20 +
+ contracts/pinned/TREXImports.sol                   |   1 +
+ hardhat.config.ts                                  |   2 +
+ test/gas/gas-supplement.test.ts                    | 590 +++++++++++++++++++++
+ test/invariants/property-fuzz-256.test.ts          | 195 +++++++
+ 6 files changed, 826 insertions(+)

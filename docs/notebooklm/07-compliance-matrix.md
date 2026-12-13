@@ -1,6 +1,6 @@
 # 07 - Matriks Kemampuan Kepatuhan
 
-Sumber: `results/compliance/compliance-matrix.csv` (commit `692f912`).
+Sumber: `results/compliance/compliance-matrix.csv` (commit `2b58d82`).
 
 > Penafian: Matriks ini tidak memberikan skor, tidak menyatakan satu standar lebih baik, dan bukan klaim memenuhi POJK.
 

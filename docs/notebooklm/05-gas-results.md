@@ -1,6 +1,6 @@
 # 05 - Ringkasan Pengukuran Gas
 
-Sumber: `results/gas/gas-summary.csv` (agregasi dari `results/gas/gas-raw.csv`, 360 baris, 10 pengulangan/kombinasi; cross-check `results/gas/hardhat-gas-stats.json`; commit `692f912`).
+Sumber: `results/gas/gas-summary.csv` (agregasi dari `results/gas/gas-raw.csv`, 360 baris, 10 pengulangan/kombinasi; cross-check `results/gas/hardhat-gas-stats.json`; commit `2b58d82`).
 
 ## Tabel Ringkasan Gas Utama (`t3-gas`)
 
@@ -52,7 +52,7 @@ Sumber: `results/gas/gas-summary.csv` (agregasi dari `results/gas/gas-raw.csv`, 
 
 ---
 
-## Data Gas Pelengkap Sesi 6A (`results/supplement/gas-summary-supplement.csv`, agregat dari 930 baris `gas-raw-supplement.csv`, commit `692f912`)
+## Data Gas Pelengkap Sesi 6A (`results/supplement/gas-summary-supplement.csv`, agregat dari 930 baris `gas-raw-supplement.csv`, commit `2b58d82`)
 
 Mencakup variasi jumlah investor (`N=1,10,100`), ukuran batch (`B=1,10,50,100`), jumlah claim topic (`K=1,3`), jumlah modul compliance (`M=0,1,3`), jumlah partisi (`P=1,3`), kontrol toolchain (`Baseline-ERC20A-T2` & `B-T2` pada `solc 0.8.29 / cancun / OZ 5.2.0`), dan percobaan pengukuran gas revert eksplisit (`A4`).
 

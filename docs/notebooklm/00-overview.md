@@ -1,7 +1,7 @@
 # 00 - Ringkasan Eksekutif & Checksum Hasil
 
 - **Tanggal eksekusi**: 2026-12-13
-- **Commit referensi data (`t4-security`)**: `692f912`
+- **Commit referensi data (`t4-security`)**: `2b58d82`
 - **Tujuan**: Dokumentasi mandiri hasil benchmark tiga standar token sekuritas RWA (**ERC-3643**, **ERC-1400**, **ERC-7943**) dan dua baseline ERC-20 (**Baseline-ERC20A**, **Baseline-ERC20B**) pada skenario obligasi korporasi.
 
 > Catatan netralitas: Dokumen ini menyajikan data faktual tanpa menyatakan satu standar lebih baik dari lainnya, dan bukan merupakan klaim "aman" atau "memenuhi POJK".
@@ -14,9 +14,28 @@
 | Tahap 2 | `t2-functional` | Selesai | 3 adapter TypeScript, uji kepatuhan fungsional 3/3 PASS, `results/functional/functional-matrix.csv` (36 baris), `docs/scenario.md` |
 | Tahap 3 | `t3-gas` | Selesai | Benchmark gas 10 repetisi/kombinasi, `results/gas/gas-raw.csv` (360 baris), `results/gas/gas-summary.csv` (36 kelompok, 0 non-deterministik), cross-check `--gas-stats-json` |
 | Tahap 4 | `t4-security` | Selesai | Status Slither, 4 Solidity fuzz tests (256 runs/tes) + 12 baris seeded property fuzz, `results/privileged-inventory.csv`, `results/audit-references.md`, `results/compliance/compliance-matrix.csv` |
-| Tahap 5 | `t5-export` | Selesai | Ekspor 9 dokumen mandiri di `docs/notebooklm/` + SHA256 checksum otomatis |
+| Tahap 5 | `t5-export` | Selesai | Ekspor dokumen mandiri awal di `docs/notebooklm/` + SHA256 checksum otomatis |
+| Sesi 6A | `t6a-gas` | Selesai | Pelengkap data gas (`results/supplement/gas-raw-supplement.csv`, 930 baris: `N=1,10,100`, `B=1,10,50,100`, `K=1,3`, `M=0,1,3`, `P=1,3`, kontrol toolchain T2, percobaan revert `A4`), `docs/measurement-definitions.md`, `results/supplement/bytecode-size-supplement.csv` |
+| Sesi 6B | `t6-supplement` | Selesai | Property fuzz lintas 3 standar 256 runs (`property-fuzz-256.csv`), Slither Scope 2 (`250` temuan pada jalur kepatuhan inti), ekspor ulang 11 dokumen NotebookLM |
 
-## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `692f912`)
+## Perubahan sejak `t5-export`
+- **Tidak ada** file hasil lama (21 file pra-6A di `results/`) yang diubah atau dihapus (terverifikasi via `results/supplement/checksums-before.txt`: 0 berubah).
+- Seluruh data baru ditambahkan di `results/supplement/`:
+  - `results/supplement/gas-raw-supplement.csv` (930 baris) & `gas-summary-supplement.csv` (93 kelompok, 0 non-deterministik)
+  - `results/supplement/bytecode-size-supplement.csv` (3 kontrak tambahan: `SupplyLimitModule`, `BaselineERC20A_T2`, `BaselineERC20B_T2`)
+  - `results/supplement/property-fuzz-256.csv` (12 baris, 256 runs per invarian, `seed=20261213`)
+  - `results/supplement/slither/slither-scope2-summary.md` & `slither-scope2-classification.csv` (250 temuan)
+  - `results/supplement/commit-diff.txt` (verifikasi 3-arah commit `946b7b8`, `fa74b02`, `ece51b7`, `692f912`)
+
+## Daftar Ukuran Bytecode Tambahan (`results/supplement/bytecode-size-supplement.csv`, commit `2b58d82`)
+
+| contract_name | source_name | solc_version | creation_bytecode_bytes | deployed_bytecode_bytes | eip170_limit_bytes | pct_of_limit |
+| --- | --- | --- | --- | --- | --- | --- |
+| SupplyLimitModule | project/lib/T-REX/contracts/compliance/modular/modules/SupplyLimitModule.sol | 0.8.17 | 2234 | 2202 | 24576 | 8.96 |
+| BaselineERC20A_T2 | project/contracts/benchmark/toolchain-control/BaselineERC20A_T2.sol | 0.8.29 | 2534 | 1862 | 24576 | 7.58 |
+| BaselineERC20B_T2 | project/contracts/benchmark/toolchain-control/BaselineERC20B_T2.sol | 0.8.29 | 2987 | 2178 | 24576 | 8.86 |
+
+## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `2b58d82`)
 
 | contract_name | source_name | solc_version | creation_bytecode_bytes | deployed_bytecode_bytes | eip170_limit_bytes | pct_of_limit |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -69,8 +88,9 @@
 | `results/slither/slither-hardhat3-test.txt` | `98899f93f6b56975abb56c96f1516691f084b2eb29a28f80dfe4d66202215b66` |
 | `results/slither/slither-status.txt` | `65f790e17efd8dc9a96152d4850304d75f2bd1a5dd85978e069935eb2f87f36e` |
 | `results/slither/slither-summary.md` | `2d4d1f5ea8f03c2e43498637a68e30d529c0606ae07fe059ca6fb7b97a12227b` |
+| `results/supplement/bytecode-size-supplement.csv` | `e901d52a3b1e1bb2574d138966d87fab16dd1f8ff29382b9fe37fc19e981261a` |
 | `results/supplement/checksums-before.txt` | `3a0a3300fb90b6d7b23151fc02d58c5abc2e6de9912811ce142f4b61657e7a97` |
-| `results/supplement/commit-diff.txt` | `e0dd0782a3b03317d0e8309357ef17a29509156f43c7ba3df9f8367d787d26a7` |
+| `results/supplement/commit-diff.txt` | `46fa191a8561b29b47e667bb20f3fb8239cb191295527669240bbe6cdcda2108` |
 | `results/supplement/gas-raw-supplement.csv` | `fa7884dca6ec21de47c90587ed948f01c909a2aef119b4c4bb4ca6e04752c3a5` |
 | `results/supplement/gas-summary-supplement.csv` | `2d5856c1aea0c65be0395b1608ac105c1d165250eb2133ad3bd48259ba66c3cf` |
 | `results/supplement/hardhat-gas-stats-supplement.json` | `75dece59fd312c0c348741a1036d3f8c9f3fbdd4371dda416b8c234a3c017204` |

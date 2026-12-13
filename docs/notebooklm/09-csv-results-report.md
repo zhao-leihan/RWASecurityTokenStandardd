@@ -1,6 +1,6 @@
 # 09 - Laporan Lengkap Hasil CSV (`results/`)
 
-Dokumen mandiri ini menghimpun seluruh isi file CSV di dalam folder `results/` pada commit `692f912` agar mudah diunggah dan dianalisis di NotebookLM tanpa harus mengunggah file mentah CSV satu per satu.
+Dokumen mandiri ini menghimpun seluruh isi file CSV di dalam folder `results/` pada commit `2b58d82` agar mudah diunggah dan dianalisis di NotebookLM tanpa harus mengunggah file mentah CSV satu per satu.
 
 > Catatan: `results/gas/gas-raw.csv` berisi **360 baris** pengukuran mentah (10 repetisi × 36 kelompok). Seluruh statistik agregat (`median`, `min`, `max`, `stddev`, `deterministic`) ditampilkan lengkap melalui `gas-summary.csv` di bawah.
 
@@ -700,3 +700,13 @@ Dokumen mandiri ini menghimpun seluruh isi file CSV di dalam folder `results/` p
 | S2-248 | ERC-1400 | ERC1400TokensValidator.sol | unimplemented-functions | Informational | High | false_positive | Style/gas/code-quality notice (unimplemented-functions), not an exploitable vulnerability |
 | S2-249 | ERC-1400 | ERC1400TokensValidator.sol | unused-state | Informational | High | false_positive | Style/gas/code-quality notice (unused-state), not an exploitable vulnerability |
 | S2-250 | ERC-7943 | uRWA20.sol | naming-convention | Informational | High | false_positive | Style/gas/code-quality notice (naming-convention), not an exploitable vulnerability |
+
+---
+
+## 11. `results/supplement/bytecode-size-supplement.csv` (3 baris)
+
+| contract_name | source_name | solc_version | creation_bytecode_bytes | deployed_bytecode_bytes | eip170_limit_bytes | pct_of_limit |
+| --- | --- | --- | --- | --- | --- | --- |
+| SupplyLimitModule | project/lib/T-REX/contracts/compliance/modular/modules/SupplyLimitModule.sol | 0.8.17 | 2234 | 2202 | 24576 | 8.96 |
+| BaselineERC20A_T2 | project/contracts/benchmark/toolchain-control/BaselineERC20A_T2.sol | 0.8.29 | 2534 | 1862 | 24576 | 7.58 |
+| BaselineERC20B_T2 | project/contracts/benchmark/toolchain-control/BaselineERC20B_T2.sol | 0.8.29 | 2987 | 2178 | 24576 | 8.86 |

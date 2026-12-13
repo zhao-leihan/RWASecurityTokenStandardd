@@ -90,6 +90,7 @@ function main() {
   const suppSlitherSummary = readFileSync(join(RESULTS_DIR, "supplement", "slither", "slither-scope2-summary.md"), "utf8");
   const suppSlitherCsv = readFileSync(join(RESULTS_DIR, "supplement", "slither", "slither-scope2-classification.csv"), "utf8");
   const suppGasRawLines = readFileSync(join(RESULTS_DIR, "supplement", "gas-raw-supplement.csv"), "utf8").trim().split(/\r?\n/);
+  const suppBytecodeCsv = readFileSync(join(RESULTS_DIR, "supplement", "bytecode-size-supplement.csv"), "utf8");
 
   // 00-overview.md
   writeFileSync(
@@ -110,7 +111,22 @@ function main() {
 | Tahap 2 | \`t2-functional\` | Selesai | 3 adapter TypeScript, uji kepatuhan fungsional 3/3 PASS, \`results/functional/functional-matrix.csv\` (36 baris), \`docs/scenario.md\` |
 | Tahap 3 | \`t3-gas\` | Selesai | Benchmark gas 10 repetisi/kombinasi, \`results/gas/gas-raw.csv\` (360 baris), \`results/gas/gas-summary.csv\` (36 kelompok, 0 non-deterministik), cross-check \`--gas-stats-json\` |
 | Tahap 4 | \`t4-security\` | Selesai | Status Slither, 4 Solidity fuzz tests (256 runs/tes) + 12 baris seeded property fuzz, \`results/privileged-inventory.csv\`, \`results/audit-references.md\`, \`results/compliance/compliance-matrix.csv\` |
-| Tahap 5 | \`t5-export\` | Selesai | Ekspor 9 dokumen mandiri di \`docs/notebooklm/\` + SHA256 checksum otomatis |
+| Tahap 5 | \`t5-export\` | Selesai | Ekspor dokumen mandiri awal di \`docs/notebooklm/\` + SHA256 checksum otomatis |
+| Sesi 6A | \`t6a-gas\` | Selesai | Pelengkap data gas (\`results/supplement/gas-raw-supplement.csv\`, 930 baris: \`N=1,10,100\`, \`B=1,10,50,100\`, \`K=1,3\`, \`M=0,1,3\`, \`P=1,3\`, kontrol toolchain T2, percobaan revert \`A4\`), \`docs/measurement-definitions.md\`, \`results/supplement/bytecode-size-supplement.csv\` |
+| Sesi 6B | \`t6-supplement\` | Selesai | Property fuzz lintas 3 standar 256 runs (\`property-fuzz-256.csv\`), Slither Scope 2 (\`250\` temuan pada jalur kepatuhan inti), ekspor ulang 11 dokumen NotebookLM |
+
+## Perubahan sejak \`t5-export\`
+- **Tidak ada** file hasil lama (21 file pra-6A di \`results/\`) yang diubah atau dihapus (terverifikasi via \`results/supplement/checksums-before.txt\`: 0 berubah).
+- Seluruh data baru ditambahkan di \`results/supplement/\`:
+  - \`results/supplement/gas-raw-supplement.csv\` (930 baris) & \`gas-summary-supplement.csv\` (93 kelompok, 0 non-deterministik)
+  - \`results/supplement/bytecode-size-supplement.csv\` (3 kontrak tambahan: \`SupplyLimitModule\`, \`BaselineERC20A_T2\`, \`BaselineERC20B_T2\`)
+  - \`results/supplement/property-fuzz-256.csv\` (12 baris, 256 runs per invarian, \`seed=20261213\`)
+  - \`results/supplement/slither/slither-scope2-summary.md\` & \`slither-scope2-classification.csv\` (250 temuan)
+  - \`results/supplement/commit-diff.txt\` (verifikasi 3-arah commit \`946b7b8\`, \`fa74b02\`, \`ece51b7\`, \`692f912\`)
+
+## Daftar Ukuran Bytecode Tambahan (\`results/supplement/bytecode-size-supplement.csv\`, commit \`${headCommit}\`)
+
+${csvToMarkdownTable(suppBytecodeCsv)}
 
 ## Daftar Ukuran Bytecode (\`results/bytecode-size.csv\`, commit \`${headCommit}\`)
 
@@ -351,6 +367,12 @@ ${csvToMarkdownTable(suppFuzz256)}
 ## 10. \`results/supplement/slither/slither-scope2-classification.csv\` (250 baris)
 
 ${csvToMarkdownTable(suppSlitherCsv)}
+
+---
+
+## 11. \`results/supplement/bytecode-size-supplement.csv\` (3 baris)
+
+${csvToMarkdownTable(suppBytecodeCsv)}
 `,
     "utf8"
   );

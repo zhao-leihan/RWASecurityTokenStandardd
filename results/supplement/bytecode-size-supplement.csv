@@ -1,0 +1,4 @@
+contract_name,source_name,solc_version,creation_bytecode_bytes,deployed_bytecode_bytes,eip170_limit_bytes,pct_of_limit
+SupplyLimitModule,"project/lib/T-REX/contracts/compliance/modular/modules/SupplyLimitModule.sol",0.8.17,2234,2202,24576,8.96
+BaselineERC20A_T2,"project/contracts/benchmark/toolchain-control/BaselineERC20A_T2.sol",0.8.29,2534,1862,24576,7.58
+BaselineERC20B_T2,"project/contracts/benchmark/toolchain-control/BaselineERC20B_T2.sol",0.8.29,2987,2178,24576,8.86

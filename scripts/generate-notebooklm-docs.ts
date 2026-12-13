@@ -72,16 +72,18 @@ function main() {
   const bytecodeCsv = readFileSync(join(RESULTS_DIR, "bytecode-size.csv"), "utf8");
   const funcCsv = readFileSync(join(RESULTS_DIR, "functional", "functional-matrix.csv"), "utf8");
   const gasSummaryCsv = readFileSync(join(RESULTS_DIR, "gas", "gas-summary.csv"), "utf8");
-  const slitherStatus = readFileSync(join(RESULTS_DIR, "slither", "slither-status.txt"), "utf8");
+  const slitherStatus = readFileSync(join(RESULTS_DIR, "slither", "slither-status.txt"), "utf8").replace(/\0/g, "");
+  const slitherSummary = readFileSync(join(RESULTS_DIR, "slither", "slither-summary.md"), "utf8").replace(/\0/g, "");
   const slitherClassCsv = readFileSync(
     join(RESULTS_DIR, "slither", "slither-findings-classification.csv"),
     "utf8"
   );
   const invCsv = readFileSync(join(RESULTS_DIR, "invariants", "property-fuzz-results.csv"), "utf8");
-  const solFuzz = readFileSync(join(RESULTS_DIR, "invariants", "solidity-fuzz-output.txt"), "utf8");
+  const solFuzz = readFileSync(join(RESULTS_DIR, "invariants", "solidity-fuzz-output.txt"), "utf8").replace(/\0/g, "");
   const privCsv = readFileSync(join(RESULTS_DIR, "privileged-inventory.csv"), "utf8");
   const auditRefs = readFileSync(join(RESULTS_DIR, "audit-references.md"), "utf8");
   const complianceCsv = readFileSync(join(RESULTS_DIR, "compliance", "compliance-matrix.csv"), "utf8");
+  const gasRawLines = readFileSync(join(RESULTS_DIR, "gas", "gas-raw.csv"), "utf8").trim().split(/\r?\n/);
 
   // 00-overview.md
   writeFileSync(
@@ -204,18 +206,18 @@ ${csvToMarkdownTable(gasSummaryCsv)}
 
 Sumber: \`results/slither/\`, \`results/invariants/\`, \`results/privileged-inventory.csv\`, \`results/audit-references.md\` (commit \`${headCommit}\`).
 
-## A. Status Slither (\`results/slither/slither-status.txt\`)
+## A. Hasil Analisis Statis Slither (\`results/slither/slither-summary.md\`)
 
-\`\`\`
-${slitherStatus.trim()}
-\`\`\`
+${slitherSummary.trim()}
+
+### Klasifikasi Lengkap 140 Temuan (\`results/slither/slither-findings-classification.csv\`)
 
 ${csvToMarkdownTable(slitherClassCsv)}
 
 ## B. Hasil Pengujian Properti & Invarian
 
 ### 1. Solidity Fuzz Tests (\`results/invariants/solidity-fuzz-output.txt\`)
-\`\`\`
+\`\`\`text
 ${solFuzz.trim()}
 \`\`\`
 
@@ -259,7 +261,62 @@ ${deviations}
     "utf8"
   );
 
-  console.log(`Generated 9 NotebookLM markdown files in ${OUT_DIR}`);
+  // 09-csv-results-report.md
+  writeFileSync(
+    join(OUT_DIR, "09-csv-results-report.md"),
+    `# 09 - Laporan Lengkap Hasil CSV (\`results/\`)
+
+Dokumen mandiri ini menghimpun seluruh isi file CSV di dalam folder \`results/\` pada commit \`${headCommit}\` agar mudah diunggah dan dianalisis di NotebookLM tanpa harus mengunggah file mentah CSV satu per satu.
+
+> Catatan: \`results/gas/gas-raw.csv\` berisi **${gasRawLines.length - 1} baris** pengukuran mentah (10 repetisi × 36 kelompok). Seluruh statistik agregat (\`median\`, \`min\`, \`max\`, \`stddev\`, \`deterministic\`) ditampilkan lengkap melalui \`gas-summary.csv\` di bawah.
+
+---
+
+## 1. \`results/bytecode-size.csv\` (23 baris)
+
+${csvToMarkdownTable(bytecodeCsv)}
+
+---
+
+## 2. \`results/functional/functional-matrix.csv\` (36 baris)
+
+${csvToMarkdownTable(funcCsv)}
+
+---
+
+## 3. \`results/gas/gas-summary.csv\` (36 baris, agregat dari ${gasRawLines.length - 1} baris \`gas-raw.csv\`)
+
+${csvToMarkdownTable(gasSummaryCsv)}
+
+---
+
+## 4. \`results/invariants/property-fuzz-results.csv\` (12 baris)
+
+${csvToMarkdownTable(invCsv)}
+
+---
+
+## 5. \`results/slither/slither-findings-classification.csv\` (140 baris)
+
+${csvToMarkdownTable(slitherClassCsv)}
+
+---
+
+## 6. \`results/privileged-inventory.csv\` (15 baris)
+
+${csvToMarkdownTable(privCsv)}
+
+---
+
+## 7. \`results/compliance/compliance-matrix.csv\` (10 baris)
+
+${csvToMarkdownTable(complianceCsv)}
+`,
+    "utf8"
+  );
+
+  void slitherStatus;
+  console.log(`Generated 10 NotebookLM markdown files in ${OUT_DIR}`);
   console.log(`Checksums generated for ${resultFiles.length} files in results/`);
 }
 

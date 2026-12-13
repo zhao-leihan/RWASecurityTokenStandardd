@@ -1,6 +1,6 @@
 # 05 - Ringkasan Pengukuran Gas
 
-Sumber: `results/gas/gas-summary.csv` (agregasi dari `results/gas/gas-raw.csv`, 360 baris, 10 pengulangan/kombinasi; cross-check `results/gas/hardhat-gas-stats.json`; commit `946b7b8`).
+Sumber: `results/gas/gas-summary.csv` (agregasi dari `results/gas/gas-raw.csv`, 360 baris, 10 pengulangan/kombinasi; cross-check `results/gas/hardhat-gas-stats.json`; commit `fa74b02`).
 
 ## Tabel Ringkasan Gas
 

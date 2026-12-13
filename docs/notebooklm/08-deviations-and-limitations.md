@@ -1,6 +1,6 @@
 # 08 - Deviasi & Keterbatasan Eksperimen
 
-Sumber: `logs/05-deviations.md` (commit `946b7b8`).
+Sumber: `logs/05-deviations.md` (commit `fa74b02`).
 
 # 05 - Deviations and Limitations Log
 

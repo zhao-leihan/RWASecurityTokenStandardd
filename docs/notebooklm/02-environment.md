@@ -1,6 +1,6 @@
 # 02 - Lingkungan Eksekusi & Versi Alat
 
-Sumber: `logs/03-environment.md` (commit `946b7b8`).
+Sumber: `logs/03-environment.md` (commit `fa74b02`).
 
 # 03 - Environment Log
 
@@ -20,4 +20,8 @@ Dicatat pada: 2026-12-13
 - **Slither**: Belum terpasang saat Tahap 1 (`CommandNotFoundException`)
 - **Echidna**: Belum terpasang saat Tahap 1 (`CommandNotFoundException`)
 - **solc standalone CLI**: Tidak terpasang (menggunakan solc yang dikelola Hardhat)
+
+### Pembaruan Slither (dijalankan pada sesi lanjutan)
+- **Slither**: `0.11.6` (terpasang di `C:\Users\Rayhan\AppData\Roaming\Python\Python312\Scripts\slither.exe`, tidak berada di `PATH` default)
+- **solc-select**: `1.2.0` (`0.8.17` dan `0.8.29` terpasang)
 

@@ -1,7 +1,7 @@
 # 00 - Ringkasan Eksekutif & Checksum Hasil
 
 - **Tanggal eksekusi**: 2026-12-13
-- **Commit referensi data (`t4-security`)**: `946b7b8`
+- **Commit referensi data (`t4-security`)**: `fa74b02`
 - **Tujuan**: Dokumentasi mandiri hasil benchmark tiga standar token sekuritas RWA (**ERC-3643**, **ERC-1400**, **ERC-7943**) dan dua baseline ERC-20 (**Baseline-ERC20A**, **Baseline-ERC20B**) pada skenario obligasi korporasi.
 
 > Catatan netralitas: Dokumen ini menyajikan data faktual tanpa menyatakan satu standar lebih baik dari lainnya, dan bukan merupakan klaim "aman" atau "memenuhi POJK".
@@ -16,7 +16,7 @@
 | Tahap 4 | `t4-security` | Selesai | Status Slither, 4 Solidity fuzz tests (256 runs/tes) + 12 baris seeded property fuzz, `results/privileged-inventory.csv`, `results/audit-references.md`, `results/compliance/compliance-matrix.csv` |
 | Tahap 5 | `t5-export` | Selesai | Ekspor 9 dokumen mandiri di `docs/notebooklm/` + SHA256 checksum otomatis |
 
-## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `946b7b8`)
+## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `fa74b02`)
 
 | contract_name | source_name | solc_version | creation_bytecode_bytes | deployed_bytecode_bytes | eip170_limit_bytes | pct_of_limit |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,17 +55,17 @@
 | `results/gas/gas-raw.csv` | `12cc911a5e143cda61f328bbff0e4be971e2498dc067345bc9767bc886492098` |
 | `results/gas/gas-summary.csv` | `8e57dd02e9c4bb0ef36055e86165cb1e76dfa07a3346cb4464c30715e60d93d8` |
 | `results/gas/hardhat-gas-stats.json` | `c6a0bb450ce0567673fbd733a50e1d0ffc883d2e2f87820b6a9b461a6c8d7851` |
-| `results/invariants/property-fuzz-output.txt` | `49ece240217daf8a0b70eb16cfebac626366b5b4ef407bc26ec7ba6870a6258d` |
+| `results/invariants/property-fuzz-output.txt` | `1756f6b52aa95ed84aa21f38c9ac62b640edba1c5d71883d82df8d1c50c52996` |
 | `results/invariants/property-fuzz-results.csv` | `d59212c455c50157a9796b1a5e487d9192d5f8f1490e0353bb78a9e01f4c920e` |
-| `results/invariants/solidity-fuzz-output.txt` | `7f9b0cdce0807fdaab96df5179f3676635f69fc5f33a72b3bd118d213d2dcf99` |
+| `results/invariants/solidity-fuzz-output.txt` | `9f378ea07bba5d3ad629cdab854a94b877eaa9b80521c745cc040796e65dd920` |
 | `results/privileged-inventory.csv` | `506f9ff693da964587a2fe6da5a881fc0d3fddb76335e0194edb82a615d9cc39` |
 | `results/slither/erc1400.json` | `daaa3309d06ccc8d7262c357540dc041f7f90af4b61be31138619efda923c5b6` |
-| `results/slither/erc1400.txt` | `2a751e6b2cc5f23714e8ece7d8de209de3e933426548435baf31fcd4ef662598` |
+| `results/slither/erc1400.txt` | `13ecafa60f8f1b583340a2d64e49455ef3922254a1219548733f78f5722506fc` |
 | `results/slither/erc3643.json` | `135bf8eb77c9d0c11d972c1c8bd6e2cfb8d7e1a55cb9172de6c216c9f857f85f` |
-| `results/slither/erc3643.txt` | `7ff3f6a918de6eab8e825644fa5d3c4e7cb71451501eccc84e96a0b2d0083531` |
+| `results/slither/erc3643.txt` | `48c576eff49dfa2f9d081313693d2cfde0bbd6283e86454643a5b5c23911743b` |
 | `results/slither/erc7943.json` | `46c71475c6736c217cbccd824fc39c59e8decc10f60fac3e619b259c6a7faff4` |
-| `results/slither/erc7943.txt` | `4d9e42318e0b853a9745991b5ceaa977663e68ec376ca2ef962c7ab48becef49` |
+| `results/slither/erc7943.txt` | `ab4a45338364ab575e9ae7acfba8cb58007ce2f873176bf1700d0d822617e507` |
 | `results/slither/slither-findings-classification.csv` | `0d1103597e87b2592c47ce57f02c1153fb3d33519791a87fbd8ac3f946608835` |
-| `results/slither/slither-hardhat3-test.txt` | `287bbbda442df77ce8e306be721816e0b7cc5871a2801809141fe50096f6d7b4` |
-| `results/slither/slither-status.txt` | `077d286469781a28ffaa9eb52d6636dc8e6a0c59681f0b1e135de9f3ed42cfc3` |
+| `results/slither/slither-hardhat3-test.txt` | `98899f93f6b56975abb56c96f1516691f084b2eb29a28f80dfe4d66202215b66` |
+| `results/slither/slither-status.txt` | `65f790e17efd8dc9a96152d4850304d75f2bd1a5dd85978e069935eb2f87f36e` |
 | `results/slither/slither-summary.md` | `2d4d1f5ea8f03c2e43498637a68e30d529c0606ae07fe059ca6fb7b97a12227b` |

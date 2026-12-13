@@ -1,6 +1,6 @@
 # 01 - Decision Log & Lisensi Dependensi
 
-Sumber: `logs/01-decisions.md`, `logs/02-licenses.md` (commit `946b7b8`).
+Sumber: `logs/01-decisions.md`, `logs/02-licenses.md` (commit `fa74b02`).
 
 # 01 - Decision Log
 

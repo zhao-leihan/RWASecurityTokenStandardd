@@ -1,7 +1,7 @@
 # 00 - Ringkasan Eksekutif & Checksum Hasil
 
 - **Tanggal eksekusi**: 2026-12-13
-- **Commit referensi data (`t4-security`)**: `ece51b7`
+- **Commit referensi data (`t4-security`)**: `692f912`
 - **Tujuan**: Dokumentasi mandiri hasil benchmark tiga standar token sekuritas RWA (**ERC-3643**, **ERC-1400**, **ERC-7943**) dan dua baseline ERC-20 (**Baseline-ERC20A**, **Baseline-ERC20B**) pada skenario obligasi korporasi.
 
 > Catatan netralitas: Dokumen ini menyajikan data faktual tanpa menyatakan satu standar lebih baik dari lainnya, dan bukan merupakan klaim "aman" atau "memenuhi POJK".
@@ -16,7 +16,7 @@
 | Tahap 4 | `t4-security` | Selesai | Status Slither, 4 Solidity fuzz tests (256 runs/tes) + 12 baris seeded property fuzz, `results/privileged-inventory.csv`, `results/audit-references.md`, `results/compliance/compliance-matrix.csv` |
 | Tahap 5 | `t5-export` | Selesai | Ekspor 9 dokumen mandiri di `docs/notebooklm/` + SHA256 checksum otomatis |
 
-## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `ece51b7`)
+## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `692f912`)
 
 | contract_name | source_name | solc_version | creation_bytecode_bytes | deployed_bytecode_bytes | eip170_limit_bytes | pct_of_limit |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -70,6 +70,7 @@
 | `results/slither/slither-status.txt` | `65f790e17efd8dc9a96152d4850304d75f2bd1a5dd85978e069935eb2f87f36e` |
 | `results/slither/slither-summary.md` | `2d4d1f5ea8f03c2e43498637a68e30d529c0606ae07fe059ca6fb7b97a12227b` |
 | `results/supplement/checksums-before.txt` | `3a0a3300fb90b6d7b23151fc02d58c5abc2e6de9912811ce142f4b61657e7a97` |
+| `results/supplement/commit-diff.txt` | `e0dd0782a3b03317d0e8309357ef17a29509156f43c7ba3df9f8367d787d26a7` |
 | `results/supplement/gas-raw-supplement.csv` | `fa7884dca6ec21de47c90587ed948f01c909a2aef119b4c4bb4ca6e04752c3a5` |
 | `results/supplement/gas-summary-supplement.csv` | `2d5856c1aea0c65be0395b1608ac105c1d165250eb2133ad3bd48259ba66c3cf` |
 | `results/supplement/hardhat-gas-stats-supplement.json` | `75dece59fd312c0c348741a1036d3f8c9f3fbdd4371dda416b8c234a3c017204` |

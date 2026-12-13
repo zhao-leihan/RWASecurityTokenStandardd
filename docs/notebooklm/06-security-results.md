@@ -2,7 +2,7 @@
 
 > Penafian: Hasil ini **bukan** klaim bahwa salah satu standar "aman" atau "memenuhi POJK".
 
-Sumber: `results/slither/`, `results/invariants/`, `results/privileged-inventory.csv`, `results/audit-references.md` (commit `ece51b7`).
+Sumber: `results/slither/`, `results/invariants/`, `results/privileged-inventory.csv`, `results/audit-references.md` (commit `692f912`).
 
 ## A. Hasil Analisis Statis Slither (`results/slither/slither-summary.md`)
 

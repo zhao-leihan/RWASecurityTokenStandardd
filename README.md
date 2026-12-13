@@ -129,6 +129,21 @@ This repository provides a reproducible experimental testbed comparing three Rea
 | Rule modularity | `native` | `native` | `not supported` |
 | ERC-20 composability | `native` | `native` | `native` |
 
+### 7. Supplement Results — Sessions 6A & 6B (`t6a-gas`, `t6-supplement`)
+*All original `t5-export` files in `results/` remain untouched (verified via `results/supplement/checksums-before.txt`: 0 changed files).*
+
+| Supplement | Source File | Key Results |
+|---|---|---|
+| **A2a Investor Scaling (`N=1,10,100`)** | `results/supplement/gas-summary-supplement.csv` | 3 standards × 10 reps, `stddev = 0.00` (0 non-deterministic groups across 930 rows) |
+| **A2b Batch Scaling (`B=1,10,50,100`)** | `results/supplement/gas-summary-supplement.csv` | ERC-3643 `batchTransfer`: `159,645` / `891,961` / `4,146,650` / `8,215,062` gas |
+| **A2c Claim Topics (`K=1,3`)** | `results/supplement/gas-summary-supplement.csv` | ERC-3643 onboard `2,743,950` vs `3,327,350`; transfer `158,468` vs `253,536` |
+| **A2d Compliance Modules (`M=0,1,3`)** | `results/supplement/gas-summary-supplement.csv` | ERC-3643 transfer `158,468` → `174,020` → `199,105` (`CountryAllow`, `CountryRestrict`, `SupplyLimit`) |
+| **A2e Partitions (`P=1,3`)** | `results/supplement/gas-summary-supplement.csv` | ERC-1400 issue `297,086` vs `228,686`; transfer cold/warm `204,249` / `105,440` |
+| **A3 Toolchain Control (`T2`)** | `results/supplement/gas-summary-supplement.csv` | `solc 0.8.29 / cancun / OZ 5.2.0`: Baseline-A deploy `512,977` (vs `622,481` T1); Baseline-B deploy `607,359` (vs `743,291` T1) |
+| **A4 Revert Gas (`gasLimit=500k`)** | `results/supplement/gas-summary-supplement.csv` | Rejected by Hardhat 3 EDR before receipt mining (`0`, `NO_RECEIPT`, logged as `DEV-13`) |
+| **B2 Property Fuzz (256 runs)** | `results/supplement/property-fuzz-256.csv` | Seed `20261213`: 11 `PASS` + 1 `NA_NATIVE` (ERC-1400 freeze) |
+| **B3 Slither Scope 2** | `results/supplement/slither/slither-scope2-summary.md` | 250 classified findings (`node_modules` filtered): ERC-3643 `173` (4 files), ERC-1400 `76` (2 files), ERC-7943 `1` (1 file) |
+
 ---
 
 ## Key Limitations & Deviations

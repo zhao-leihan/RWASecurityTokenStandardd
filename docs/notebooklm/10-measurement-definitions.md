@@ -1,6 +1,6 @@
 # 10 - Definisi Pengukuran, Kontrol Toolchain & Klarifikasi Ruang Lingkup
 
-Sumber: `docs/measurement-definitions.md` (commit `ece51b7`).
+Sumber: `docs/measurement-definitions.md` (commit `692f912`).
 
 # Definisi Pengukuran, Kontrol Toolchain, dan Klarifikasi Ruang Lingkup
 

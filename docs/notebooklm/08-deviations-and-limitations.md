@@ -1,6 +1,6 @@
 # 08 - Deviasi & Keterbatasan Eksperimen
 
-Sumber: `logs/05-deviations.md` (commit `fa74b02`).
+Sumber: `logs/05-deviations.md` (commit `557725c`).
 
 # 05 - Deviations and Limitations Log
 
@@ -13,4 +13,9 @@ Sumber: `logs/05-deviations.md` (commit `fa74b02`).
 | DEV-05 | 2026-12-13 | ERC-1400 tidak memiliki satu implementasi referensi tunggal resmi yang diadopsi secara universal. | Penelitian ini menggunakan `ConsenSys/UniversalToken` @ `54320c6` sebagai representasi ERC-1400. |
 | DEV-06 | 2026-12-13 | Slither dan Echidna belum terpasang di lingkungan Windows saat Tahap 1. | Status dicatat di `logs/03-environment.md` dan akan dievaluasi kembali pada Tahap 4. |
 | DEV-07 | 2026-12-13 | Eksekusi dijalankan terus-menerus Tahap 1 s.d. Tahap 5 dalam satu sesi sesuai instruksi eksplisit pemilik repo. | Setiap tahap tetap di-commit dan diberi git tag terpisah (`t1-setup`, `t2-functional`, `t3-gas`, `t4-security`, `t5-export`). |
+| DEV-08 | 2026-12-13 | Variasi parameter skala (`1/10/100` investor, ukuran batch `1/10/50/100`, variasi *claim topic*, variasi modul *compliance*, dan variasi jumlah partisi) **tidak dijalankan**. Data gas aktual hanya mencakup `state_size = 0` dan `5`, serta `batchTransfer` dengan `3` penerima. | Dicatat eksplisit sebagai batasan ruang lingkup eksperimen & ancaman validitas pada Bab 3. Tidak boleh ditulis seolah variasi skala sudah diuji. |
+| DEV-09 | 2026-12-13 | Cakupan analisis statis Slither tidak simetris: karena `slither . --compile-force-framework hardhat` gagal di `crytic-compile`, Slither dijalankan pada **satu file utama** per standar (`Token.sol`, `ERC1400.sol`, `uRWA20.sol`). Jumlah temuan (`87` vs `52` vs `1`) mencakup baris kode & arsitektur berbeda (tidak termasuk `IdentityRegistry`, `Identity`, atau `ERC1400TokensValidator`). | Angka temuan Slither **tidak boleh dibandingkan langsung** antar-standar sebagai ukuran "lebih aman / lebih rentan". |
+| DEV-10 | 2026-12-13 | Baris `transfer_ineligible_revert` pada `results/gas/gas-raw.csv` tercatat `gas_used = 0` dengan label `reverted_no_receipt` karena `eth_estimateGas` melempar *revert* sehingga tidak ada transaksi yang di-*mine* dan tidak ada receipt. | Nilai `0` **bukan** hasil pengukuran biaya gas revert, melainkan penanda ketiadaan receipt. |
+| DEV-11 | 2026-12-13 | Target tes fuzz Solidity `test/invariants/ComplianceInvariants.t.sol` (`solc 0.8.29`, 4 × 256 runs) **hanya menguji `uRWA20` (ERC-7943)**. Pengujian invarian lintas tiga standar (`ERC-3643`, `ERC-1400`, `ERC-7943`) dijalankan oleh skrip TypeScript terpisah `test/invariants/property-fuzz.test.ts` (seed `20261213`, 25 langkah acak per standar). | Dicatat eksplisit pada `docs/notebooklm/06-security-results.md` agar tidak tertukar sebagai fuzzing Solidity lintas standar. |
+| DEV-12 | 2026-12-13 | Perbedaan *commit hash* pada metadata ekspor: `results/gas/gas-raw.csv` mencatat `repo_commit = 946b7b8` (hasil *re-run* cross-check), sedangkan `docs/notebooklm/00-overview.md` sempat mencatat `fa74b02` (saat skrip ekspor dijalankan ulang setelah commit `LICENSE`). | Kontrak & logika benchmark tidak berubah di antara kedua commit tersebut (`946b7b8` dan `fa74b02` hanya menambah dokumentasi/`LICENSE`), tetapi tetap dicatat demi ketepatan audit. |
 

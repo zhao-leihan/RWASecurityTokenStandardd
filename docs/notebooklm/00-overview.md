@@ -1,7 +1,7 @@
 # 00 - Ringkasan Eksekutif & Checksum Hasil
 
 - **Tanggal eksekusi**: 2026-12-13
-- **Commit referensi data (`t4-security`)**: `fa74b02`
+- **Commit referensi data (`t4-security`)**: `557725c`
 - **Tujuan**: Dokumentasi mandiri hasil benchmark tiga standar token sekuritas RWA (**ERC-3643**, **ERC-1400**, **ERC-7943**) dan dua baseline ERC-20 (**Baseline-ERC20A**, **Baseline-ERC20B**) pada skenario obligasi korporasi.
 
 > Catatan netralitas: Dokumen ini menyajikan data faktual tanpa menyatakan satu standar lebih baik dari lainnya, dan bukan merupakan klaim "aman" atau "memenuhi POJK".
@@ -16,7 +16,7 @@
 | Tahap 4 | `t4-security` | Selesai | Status Slither, 4 Solidity fuzz tests (256 runs/tes) + 12 baris seeded property fuzz, `results/privileged-inventory.csv`, `results/audit-references.md`, `results/compliance/compliance-matrix.csv` |
 | Tahap 5 | `t5-export` | Selesai | Ekspor 9 dokumen mandiri di `docs/notebooklm/` + SHA256 checksum otomatis |
 
-## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `fa74b02`)
+## Daftar Ukuran Bytecode (`results/bytecode-size.csv`, commit `557725c`)
 
 | contract_name | source_name | solc_version | creation_bytecode_bytes | deployed_bytecode_bytes | eip170_limit_bytes | pct_of_limit |
 | --- | --- | --- | --- | --- | --- | --- |

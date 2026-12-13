@@ -1,6 +1,6 @@
 # 03 - Skenario Obligasi Korporasi & Pemetaan Adapter
 
-Sumber: `docs/scenario.md`, `test/functional/adapters.ts` (commit `fa74b02`).
+Sumber: `docs/scenario.md`, `test/functional/adapters.ts` (commit `557725c`).
 
 # Pemetaan Skenario Obligasi Korporasi ke Operasi Standar
 

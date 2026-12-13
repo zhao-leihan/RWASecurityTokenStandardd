@@ -2,7 +2,7 @@
 
 > Penafian: Hasil ini **bukan** klaim bahwa salah satu standar "aman" atau "memenuhi POJK".
 
-Sumber: `results/slither/`, `results/invariants/`, `results/privileged-inventory.csv`, `results/audit-references.md` (commit `fa74b02`).
+Sumber: `results/slither/`, `results/invariants/`, `results/privileged-inventory.csv`, `results/audit-references.md` (commit `557725c`).
 
 ## A. Hasil Analisis Statis Slither (`results/slither/slither-summary.md`)
 
@@ -166,7 +166,8 @@ Sumber: `results/slither/`, `results/invariants/`, `results/privileged-inventory
 
 ## B. Hasil Pengujian Properti & Invarian
 
-### 1. Solidity Fuzz Tests (`results/invariants/solidity-fuzz-output.txt`)
+### 1. Solidity Fuzz Tests — Khusus `uRWA20` / ERC-7943 (`results/invariants/solidity-fuzz-output.txt`)
+> Catatan cakupan: `test/invariants/ComplianceInvariants.t.sol` (`solc 0.8.29`) **hanya menguji kontrak `uRWA20` (ERC-7943)**, bukan ketiga standar.
 ```text
 Compiled 1 Solidity file with solc 0.8.29 (evm target: cancun)
 
@@ -182,7 +183,7 @@ Running Solidity tests
   4 passing
 ```
 
-### 2. Cross-Standard Seeded Property Fuzz (`results/invariants/property-fuzz-results.csv`)
+### 2. Cross-Standard Seeded Property Fuzz — Lintas 3 Standar (`results/invariants/property-fuzz-results.csv`)
 | standard | invariant | runs | seed | status | note |
 | --- | --- | --- | --- | --- | --- |
 | ERC-3643 | totalSupply == sum(balances) | 25 | 20261213 | PASS | verified after each randomized step |

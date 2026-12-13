@@ -1,6 +1,6 @@
 # 02 - Lingkungan Eksekusi & Versi Alat
 
-Sumber: `logs/03-environment.md` (commit `fa74b02`).
+Sumber: `logs/03-environment.md` (commit `557725c`).
 
 # 03 - Environment Log
 

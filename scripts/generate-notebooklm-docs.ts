@@ -216,12 +216,13 @@ ${csvToMarkdownTable(slitherClassCsv)}
 
 ## B. Hasil Pengujian Properti & Invarian
 
-### 1. Solidity Fuzz Tests (\`results/invariants/solidity-fuzz-output.txt\`)
+### 1. Solidity Fuzz Tests — Khusus \`uRWA20\` / ERC-7943 (\`results/invariants/solidity-fuzz-output.txt\`)
+> Catatan cakupan: \`test/invariants/ComplianceInvariants.t.sol\` (\`solc 0.8.29\`) **hanya menguji kontrak \`uRWA20\` (ERC-7943)**, bukan ketiga standar.
 \`\`\`text
 ${solFuzz.trim()}
 \`\`\`
 
-### 2. Cross-Standard Seeded Property Fuzz (\`results/invariants/property-fuzz-results.csv\`)
+### 2. Cross-Standard Seeded Property Fuzz — Lintas 3 Standar (\`results/invariants/property-fuzz-results.csv\`)
 ${csvToMarkdownTable(invCsv)}
 
 ## C. Inventaris Kekuasaan (\`results/privileged-inventory.csv\`)

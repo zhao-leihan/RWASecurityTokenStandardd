@@ -1,6 +1,6 @@
 # 09 - Laporan Lengkap Hasil CSV (`results/`)
 
-Dokumen mandiri ini menghimpun seluruh isi file CSV di dalam folder `results/` pada commit `fa74b02` agar mudah diunggah dan dianalisis di NotebookLM tanpa harus mengunggah file mentah CSV satu per satu.
+Dokumen mandiri ini menghimpun seluruh isi file CSV di dalam folder `results/` pada commit `557725c` agar mudah diunggah dan dianalisis di NotebookLM tanpa harus mengunggah file mentah CSV satu per satu.
 
 > Catatan: `results/gas/gas-raw.csv` berisi **360 baris** pengukuran mentah (10 repetisi × 36 kelompok). Seluruh statistik agregat (`median`, `min`, `max`, `stddev`, `deterministic`) ditampilkan lengkap melalui `gas-summary.csv` di bawah.
 
